@@ -761,6 +761,32 @@ $('#impP').onchange = async e => {
   presetList(); if (n) toast(`프리셋 ${n}개를 가져왔어요`);
 };
 
+/* ---------- 앱 안의 브라우저 ---------- */
+// 카카오톡 같은 앱 안의 화면은 만든 이미지를 내려받지 못해서 기본 브라우저로 옮김
+const UA = navigator.userAgent, ANDROID = /Android/i.test(UA), KAKAO = /KAKAOTALK/i.test(UA), LINE = /\bLine\//i.test(UA);
+const INAPP = KAKAO || LINE || /Instagram|FBAN|FBAV|NAVER\(inapp|DaumApps|Twitter|everytimeApp/i.test(UA) || (ANDROID && /; wv\)/.test(UA));
+// 글과 설정은 주소의 # 뒤에 실어 보냄. 이 부분은 서버로 전송되지 않음
+const pack = o => { let b = ''; for (const x of new TextEncoder().encode(JSON.stringify(o))) b += String.fromCharCode(x); return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const unpack = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+async function openOutside() {
+  flush(); const base = location.origin+location.pathname, h = pack(S), carry = h.length<24000, url = base+(carry?'#m='+h:'');
+  if (!carry || !(KAKAO||LINE)) try { await navigator.clipboard.writeText(S.text); } catch {}
+  if (KAKAO) location.href = 'kakaotalk://web/openExternal?url='+encodeURIComponent(url);
+  else if (LINE) location.href = base+'?openExternalBrowser=1'+(carry?'#m='+h:'');
+  else if (ANDROID) location.href = 'intent://'+base.replace(/^https?:\/\//,'')+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+  setTimeout(()=>{ if (!document.hidden) { $('#sheetHint').textContent = OUT_HELP; toast(OUT_HELP); } },1800);
+}
+const OUT_HELP = ANDROID ? '넘어가지 않으면 화면 아래나 위의 ⋮ 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.' : '넘어가지 않으면 메뉴나 공유 버튼에서 Safari로 열어 주세요.';
+function receive() {
+  const m = /^#m=([\w-]+)$/.exec(location.hash); if (!m) return; history.replaceState(null,'',location.pathname);
+  try {
+    const o = unpack(m[1]), old = {...S}, v = clean({v:o}).v; for (const k of CONTENT) if (typeof o[k]==='string') v[k] = o[k].slice(0,100000);
+    if (v.font==='내 폰트' && !fontBuf) v.font = DEF.font;
+    S = {...S,...v}; flush(); setTimeout(()=>toast('쓰던 글과 설정을 가져왔어요. 사진은 다시 넣어 주세요.',()=>set(old)),600);
+  } catch {}
+}
+$('#inapp').hidden = !INAPP; $$('[data-out]').forEach(b=>b.onclick=openOutside);
+
 /* ---------- 저장 ---------- */
 let files = [], urls = [];
 $('#save').onclick = async () => {
@@ -775,17 +801,20 @@ $('#save').onclick = async () => {
     cv.width = cv.height = 1;
     $('#shots').replaceChildren(...files.map((f,i) => { const im = new Image(), u = URL.createObjectURL(f); urls.push(u); im.src = u; im.alt = `${i+1}번째 이미지`; return im; }));
     const can = !!(navigator.canShare && navigator.canShare({files})), touch = matchMedia('(pointer:coarse)').matches;
-    $('#share').hidden = !(can && touch); $('#down').hidden = can && touch;
-    $('#sheetHint').textContent = (files.length>1?`모두 ${files.length}장이에요. `:'')+(touch?'이미지를 길게 눌러서 저장할 수도 있어요.':'');
+    // 아이폰은 공유 창에 사진 저장이 있고, 안드로이드는 다운로드하면 갤러리에 들어감
+    const mob = can && touch; $('#out').hidden = !INAPP; $('#share').hidden = !mob; $('#down').hidden = INAPP || (mob && !ANDROID);
+    $('#share').textContent = ANDROID ? '공유' : '사진에 저장 또는 공유'; $('#share').classList.toggle('main',!ANDROID && !INAPP);
+    $('#down').textContent = ANDROID ? '갤러리에 저장' : '다운로드';
+    $('#sheetHint').textContent = (files.length>1?`모두 ${files.length}장이에요. `:'')+(INAPP?'지금은 다른 앱 안에서 열려 있어 저장이 안 될 수 있어요. '+(KAKAO||LINE?'브라우저로 열면 글과 설정이 옮겨져요. 사진은 다시 넣어 주세요.':'브라우저로 열면 글이 복사되니 붙여넣어 주세요.'):ANDROID?'저장하면 갤러리의 다운로드 앨범에 들어가요.'+(files.length>1?' 여러 장 받기를 허용할지 물으면 허용을 눌러 주세요.':''):touch?'이미지를 길게 눌러서 저장할 수도 있어요.':'');
     $('#sheet').showModal();
   } catch { toast('이미지를 만들지 못했어요. 글을 조금 줄여 다시 해보세요.'); }
   b.disabled = false; b.textContent = '이미지로 저장';
 };
 $('#share').onclick = async () => { try { await navigator.share({files}); } catch (e) { if (e.name!=='AbortError') toast('공유 창을 열 수 없어요. 이미지를 길게 눌러 저장해 주세요.'); } };
-$('#down').onclick = () => files.forEach((f,i) => setTimeout(()=>{ const a = document.createElement('a'); a.href = urls[i]; a.download = f.name; a.click(); },i*250));
+$('#down').onclick = () => files.forEach((f,i) => setTimeout(()=>{ const a = document.createElement('a'); a.href = urls[i]; a.download = f.name; document.body.append(a); a.click(); a.remove(); },i*700));
 $('#closeSheet').onclick = () => $('#sheet').close();
 
-fontButtons(); thumbs(); sync(); render();
+receive(); fontButtons(); thumbs(); sync(); render();
 window.addEventListener('load', render);
 (async () => {
   const [f,p] = [await db('readonly',s=>s.get('font')),await db('readonly',s=>s.get('photo'))];
