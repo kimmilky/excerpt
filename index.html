@@ -11,11 +11,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="발췌 노트">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="letter.png">
+<link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -28,126 +28,127 @@
 <section class="panel">
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="text" aria-selected="true">글</button>
-    <button role="tab" data-tab="font" aria-selected="false">글꼴</button>
-    <button role="tab" data-tab="bg" aria-selected="false">배경</button>
-    <button role="tab" data-tab="layout" aria-selected="false">배치</button>
-    <button role="tab" data-tab="chat" aria-selected="false">디자인</button>
-    <button role="tab" data-tab="preset" aria-selected="false">프리셋</button>
+    <button role="tab" data-tab="style" aria-selected="false">꾸미기</button>
   </nav>
 
   <div class="body">
-    <div data-pane="text">
-      <div class="tools" id="tools">
-        <button data-wrap="**" aria-label="굵게"><b>가</b></button>
-        <button data-wrap="*" aria-label="기울임"><i>가</i></button>
-        <button data-wrap="__" aria-label="밑줄"><u>가</u></button>
-        <button data-wrap="~~" aria-label="취소선"><s>가</s></button>
-        <button data-wrap="==" aria-label="형광펜"><mark>가</mark></button>
-        <button data-line="# ">소제목</button>
-        <button data-line="> ">인용</button>
-        <button data-line="---">구분선</button>
-      </div>
-      <textarea id="text" data-k="text" aria-label="본문" placeholder="여기에 글을 붙여넣으세요" spellcheck="false"></textarea>
-      <div class="row between"><span class="hint" id="count"></span><button class="link" id="clear">전체 지우기</button></div>
-      <div class="grid2">
-        <label>제목<input type="text" data-k="title" placeholder="비워도 돼요"></label>
-        <label>부제 또는 작가<input type="text" data-k="author" placeholder="비워도 돼요"></label>
-        <label class="wide">아래쪽 표기<input type="text" data-k="credit" placeholder="예: @아이디"></label>
-      </div>
-      <details>
-        <summary>단어 바꾸기</summary>
-        <div class="grid2">
-          <label>찾을 말<input type="text" id="from"></label>
-          <label>바꿀 말<input type="text" id="to"></label>
-        </div>
-        <label class="check"><input type="checkbox" id="josa" checked> 은/는, 이/가 같은 조사도 맞추기</label>
-        <button class="btn" id="replace">모두 바꾸기</button>
-      </details>
-    </div>
-
-    <div data-pane="font" hidden>
-      <div class="fonts" id="fonts"></div>
-      <label class="btn file">내 폰트 추가<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2"></label>
-      <label class="range">글자 크기<input type="range" data-k="size" min="22" max="80"><output></output></label>
-      <label class="range">줄 간격<input type="range" data-k="lh" min="1.2" max="2.6" step="0.05"><output></output></label>
-      <label class="range">글자 사이<input type="range" data-k="ls" min="-4" max="12" step="0.5"><output></output></label>
-      <label class="range">문단 사이<input type="range" data-k="para" min="0" max="2" step="0.1"><output></output></label>
-    </div>
-
-    <div data-pane="bg" hidden>
-      <div class="themes" id="themes"></div>
-      <div class="colors">
-        <label>배경<input type="color" data-k="bg"></label>
-        <label>배경 끝색<input type="color" data-k="bg2"></label>
-        <label>글자<input type="color" data-k="ink"></label>
-        <label>포인트<input type="color" data-k="accent"></label>
-      </div>
-      <label class="check"><input type="checkbox" data-k="grad"> 배경에서 끝색으로 그라데이션</label>
-      <div class="field"><span>형광펜 모양</span><div class="seg" data-seg="hl"><button data-v="full">전체</button><button data-v="low">아래쪽만</button></div></div>
-      <div class="field"><span>무늬</span><div class="seg" data-seg="pattern"><button data-v="none">없음</button><button data-v="lines">줄</button><button data-v="grid">모눈</button><button data-v="dots">점</button></div></div>
-      <div class="row"><label class="btn file">배경 사진 넣기<input type="file" id="bgFile" accept="image/*"></label><button class="btn" id="bgDel" hidden>사진 빼기</button></div>
-      <div id="photoOpts" hidden>
-        <label class="range">배경색 덮기<input type="range" data-k="dim" min="0" max="95"><output></output></label>
-        <label class="range">흐리게<input type="range" data-k="blur" min="0" max="10"><output></output></label>
-        <label class="range">사진 위치<input type="range" data-k="pos" min="0" max="100"><output></output></label>
-      </div>
-    </div>
-
-    <div data-pane="layout" hidden>
-      <div class="field"><span>비율</span><div class="seg" data-seg="ratio"><button data-v="auto">글 길이</button><button data-v="1:1">1:1</button><button data-v="4:5">4:5</button><button data-v="3:4">3:4</button><button data-v="9:16">9:16</button><button data-v="16:9">16:9</button></div></div>
-      <p class="hint">비율을 정하면 넘치는 글은 다음 장으로 자동으로 나뉘어요.</p>
-      <label class="range">여백<input type="range" data-k="margin" min="40" max="220"><output></output></label>
-      <div class="field"><span>정렬</span><div class="seg" data-seg="align"><button data-v="justify">양쪽</button><button data-v="left">왼쪽</button><button data-v="center">가운데</button></div></div>
-      <div class="field"><span>세로 위치</span><div class="seg" data-seg="valign"><button data-v="top">위</button><button data-v="center">가운데</button></div></div>
-      <div class="field"><span>줄바꿈</span><div class="seg" data-seg="wrap"><button data-v="word">단어 단위</button><button data-v="char">글자 단위</button></div></div>
-      <div class="field"><span>테두리</span><div class="seg" data-seg="frame"><button data-v="none">없음</button><button data-v="line">한 줄</button><button data-v="double">두 줄</button><button data-v="corner">모서리</button></div></div>
-      <label class="check"><input type="checkbox" data-k="indent"> 문단 첫 줄 들여쓰기</label>
-      <label class="check"><input type="checkbox" data-k="pageno"> 여러 장일 때 쪽 번호 넣기</label>
-    </div>
-
-    <div data-pane="chat" hidden>
-      <div class="field"><span>디자인 고르기</span><div class="seg" data-seg="skin" id="skins"><button data-v="none">없음</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button></div></div>
-      <div class="themes" id="pals" data-skin></div>
-      <div class="grid2" data-doc>
-        <label>위쪽 글<input type="text" data-k="cap" placeholder="메모, 오늘의 문장"></label>
-        <label>날짜 또는 작은 글<input type="text" data-k="sub" placeholder="비워도 돼요"></label>
-      </div>
-      <label class="check" data-memo><input type="checkbox" data-k="rule"> 노트처럼 줄 긋기</label>
-      <label class="check" data-doc><input type="checkbox" data-k="peek"> 그림이 창 위로 빼꼼 나오게 하기</label>
-      <div class="field" data-skin><span>오른쪽 위 그림</span><div class="seg" data-seg="icon"><button data-v="heart">하트</button><button data-v="cat">고양이</button><button data-v="rabbit">토끼</button><button data-v="bear">곰</button><button data-v="paw">발바닥</button><button data-v="star">별</button><button data-v="moon">달</button><button data-v="flower">꽃</button><button data-v="emoji">이모지</button><button data-v="img">내 그림</button><button data-v="none">없음</button></div>
-        <label id="emojiBox">이모지 (3개까지)<input type="text" data-k="emoji" autocomplete="off"></label>
-        <div id="iconBox"><label class="btn file">그림 고르기<input type="file" id="iconFile" accept="image/*"></label> <span class="hint">배경이 투명한 PNG가 가장 예뻐요.</span></div></div>
-      <div class="field"><span>커서가 있는 줄을 바꾸기</span><div class="row"><button class="btn" data-bubble="[1] ">왼쪽</button><button class="btn" data-bubble="[2] ">오른쪽</button><button class="btn" data-bubble="[-] ">번역</button><button class="btn" data-bubble="[d] ">날짜</button></div></div>
-      <p class="hint">글에 직접 적어도 돼요. [1] 왼쪽 대사, [2] 오른쪽 대사, [-] 바로 위 말풍선의 번역, [d] 날짜. 아무것도 없는 줄은 지문이 돼요.</p>
-      <div class="grid2">
-        <label>왼쪽 이름<input type="text" data-k="n1" placeholder="비워도 돼요"></label>
-        <label>오른쪽 이름<input type="text" data-k="n2" placeholder="비워도 돼요"></label>
-      </div>
-      <div class="row"><label class="btn file">왼쪽 프로필 사진<input type="file" id="av1" accept="image/*"></label><button class="btn" id="avDel1" hidden>빼기</button></div>
-      <div class="row"><label class="btn file">오른쪽 프로필 사진<input type="file" id="av2" accept="image/*"></label><button class="btn" id="avDel2" hidden>빼기</button></div>
-      <label class="check"><input type="checkbox" data-k="showName"> 말풍선 위에 이름 보이기</label>
-      <div class="grid2" data-chat>
-        <label>채팅방 제목<input type="text" data-k="room" placeholder="비우면 왼쪽 이름"></label>
-        <label>상태 글<input type="text" data-k="status" placeholder="예: 온라인"></label>
-        <label class="wide">입력창 글<input type="text" data-k="ph" placeholder="메시지 보내기…"></label>
-      </div>
-      <label class="check" data-chat><input type="checkbox" data-k="duo"> 위쪽에 두 사람 사진 같이 보이기</label>
-      <div class="colors">
-        <label data-skin>포인트<input type="color" data-k="accent"></label>
-        <label data-skin>안쪽 색<input type="color" data-k="panel"></label>
-        <label>왼쪽 풍선<input type="color" data-k="b1"></label>
-        <label>왼쪽 글자<input type="color" data-k="t1"></label>
-        <label>오른쪽 풍선<input type="color" data-k="b2"></label>
-        <label>오른쪽 글자<input type="color" data-k="t2"></label>
-      </div>
-    </div>
-    <div data-pane="preset" hidden>
-      <form class="newp" id="newPreset"><label>지금 설정을 저장할 이름<input type="text" id="presetName" maxlength="30" placeholder="예: 분홍 DM" autocomplete="off" enterkeyhint="done"></label><button class="btn main">저장</button></form>
+<div data-pane="text">
+<div class="write">
+<div class="tools" id="tools">
+<button data-wrap="**" aria-label="굵게"><b>가</b></button><button data-wrap="*" aria-label="기울임"><i>가</i></button><button data-wrap="__" aria-label="밑줄"><u>가</u></button><button data-wrap="~~" aria-label="취소선"><s>가</s></button><button data-wrap="==" aria-label="형광펜"><mark>가</mark></button><button data-line="# ">소제목</button><button data-line="> ">인용</button><button data-line="---">구분선</button>
+</div>
+<div class="tools" id="tools2">
+<button data-who="A"><i class="dot" id="dotA"></i>A 대사</button><button data-who="B"><i class="dot" id="dotB"></i>B 대사</button><label class="btn file">사진 넣기<input type="file" id="picFile" accept="image/*" multiple></label><button data-bubble="[1] " data-chat>왼쪽 말풍선</button><button data-bubble="[2] " data-chat>오른쪽 말풍선</button><button data-bubble="[-] " data-chat>번역</button><button data-bubble="[d] " data-chat>날짜</button>
+</div>
+<textarea id="text" data-k="text" aria-label="본문" placeholder="여기에 글을 붙여넣으세요" spellcheck="false"></textarea>
+<div class="row between"><span class="hint" id="count"></span><button class="link" id="clear">전체 지우기</button></div>
+</div>
+<details class="sec" open id="picSec">
+<summary><b>넣은 사진</b><span id="vPic"></span></summary>
+<div class="in">
+<div class="thumbs" id="thumbs"></div>
+<p class="hint">사진을 누르면 커서가 있는 곳에 다시 들어가요. 글에서 [사진1][사진2]처럼 붙여 쓰면 나란히 놓여요.</p>
+<label class="range">사진 크기<input type="range" data-k="pw" min="30" max="100"><output></output></label>
+<label class="range">모서리<input type="range" data-k="pr" min="0" max="60"><output></output></label>
+<div class="field"><span>사진 비율</span><div class="seg" data-seg="pshape"><button data-v="orig">원본</button><button data-v="1:1">1:1</button><button data-v="4:3">4:3</button><button data-v="3:4">3:4</button><button data-v="16:9">16:9</button></div></div>
+</div></details>
+<details class="sec">
+<summary><b>대사 색</b><span id="vWho"></span></summary>
+<div class="in">
+<div class="colors"><label>A 대사<input type="color" data-k="cA"></label><label>B 대사<input type="color" data-k="cB"></label></div>
+<p class="hint">대사를 드래그해서 고른 뒤 A나 B 버튼을 누르세요. 고르지 않고 누르면 커서가 있는 줄 전체에 색이 들어가요.</p>
+</div></details>
+<details class="sec">
+<summary><b>제목과 표기</b><span id="vTitle"></span></summary>
+<div class="in">
+<div class="grid2">
+<label>제목<input type="text" data-k="title" placeholder="비워도 돼요"></label>
+<label>부제 또는 작가<input type="text" data-k="author" placeholder="비워도 돼요"></label>
+<label class="wide">아래쪽 표기<input type="text" data-k="credit" placeholder="예: @아이디"></label>
+</div>
+</div></details>
+<details class="sec">
+<summary><b>글꼴과 간격</b><span id="vFont"></span></summary>
+<div class="in">
+<div class="fonts" id="fonts"></div>
+<label class="btn file">내 폰트 추가<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2"></label>
+<label class="range">글자 크기<input type="range" data-k="size" min="22" max="80"><output></output></label>
+<label class="range">줄 간격<input type="range" data-k="lh" min="1.2" max="2.6" step="0.05"><output></output></label>
+<label class="range">글자 사이<input type="range" data-k="ls" min="-4" max="12" step="0.5"><output></output></label>
+<label class="range">문단 사이<input type="range" data-k="para" min="0" max="2" step="0.1"><output></output></label>
+</div></details>
+<details class="sec">
+<summary><b>비율과 배치</b><span id="vLay"></span></summary>
+<div class="in">
+<div class="field"><span>비율</span><div class="seg" data-seg="ratio"><button data-v="auto">글 길이</button><button data-v="1:1">1:1</button><button data-v="4:5">4:5</button><button data-v="3:4">3:4</button><button data-v="9:16">9:16</button><button data-v="16:9">16:9</button></div></div>
+<p class="hint">비율을 정하면 넘치는 글은 다음 장으로 자동으로 나뉘어요.</p>
+<label class="range">여백<input type="range" data-k="margin" min="40" max="220"><output></output></label>
+<div class="field"><span>정렬</span><div class="seg" data-seg="align"><button data-v="justify">양쪽</button><button data-v="left">왼쪽</button><button data-v="center">가운데</button></div></div>
+<div class="field"><span>세로 위치</span><div class="seg" data-seg="valign"><button data-v="top">위</button><button data-v="center">가운데</button></div></div>
+<div class="field"><span>줄바꿈</span><div class="seg" data-seg="wrap"><button data-v="word">단어 단위</button><button data-v="char">글자 단위</button></div></div>
+<label class="check"><input type="checkbox" data-k="indent"> 문단 첫 줄 들여쓰기</label>
+<label class="check"><input type="checkbox" data-k="pageno"> 여러 장일 때 쪽 번호 넣기</label>
+</div></details>
+<details class="sec">
+<summary><b>단어 바꾸기</b><span id="vRep"></span></summary>
+<div class="in">
+<div class="grid2"><label>찾을 말<input type="text" id="from"></label><label>바꿀 말<input type="text" id="to"></label></div>
+<label class="check"><input type="checkbox" id="josa" checked> 은/는, 이/가 같은 조사도 맞추기</label>
+<button class="btn" id="replace">모두 바꾸기</button>
+</div></details>
+</div>
+<div data-pane="style" hidden>
+<details class="sec">
+<summary><b>프리셋</b><span id="vPre"></span></summary>
+<div class="in">
+<form class="newp" id="newPreset"><label>지금 설정을 저장할 이름<input type="text" id="presetName" maxlength="30" placeholder="예: 분홍 DM" autocomplete="off" enterkeyhint="done"></label><button class="btn main">저장</button></form>
       <p class="hint">글꼴, 색, 배치, 배경 사진, 프로필 사진, 채팅방 이름, 아래쪽 표기가 함께 저장돼요. 본문과 제목은 바뀌지 않아요.</p>
       <div class="presets" id="presets"></div>
       <div class="field"><span>백업</span><div class="row"><button class="btn" id="expP">파일로 내보내기</button><label class="btn file">파일에서 가져오기<input type="file" id="impP" accept=".json,application/json"></label></div></div>
       <p class="hint">프리셋은 이 기기의 브라우저에만 있어요. 다른 기기로 옮기거나 방문 기록을 지우기 전에는 파일로 내보내 주세요.</p>
-    </div>
+</div></details>
+<details class="sec" open>
+<summary><b>디자인</b><span id="vSkin"></span></summary>
+<div class="in">
+<div class="seg" data-seg="skin" id="skins"><button data-v="none">기본</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button></div>
+<div class="field" data-plain><span>테두리</span><div class="seg" data-seg="frame"><button data-v="none">없음</button><button data-v="line">한 줄</button><button data-v="double">두 줄</button><button data-v="corner">모서리</button></div></div>
+<div class="grid2" data-doc><label>위쪽 글<input type="text" data-k="cap" placeholder="메모, 오늘의 문장"></label><label>날짜 또는 작은 글<input type="text" data-k="sub" placeholder="비워도 돼요"></label></div>
+<label class="check" data-memo><input type="checkbox" data-k="rule"> 노트처럼 줄 긋기</label>
+<div class="field" data-skin><span>오른쪽 위 그림</span><div class="seg" data-seg="icon"><button data-v="heart">하트</button><button data-v="cat">고양이</button><button data-v="rabbit">토끼</button><button data-v="bear">곰</button><button data-v="paw">발바닥</button><button data-v="star">별</button><button data-v="moon">달</button><button data-v="flower">꽃</button><button data-v="emoji">이모지</button><button data-v="img">내 그림</button><button data-v="none">없음</button></div>
+<label id="emojiBox">이모지 (3개까지)<input type="text" data-k="emoji" autocomplete="off"></label>
+<div id="iconBox"><label class="btn file">그림 고르기<input type="file" id="iconFile" accept="image/*"></label> <span class="hint">배경이 투명한 PNG가 가장 예뻐요.</span></div></div>
+<label class="check" data-doc><input type="checkbox" data-k="peek"> 그림이 창 위로 빼꼼 나오게 하기</label>
+</div></details>
+<details class="sec" data-chat>
+<summary><b>이름과 프로필</b><span id="vName"></span></summary>
+<div class="in">
+<div class="grid2">
+<label>왼쪽 이름<input type="text" data-k="n1" placeholder="비워도 돼요"></label><label>오른쪽 이름<input type="text" data-k="n2" placeholder="비워도 돼요"></label>
+<label>채팅방 제목<input type="text" data-k="room" placeholder="비우면 왼쪽 이름"></label><label>상태 글<input type="text" data-k="status" placeholder="예: 온라인"></label>
+<label class="wide">입력창 글<input type="text" data-k="ph" placeholder="메시지 보내기…"></label></div>
+<div class="row"><label class="btn file">왼쪽 프로필 사진<input type="file" id="av1" accept="image/*"></label><button class="btn" id="avDel1" hidden>빼기</button></div>
+<div class="row"><label class="btn file">오른쪽 프로필 사진<input type="file" id="av2" accept="image/*"></label><button class="btn" id="avDel2" hidden>빼기</button></div>
+<label class="check"><input type="checkbox" data-k="showName"> 말풍선 위에 이름 보이기</label>
+<label class="check"><input type="checkbox" data-k="duo"> 위쪽에 두 사람 사진 같이 보이기</label>
+</div></details>
+<details class="sec" open>
+<summary><b>색</b><span id="vCol"></span></summary>
+<div class="in">
+<div class="themes" id="themes" data-plain></div>
+<div class="themes" id="pals" data-skin></div>
+<div class="colors"><label>배경<input type="color" data-k="bg"></label><label>배경 끝색<input type="color" data-k="bg2"></label><label>글자<input type="color" data-k="ink"></label><label>포인트<input type="color" data-k="accent"></label><label data-skin>안쪽 색<input type="color" data-k="panel"></label></div>
+<label class="check"><input type="checkbox" data-k="grad"> 배경에서 끝색으로 그라데이션</label>
+<div class="colors" data-chat><label>왼쪽 풍선<input type="color" data-k="b1"></label><label>왼쪽 글자<input type="color" data-k="t1"></label><label>오른쪽 풍선<input type="color" data-k="b2"></label><label>오른쪽 글자<input type="color" data-k="t2"></label></div>
+<div class="field"><span>형광펜 모양</span><div class="seg" data-seg="hl"><button data-v="full">전체</button><button data-v="low">아래쪽만</button></div></div>
+</div></details>
+<details class="sec">
+<summary><b>배경 무늬와 사진</b><span id="vBg"></span></summary>
+<div class="in">
+<div class="field"><span>무늬</span><div class="seg" data-seg="pattern"><button data-v="none">없음</button><button data-v="lines">줄</button><button data-v="grid">모눈</button><button data-v="dots">점</button></div></div>
+<div class="row"><label class="btn file">배경 사진 넣기<input type="file" id="bgFile" accept="image/*"></label><button class="btn" id="bgDel" hidden>사진 빼기</button></div>
+<div id="photoOpts" hidden><label class="range">배경색 덮기<input type="range" data-k="dim" min="0" max="95"><output></output></label><label class="range">흐리게<input type="range" data-k="blur" min="0" max="10"><output></output></label><label class="range">사진 위치<input type="range" data-k="pos" min="0" max="100"><output></output></label></div>
+</div></details>
+</div>
   </div>
   <div class="save"><button id="save">이미지로 저장</button></div>
 </section>
@@ -159,6 +160,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

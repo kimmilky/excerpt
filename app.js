@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
-const DEF = {text:SAMPLE,title:'',author:'',credit:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true};
+const DEF = {text:SAMPLE,title:'',author:'',credit:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig'};
 const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
 const DOC = '아침부터 눈이 내렸다. 창틀에 쌓인 눈을 손가락으로 쓸어 보다가, 문득 네가 했던 말이 떠올랐다.\n\n겨울은 기다리는 계절이라고 했지. ==기다리는 동안에는 무엇이든 조금씩 다정해진다고.== 그때는 웃어넘겼는데, 오늘은 그 말이 이상하게 오래 남았다.\n\n주전자에서 물 끓는 소리가 났다. 컵을 두 개 꺼내 놓고 나서야, 아직 혼자라는 걸 알았다. 그래도 하나를 도로 넣지는 않았다.\n\n“금방 올 거니까.”';
@@ -10,7 +10,7 @@ const isChat = k => k==='im'||k==='dm', isDoc = k => k==='memo'||k==='win';
 const PALS = [['분홍','#f7dfe3','#e3e3f2','#fdf5f7','#2b2226','#ee8f9b','#ffffff','#2b2226'],['딸기우유','#fbd3dd','#fdeef1','#ffffff','#33242a','#f2799a','#f3eff1','#2b2226'],['라벤더','#e4dcf4','#f6dfe9','#f9f7fd','#28233a','#a78bd8','#ffffff','#28233a'],['하늘','#d8e8f7','#ece4f5','#f5f9fd','#1f2a36','#6fa9e0','#ffffff','#1f2a36'],['밤 분홍','#3a2430','#1f2036','#17151a','#f3e8ec','#ee8199','#2d282f','#f3e8ec'],['버터','#fbeecb','#fbe3dc','#fffdf5','#3a3226','#eab04c','#fff3d2','#3a3226'],['민트','#d5ede3','#e3e8f5','#f7fcfa','#20332c','#62b598','#ffffff','#20332c'],['쿠키','#ead9c8','#f3e3e0','#fdf9f4','#3b2d24','#b9835a','#f6eadd','#3b2d24']];
 const FONTS = [['Noto Serif KR','본명조'],['Gowun Batang','고운바탕'],['Nanum Myeongjo','나눔명조'],['Hahmlet','함렛'],['Pretendard Variable','프리텐다드'],['Gowun Dodum','고운돋움'],['Nanum Pen Script','나눔손글씨 펜']];
 const THEMES = [['종이','#f3f0ea','#2a2724','#94704a'],['백지','#ffffff','#1c1c1c','#7d7d7d'],['새벽','#dde5ee','#25303d','#54708f'],['이끼','#dde4d5','#273020','#607545'],['장미','#f5e4e4','#43272b','#ad5a68'],['와인','#38151e','#f2e0dd','#d39a99'],['잉크','#1a2843','#e6ebf5','#9fb6de'],['밤','#141619','#d9dce2','#8b9bb8']];
-const UNIT = {size:v=>v,lh:v=>(+v).toFixed(2),ls:v=>v,para:v=>v,dim:v=>v+'%',blur:v=>v,pos:v=>v+'%',margin:v=>v};
+const UNIT = {size:v=>v,lh:v=>(+v).toFixed(2),ls:v=>v,para:v=>v,dim:v=>v+'%',blur:v=>v,pos:v=>v+'%',margin:v=>v,pw:v=>v+'%',pr:v=>v};
 
 const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
 const store = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)) } catch {} };
@@ -26,6 +26,8 @@ const db = (mode,fn) => new Promise(res => { try {
 
 /* ---------- 글 해석 ---------- */
 function inline(s, st = {}) {
+  const w = /\[([AB])\](.+?)\[\/\1\]/i.exec(s);
+  if (w) return [...inline(s.slice(0,w.index),st), ...inline(w[2],{...st,c:w[1].toUpperCase()}), ...inline(s.slice(w.index+w[0].length),st)];
   const m = /(\*\*|__|~~|==|\*)(?=\S)(.+?)\1/.exec(s);
   if (!m) return s ? [{t:s,st}] : [];
   const k = {'**':'b','__':'u','~~':'s','==':'h','*':'i'}[m[1]];
@@ -83,18 +85,35 @@ function drawLine(c, L, x, y, width, size, h, color, align) {
   for (let i = 0; i < L.u.length;) {
     let j = i+1, t = L.u[i].t;
     if (joined && !L.u[i].sp) while (j < L.u.length && L.u[j].st===L.u[i].st && !L.u[j].sp) t += L.u[j++].t;
-    c.font = fontOf(L.u[i].st,size); c.fillStyle = color; c.fillText(t,pos[i][0],base); i = j;
+    c.font = fontOf(L.u[i].st,size); c.fillStyle = L.u[i].st.c?S['c'+L.u[i].st.c]:color; c.fillText(t,pos[i][0],base); i = j;
   }
-  L.u.forEach((a,i) => { for (const [k,dy] of [['u',.56],['s',.02]]) if (a.st[k]) { c.fillStyle = k==='u'?S.accent:color; c.fillRect(pos[i][0],base+size*dy,pos[i][1]-pos[i][0]+.6,Math.max(2,size*.05)); } });
+  L.u.forEach((a,i) => { for (const [k,dy] of [['u',.56],['s',.02]]) if (a.st[k]) { c.fillStyle = k==='u'?S.accent:a.st.c?S['c'+a.st.c]:color; c.fillRect(pos[i][0],base+size*dy,pos[i][1]-pos[i][0]+.6,Math.max(2,size*.05)); } });
 }
 
 /* ---------- 배치 ---------- */
+/* 글 속 사진: 한 줄에 여러 장이면 높이를 맞춰 나란히 */
+const pics = {}, PIC = /\[사진(\d+)\]/g;
+function photoBox(s, w, maxH) {
+  const ids = [...s.matchAll(PIC)].map(m=>m[1]), g = S.size*.3, f = S.pshape==='orig' ? 0 : (([a,b])=>a/b)(S.pshape.split(':'));
+  const as = ids.map(n=>f||(pics[n]?pics[n].width/pics[n].height:1.6)), sum = as.reduce((a,b)=>a+b,0), gaps = g*(ids.length-1);
+  const h = Math.min((w-gaps)/sum,maxH), tw = h*sum+gaps;
+  return {w:tw,h,draw(c,x,y) { ids.forEach((n,i) => {
+    const pw = h*as[i], im = pics[n]; c.save(); round(c,x,y,pw,h,S.pr); c.clip();
+    if (im) { const q = Math.max(pw/im.width,h/im.height), iw = im.width*q, ih = im.height*q; c.imageSmoothingQuality = 'high'; c.drawImage(im,x+(pw-iw)/2,y+(h-ih)/2,iw,ih); }
+    else { c.fillStyle = rgba(S.accent,.16); c.fillRect(x,y,pw,h); c.fillStyle = rgba(S.ink,.6); c.font = fontOf({},S.size*.7); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(`사진${n} 없음`,x+pw/2,y+h/2); }
+    c.restore(); x += pw+g; }); }};
+}
+// 글과 섞인 [사진1]은 따로 떼어 한 줄로
+function splitPics(l) {
+  if (l.search(PIC)<0) return [l]; const p = /^\[[12]\]\s*/.exec(l), pre = p?p[0]:'';
+  return l.slice(pre.length).split(/((?:\[사진\d+\]\s*)+)/).map(x=>x.trim()).filter(Boolean).map(x=>pre+x);
+}
 function flow(full, maxH) {
   const ruled = S.rule && S.skin==='memo', inset = isChat(S.skin) ? S.size*.5 : 0, width = full-inset*2;
   const out = [], z = S.size, lh = z*S.lh, gap = z*S.para; let who = 0;
   const lines = (s,x,w,size,h,color,align,base,indent) => wrapText(s,w,size,base,indent).forEach(L => out.push({h,draw:(c,X,y)=>drawLine(c,L,X+inset+x,y,w,size,h,color,align)}));
   const space = h => { if (ruled) h = h>=lh*.5?lh:0; if (h) out.push({h,gap:1}); };
-  const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim());
+  const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim()).flatMap(splitPics).map(x=>/^\[[AB]\]/i.test(x)&&!/\[\/[AB]\]/i.test(x)?`[${x[1]}]${x.slice(3).trim()}[/${x[1]}]`:x);
   for (let li = 0; li < src.length; li++) {
     const s = src[li]; let m;
     if (!s) { space(lh*.6); who = 0; continue; }
@@ -107,10 +126,14 @@ function flow(full, maxH) {
       const k = m[1]==='-' ? (who||'1') : m[1], right = k==='2', im = S.skin==='im', skin = S.skin!=='none';
       const pad = z*.72, bh = z*Math.min(S.lh,1.55), ax = !right && (av[1]||S.skin==='dm') ? z*2.3 : 0, max = (full-ax)*.8, first = who!==k;
       if (first && who) space(z*.45); who = k;
+      const ph = m[1]!=='-' && /^(\[사진\d+\]\s*)+$/.test(m[2]);
       const row = (t,col,size) => wrapText(t||' ',max-pad*2,size).map(L=>({L,col,size}));
-      const rows = m[1]==='-' ? [] : row(m[2],S['t'+k],z); if (m[1]==='-') li--;
+      const rows = m[1]==='-'||ph ? [] : row(m[2],S['t'+k],z); if (m[1]==='-') li--;
       while (/^\[-\]/.test(src[li+1]||'')) rows.push(...row(src[++li].replace(/^\[-\]\s*/,''),rgba(S['t'+k],.68),z*.92));
       const more = new RegExp('^\\['+k+'\\]').test(src[li+1]||''), nm = first && S.showName && S['n'+k], nh = nm ? z*1.35 : 0;
+      if (ph) { const b = photoBox(m[2],Math.max(z*4,max*S.pw/100),maxH-nh); out.push({h:nh+b.h,draw:(c,X,y)=>{
+        if (nm) { const L = wrapText(nm,max,z*.8,{b:1})[0]; drawLine(c,L,right?X+full-L.w-pad*.3:X+ax+pad*.3,y,L.w,z*.8,nh,skin?S.accent:rgba(S.ink,.75),'left'); }
+        if (ax && first) face(c,1,X,y,z*1.85); b.draw(c,right?X+full-b.w:X+ax,y+nh); }}); space(z*.22); }
       const per = Math.max(1,Math.floor((maxH-pad*1.3-nh)/bh));
       for (let i = 0; i < rows.length; i += per) {
         const part = rows.slice(i,i+per), top = i ? 0 : nh, bw = Math.max(...part.map(a=>a.L.w))+pad*2, bH = part.length*bh+pad*1.1, end = i+per>=rows.length && !more, start = first && !i;
@@ -128,6 +151,7 @@ function flow(full, maxH) {
       continue;
     }
     if (who) { space(z*.5); who = 0; }
+    if (/^(\[사진\d+\]\s*)+$/.test(s)) { const b = photoBox(s,width*S.pw/100,maxH); if (!ruled) space(z*.3); out.push({h:b.h,draw:(c,X,y)=>b.draw(c,X+(full-b.w)/2,y)}); space(ruled?lh:gap+z*.3); continue; }
     if (m = /^(#{1,2})\s+(.*)$/.exec(s)) { const q = z*(m[1].length===1?(ruled?1.25:1.4):1.15); lines(m[2],0,width,q,ruled?lh:q*1.6,S.ink,S.align==='center'?'center':'left',{b:1}); space(z*.35); continue; }
     if (m = /^>\s*(.*)$/.exec(s)) { const at = out.length; lines(m[1]||' ',z*.9,width-z*.9,z,lh,rgba(S.ink,.82),S.align); for (const it of out.slice(at)) { const d = it.draw; it.draw = (c,X,y)=>{ c.fillStyle=S.accent; c.fillRect(X+inset,y,z*.09,lh+.6); d(c,X,y) } } space(gap); continue; }
     lines(s,0,width,z,lh,S.ink,S.align,{},S.indent?z:0); space(gap);
@@ -321,7 +345,7 @@ function render() {
   if (olds.length) { let ok = true; for (const [n,o] of olds.entries()) { const p = {...clean(o),id:'old'+n,at:n}; if (presets.some(q=>q.id===p.id)) continue; if (await putP(p)) presets.push(p); else ok = false; } if (ok) try { localStorage.removeItem(SKEY); } catch {} }
   presetList();
     pages = layout(); preview();
-    $('#count').textContent = `${chars(S.text.replace(/\n/g,'')).length.toLocaleString()}자`;
+    $('#count').textContent = `${chars(S.text.replace(/\n|\[사진\d+\]|\[\/?[ABab]\]/g,'')).length.toLocaleString()}자`;
     const id = ++tick; await fontsReady(); if (id===tick) { pages = layout(); preview(); }
   });
   clearTimeout(saveT); saveT = setTimeout(()=>store(KEY,S),300);
@@ -332,7 +356,12 @@ function sync() {
   $$('[data-k]').forEach(e => { const v = S[e.dataset.k]; if (e.type==='checkbox') e.checked = v; else if (e.value !== String(v)) e.value = v; const o = e.parentElement.querySelector('output'); if (o) o.textContent = UNIT[e.dataset.k](v); });
   $$('[data-seg]').forEach(g => [...g.children].forEach(b => b.setAttribute('aria-pressed',b.dataset.v===S[g.dataset.seg])));
   $$('#fonts button').forEach(b => b.setAttribute('aria-pressed',b.dataset.f===S.font));
-  $('#avDel1').hidden = !av[1]; $('#avDel2').hidden = !av[2]; $$('[data-skin]').forEach(e=>e.hidden=S.skin==='none'); $$('[data-chat]').forEach(e=>e.hidden=!isChat(S.skin)); $$('[data-doc]').forEach(e=>e.hidden=!isDoc(S.skin)); $$('[data-memo]').forEach(e=>e.hidden=S.skin!=='memo');
+  $('#avDel1').hidden = !av[1]; $('#avDel2').hidden = !av[2]; $$('[data-skin]').forEach(e=>e.hidden=S.skin==='none'); $$('[data-plain]').forEach(e=>e.hidden=S.skin!=='none');
+  const lab = (k,v) => { const b = $(`[data-seg=${k}] [data-v="${v}"]`); return b?b.textContent:''; }, put = (i,t) => { $('#'+i).textContent = t; };
+  $('#dotA').style.background = S.cA; $('#dotB').style.background = S.cB;
+  put('vTitle',[S.title,S.author,S.credit].filter(Boolean).join(' · ')); put('vFont',`${(FONTS.find(f=>f[0]===S.font)||['','내 폰트'])[1]} · ${S.size}`); put('vLay',`${lab('ratio',S.ratio)} · ${lab('align',S.align)}`);
+  put('vSkin',lab('skin',S.skin)); put('vName',[S.n1,S.n2].filter(Boolean).join(', ')); put('vBg',bgImg?'내 사진':lab('pattern',S.pattern));
+  const th = S.skin==='none' ? THEMES.find(t=>t[1]===S.bg&&t[2]===S.ink) : PALS.find(t=>t[1]===S.bg&&t[5]===S.accent); put('vCol',th?th[0]:'직접 고른 색'); $$('[data-chat]').forEach(e=>e.hidden=!isChat(S.skin)); $$('[data-doc]').forEach(e=>e.hidden=!isDoc(S.skin)); $$('[data-memo]').forEach(e=>e.hidden=S.skin!=='memo');
   $('#emojiBox').hidden = S.icon!=='emoji'; $('#iconBox').hidden = S.icon!=='img';
   $('#photoOpts').hidden = $('#bgDel').hidden = !bgImg;
 }
@@ -343,7 +372,8 @@ $$('[data-tab]').forEach(b => b.onclick = () => { $$('[data-tab]').forEach(x=>x.
 $('#prev').onclick = () => { page--; preview(); }; $('#next').onclick = () => { page++; preview(); };
 
 const ta = $('#text');
-ta.onfocus = () => document.body.classList.add('typing'); ta.onblur = () => document.body.classList.remove('typing');
+let typingT; // 누르는 도중 화면이 움직여 버튼이 빗나가지 않게, 조금 늦게 되돌림
+ta.onfocus = () => { clearTimeout(typingT); document.body.classList.add('typing'); }; ta.onblur = () => { typingT = setTimeout(()=>document.body.classList.remove('typing'),300); };
 new ResizeObserver(() => pages.length && preview()).observe($('.stage'));
 function edit(a,b,s,sa,sb) { ta.value = ta.value.slice(0,a)+s+ta.value.slice(b); ta.setSelectionRange(sa,sb); set({text:ta.value}); }
 $('#tools').onpointerdown = e => e.preventDefault(); // 선택 영역 유지
@@ -356,7 +386,7 @@ $('#tools').onclick = e => {
   } else if (b.dataset.line==='---') { const r = '\n---\n'; edit(z,z,r,z+r.length,z+r.length); }
   else prefix(b.dataset.line);
 };
-function prefix(p) { const {selectionStart:a,value:v} = ta, s = v.lastIndexOf('\n',a-1)+1, old = /^(\[[12d-]\] ?|#{1,2} |> ?)/.exec(v.slice(s)), n = old?old[0].length:0, add = old&&old[0]===p?'':p, c = Math.max(s,a-n)+add.length; edit(s,s+n,add,c,c); }
+function prefix(p) { const {selectionStart:a,value:v} = ta, s = v.lastIndexOf('\n',a-1)+1, old = /^(\[[12d-]\] ?|\[[AB]\] ?(?!.*\[\/)|#{1,2} |> ?)/.exec(v.slice(s)), n = old?old[0].length:0, add = old&&old[0]===p?'':p, c = Math.max(s,a-n)+add.length; edit(s,s+n,add,c,c); }
 $$('[data-bubble]').forEach(b => b.onclick = () => prefix(b.dataset.bubble));
 const pal = ([,bg,bg2,panel,ink,accent,b1,t1]) => ({bg,bg2,panel,ink,accent,b1,t1,b2:accent,t2:'#ffffff',grad:true});
 $('#pals').append(...PALS.map(p => { const b = document.createElement('button'); b.textContent = p[0]; b.style.cssText = `background:linear-gradient(135deg,${p[1]},${p[2]});color:${p[4]};border-bottom:5px solid ${p[5]}`; b.onclick = () => set(pal(p)); return b; }));
@@ -382,6 +412,34 @@ for (const k of [1,2]) {
   $('#av'+k).onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f); try { const d = square(await pic(u)).toDataURL('image/png'); av[k] = await pic(d); db('readwrite',s=>s.put(d,'av'+k)); if (k===2) S.duo = true; sync(); render(); } catch { toast('이 사진은 열 수 없어요'); } finally { URL.revokeObjectURL(u); } };
   $('#avDel'+k).onclick = () => { delete av[k]; db('readwrite',s=>s.delete('av'+k)); sync(); render(); };
 }
+
+$('#tools2').onpointerdown = e => { if (!e.target.closest('label')) e.preventDefault(); };
+$$('[data-who]').forEach(b => b.onclick = () => {
+  ta.focus(); const {selectionStart:a,selectionEnd:z,value:v} = ta, w = b.dataset.who, t = v.slice(a,z);
+  if (!t.trim()) return prefix(`[${w}] `);
+  const un = t.replace(/\[\/?[AB]\]/gi,''), same = t.includes(`[${w}]`); // 같은 색을 다시 누르면 색을 뺌
+  const n = same ? un : un.split('\n').map(l=>l.trim()?l.replace(/^(\s*(?:\[[12-]\]\s*)?)(.*?)(\s*)$/,(_,p,q,e)=>`${p}[${w}]${q}[/${w}]${e}`):l).join('\n');
+  edit(a,z,n,a,a+n.length);
+});
+const savePics = () => db('readwrite',s=>s.put(Object.fromEntries(Object.entries(pics).map(([n,i])=>[n,i.src])),'pics'));
+function insertPic(t) { const a = ta.selectionEnd, v = ta.value, pre = a && v[a-1]!=='\n' ? '\n':'', post = v[a]==='\n' ? '':'\n', r = pre+t+post; edit(a,a,r,a+r.length,a+r.length); }
+function thumbs() {
+  const ns = Object.keys(pics); $('#picSec').hidden = !ns.length; $('#vPic').textContent = ns.length+'장';
+  $('#thumbs').replaceChildren(...ns.map(n => { const d = document.createElement('div'), b = document.createElement('button'), x = document.createElement('button');
+    b.className = 'im'; b.style.backgroundImage = `url("${pics[n].src}")`; b.setAttribute('aria-label',`사진${n} 넣기`); b.onclick = () => insertPic(`[사진${n}]`);
+    x.className = 'link'; x.textContent = `사진${n} 삭제`; x.onclick = () => { const im = pics[n], old = S.text; delete pics[n]; savePics(); thumbs(); set({text:old.split('\n').flatMap(l=>{ if (!l.includes(`[사진${n}]`)) return [l]; const k = l.split(`[사진${n}]`).join(''); return k.replace(/^\[[12]\]/,'').trim()?[k]:[]; }).join('\n')}); toast(`사진${n}을 지웠어요`,()=>{ pics[n] = im; savePics(); thumbs(); set({text:old}); }); };
+    d.append(b,x); return d; }));
+}
+$('#picFile').onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = ''; const add = []; let bad = 0;
+  for (const f of fs) { const u = URL.createObjectURL(f); try {
+    const i = await pic(u), q = Math.min(1,1600/Math.max(i.width,i.height)), c = document.createElement('canvas'); c.width = Math.max(1,Math.round(i.width*q)); c.height = Math.max(1,Math.round(i.height*q)); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i,0,0,c.width,c.height);
+    let d = /png|webp|gif/.test(f.type) ? c.toDataURL('image/png') : ''; if (!d || d.length>4e6) { x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); d = c.toDataURL('image/jpeg',.9); }
+    const n = Math.max(0,...Object.keys(pics).map(Number))+1; pics[n] = await pic(d); add.push(`[사진${n}]`);
+  } catch { bad++; } finally { URL.revokeObjectURL(u); } }
+  if (add.length) { thumbs(); insertPic(add.join('\n')); if (!await savePics()) toast('사진은 넣었지만 저장 공간이 부족해, 닫으면 사라질 수 있어요'); }
+  if (bad) toast('열 수 없는 사진이 있어요');
+};
 
 let toastT; function toast(msg,undo) { const t = $('#toast'); t.firstElementChild.textContent = msg; const b = t.lastElementChild; b.hidden = !undo; b.onclick = () => { undo(); t.hidden = true; }; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>t.hidden=true,undo?7000:3000); }
 $('#clear').onclick = () => { const old = S.text; if (!old) return; page = 0; set({text:''}); toast('글을 지웠어요',()=>set({text:old})); };
@@ -436,7 +494,7 @@ async function apply(p) {
 const putP = async p => { const ok = await db('readwrite',s=>s.put(p,'p:'+p.id)); if (!ok) toast('저장 공간이 부족하거나 막혀 있어 저장하지 못했어요'); return !!ok; };
 const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function presetList() {
-  const box = $('#presets');
+  const box = $('#presets'); $('#vPre').textContent = presets.length?presets.length+'개':'';
   if (!presets.length) { const e = document.createElement('p'); e.className = 'hint'; e.textContent = '아직 저장한 프리셋이 없어요.'; return box.replaceChildren(e); }
   const el = (t,c,x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
   box.replaceChildren(...presets.map(p => {
@@ -469,6 +527,7 @@ function clean(p) {
   const v = {}; for (const k in DEF) { const x = p.v && p.v[k]; if (CONTENT.includes(k) || typeof x!==typeof DEF[k]) continue; if (/^#/.test(DEF[k]) && !/^#[0-9a-f]{6}$/i.test(x)) continue; if (typeof x==='number' && !isFinite(x)) continue; v[k] = x; }
   const img = x => typeof x==='string' && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x) ? x : null;
   if (v.ratio && !['auto','1:1','4:5','3:4','9:16','16:9'].includes(v.ratio)) delete v.ratio;
+  if (v.pshape && !['orig','1:1','4:3','3:4','16:9'].includes(v.pshape)) delete v.pshape;
   let font = null; if (typeof p.font==='string') try { font = Uint8Array.from(atob(p.font.split(',')[1]),c=>c.charCodeAt(0)).buffer; } catch {}
   return {id:newId(),at:Date.now(),name:String(p.name||'프리셋').slice(0,30),v:{...Object.fromEntries(Object.entries(DEF).filter(([k])=>!CONTENT.includes(k))),...v},photo:img(p.photo),av1:img(p.av1),av2:img(p.av2),icon:img(p.icon),font};
 }
@@ -503,12 +562,13 @@ $('#share').onclick = async () => { try { await navigator.share({files}); } catc
 $('#down').onclick = () => files.forEach((f,i) => setTimeout(()=>{ const a = document.createElement('a'); a.href = urls[i]; a.download = f.name; a.click(); },i*250));
 $('#closeSheet').onclick = () => $('#sheet').close();
 
-fontButtons(); sync(); render();
+fontButtons(); thumbs(); sync(); render();
 window.addEventListener('load', render);
 (async () => {
   const [f,p] = [await db('readonly',s=>s.get('font')),await db('readonly',s=>s.get('photo'))];
   try { if (f) await useFont(f); } catch {} try { if (p) await usePhoto(p); } catch {}
   for (const k of [1,2]) try { const a = await db('readonly',s=>s.get('av'+k)); if (a) av[k] = await pic(a); } catch {}
+  try { const a = (await db('readonly',s=>s.get('pics'))) || {}; for (const n in a) if (!pics[n]) pics[n] = await pic(a[n]); } catch {} thumbs();
   try { const a = await db('readonly',s=>s.get('icon')); if (a) iconImg = await pic(a); } catch {}
   if (S.font==='내 폰트' && !userFont) S.font = DEF.font;
   sync(); render();
