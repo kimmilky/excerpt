@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
-const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig'};
+const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:34,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig',memoSeen:false};
 const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
 const DOC = '아침부터 눈이 내렸다. 창틀에 쌓인 눈을 손가락으로 쓸어 보다가, 문득 네가 했던 말이 떠올랐다.\n\n겨울은 기다리는 계절이라고 했지. ==기다리는 동안에는 무엇이든 조금씩 다정해진다고.== 그때는 웃어넘겼는데, 오늘은 그 말이 이상하게 오래 남았다.\n\n주전자에서 물 끓는 소리가 났다. 컵을 두 개 꺼내 놓고 나서야, 아직 혼자라는 걸 알았다. 그래도 하나를 도로 넣지는 않았다.\n\n“금방 올 거니까.”';
@@ -17,12 +17,17 @@ const store = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)) } catch
 let S = {...DEF,...load(KEY,{})}, presets = [], fontBuf = null, page = 0, pages = [], bgImg = null, userFont = false;
 
 /* 사진과 폰트는 이 기기의 IndexedDB에만 보관 */
-const db = (mode,fn) => new Promise(res => { try {
+let conn = null;
+const openDb = () => conn || (conn = new Promise((ok,no) => {
   const o = indexedDB.open('excerpt',1);
   o.onupgradeneeded = () => o.result.createObjectStore('f');
-  o.onerror = () => res();
-  o.onsuccess = () => { const t = o.result.transaction('f',mode), r = fn(t.objectStore('f')); t.oncomplete = () => res(r.result); t.onerror = t.onabort = () => res(); };
-} catch { res() } });
+  o.onerror = () => { conn = null; no(o.error); };
+  o.onsuccess = () => { o.result.onclose = o.result.onversionchange = () => { conn = null; }; ok(o.result); };
+}));
+async function db(mode, fn, again = true) {
+  try { const d = await openDb(); return await new Promise((ok,no) => { const t = d.transaction('f',mode), r = fn(t.objectStore('f')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); }
+  catch (e) { if (again && !(e && e.name==='QuotaExceededError')) { conn = null; return db(mode,fn,false); } } // 아이폰이 연결을 끊었으면 한 번 더
+}
 
 /* ---------- 글 해석 ---------- */
 function inline(s, st = {}) {
@@ -351,8 +356,11 @@ function render() {
     $('#count').textContent = `${chars(S.text.replace(/\n|\[사진\d+\]|\[\/?[ABab]\]/g,'')).length.toLocaleString()}자`;
     const id = ++tick; await fontsReady(); if (id===tick) { pages = layout(); preview(); }
   });
-  clearTimeout(saveT); saveT = setTimeout(()=>store(KEY,S),300);
+  clearTimeout(saveT); saveT = setTimeout(flush,300);
 }
+function flush() { clearTimeout(saveT); store(KEY,S); }
+addEventListener('pagehide',flush); document.addEventListener('visibilitychange',()=>{ if (document.hidden) flush(); });
+document.addEventListener('click',e=>{ if (e.target.type==='file') flush(); },true); // 사진을 고르는 동안 페이지가 새로 열려도 남게
 
 /* ---------- 조작 ---------- */
 function sync() {
@@ -394,16 +402,13 @@ $$('[data-bubble]').forEach(b => b.onclick = () => prefix(b.dataset.bubble));
 const pal = ([,bg,bg2,panel,ink,accent,b1,t1]) => ({bg,bg2,panel,ink,accent,b1,t1,b2:accent,t2:'#ffffff',grad:true});
 $('#pals').append(...PALS.map(p => { const b = document.createElement('button'); b.textContent = p[0]; b.style.cssText = `background:linear-gradient(135deg,${p[1]},${p[2]});color:${p[4]};border-bottom:5px solid ${p[5]}`; b.onclick = () => set(pal(p)); return b; }));
 $('#skins').onclick = e => { const v = e.target.dataset.v; if (!v) return; const was = S.skin; page = 0;
-  if (v==='none') return set(was==='none'?{}:{skin:v,grad:false,size:40,hl:'full'});
   if (v===was) return;
-  const old = {...S}, o = {skin:v}, moved = isDoc(v)!==isDoc(was) || was==='none';
-  if (was==='none') Object.assign(o,pal(PALS[0]),{pattern:'dots',margin:100,hl:'low',indent:false,frame:'none'});
-  if (moved) Object.assign(o,isDoc(v) ? {font:v==='memo'?'Gowun Dodum':'Gowun Batang',size:31,lh:1.95,wrap:'char',align:'justify',para:.4} : {font:'Pretendard Variable',size:32,lh:1.8,wrap:'char'});
-  if (v==='memo') { o.rule = true; if (!S.sub) { const d = new Date(); o.sub = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`; } }
-  if (moved && isDoc(v) && S.icon==='heart') o.icon = 'rabbit';
-  if ([SAMPLE,CHAT,DOC].includes(S.text)) o.text = isDoc(v)?DOC:CHAT; set(o);
-  if (isChat(v) && !/^\[[12]\]/m.test(S.text)) toast('대사 줄 앞에 [1]이나 [2]를 붙이면 말풍선이 돼요');
-  else if (moved && was!=='none') toast('글꼴과 크기도 디자인에 맞췄어요',()=>set(old)); };
+  // 디자인만 바꿈. 글꼴, 크기, 간격, 배치와 직접 고른 색은 절대 건드리지 않음
+  const o = {skin:v};
+  if (v!=='none' && ['bg','ink','accent'].every(k=>S[k]===DEF[k])) Object.assign(o,pal(PALS[0]),S.pattern==='none'?{pattern:'dots'}:{});
+  if (v==='memo' && !S.memoSeen) { o.memoSeen = o.rule = true; if (!S.sub) { const d = new Date(); o.sub = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`; } }
+  if (v!=='none' && [SAMPLE,CHAT,DOC].includes(S.text)) o.text = isDoc(v)?DOC:CHAT; set(o);
+  if (isChat(v) && !/^\[[12]\]/m.test(S.text)) toast('대사 줄 앞에 [1]이나 [2]를 붙이면 말풍선이 돼요'); };
 const square = im => { const c = document.createElement('canvas'), n = Math.min(im.width,im.height); c.width = c.height = 320; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,320,320); return c; };
 $('#iconFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f);
@@ -573,6 +578,5 @@ window.addEventListener('load', render);
   for (const k of [1,2]) try { const a = await db('readonly',s=>s.get('av'+k)); if (a) av[k] = await pic(a); } catch {}
   try { const a = (await db('readonly',s=>s.get('pics'))) || {}; for (const n in a) if (!pics[n]) pics[n] = await pic(a[n]); } catch {} thumbs();
   try { const a = await db('readonly',s=>s.get('icon')); if (a) iconImg = await pic(a); } catch {}
-  if (S.font==='내 폰트' && !userFont) S.font = DEF.font;
   sync(); render();
 })();

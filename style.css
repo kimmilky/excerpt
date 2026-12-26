@@ -77,5 +77,5 @@ dialog h2{margin:0 0 4px;font-size:19px}
 .shots{display:flex;gap:12px;overflow-x:auto;margin:14px 0}
 .shots img{max-height:50dvh;max-width:86%;object-fit:contain;margin:auto;-webkit-touch-callout:default}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 16px;border-radius:10px;display:flex;gap:10px;align-items:center;width:max-content;max-width:90vw}
-@media (min-width:820px){.tools{flex-wrap:wrap}body,body.typing{grid-template:100dvh/minmax(0,1fr) 440px}.panel{border-top:0;border-left:1px solid var(--line)}.stage{padding:28px}textarea{min-height:260px}}
+@media (min-width:820px){.tools{flex-wrap:wrap}body,body.typing{grid-template:100dvh/440px minmax(0,1fr)}.panel{grid-area:1/1;border-top:0;border-right:1px solid var(--line)}.stage{grid-area:1/2;padding:28px}textarea{min-height:260px}}
 .pair{display:flex;align-items:center;gap:8px}.pair input{flex:1;min-width:0}.pair i{font-style:normal;color:var(--soft)}
