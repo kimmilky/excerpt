@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
 const DEF = {text:SAMPLE,title:'',author:'',credit:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true};
-const CONTENT = ['text','title','author','credit','n1','n2','room','status','ph'];
+const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
 const PALS = [['분홍','#f7dfe3','#e3e3f2','#fdf5f7','#2b2226','#ee8f9b','#ffffff','#2b2226'],['딸기우유','#fbd3dd','#fdeef1','#ffffff','#33242a','#f2799a','#f3eff1','#2b2226'],['라벤더','#e4dcf4','#f6dfe9','#f9f7fd','#28233a','#a78bd8','#ffffff','#28233a'],['하늘','#d8e8f7','#ece4f5','#f5f9fd','#1f2a36','#6fa9e0','#ffffff','#1f2a36'],['밤 분홍','#3a2430','#1f2036','#17151a','#f3e8ec','#ee8199','#2d282f','#f3e8ec']];
 const FONTS = [['Noto Serif KR','본명조'],['Gowun Batang','고운바탕'],['Nanum Myeongjo','나눔명조'],['Hahmlet','함렛'],['Pretendard Variable','프리텐다드'],['Gowun Dodum','고운돋움'],['Nanum Pen Script','나눔손글씨 펜']];
@@ -12,7 +12,7 @@ const UNIT = {size:v=>v,lh:v=>(+v).toFixed(2),ls:v=>v,para:v=>v,dim:v=>v+'%',blu
 
 const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
 const store = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)) } catch {} };
-let S = {...DEF,...load(KEY,{})}, styles = load(SKEY,[]), page = 0, pages = [], bgImg = null, userFont = false;
+let S = {...DEF,...load(KEY,{})}, presets = [], fontBuf = null, page = 0, pages = [], bgImg = null, userFont = false;
 
 /* 사진과 폰트는 이 기기의 IndexedDB에만 보관 */
 const db = (mode,fn) => new Promise(res => { try {
@@ -256,6 +256,10 @@ async function fontsReady() {
 let raf = 0, tick = 0, saveT = 0;
 function render() {
   cancelAnimationFrame(raf); raf = requestAnimationFrame(async () => {
+  presets = ((await db('readonly',s=>s.getAll(IDBKeyRange.bound('p:','p:\uffff')))) || []).sort((a,b)=>a.at-b.at);
+  const olds = load(SKEY,[]); // 예전 '내 스타일'을 프리셋으로 옮김
+  if (olds.length) { let ok = true; for (const [n,o] of olds.entries()) { const p = {...clean(o),id:'old'+n,at:n}; if (presets.some(q=>q.id===p.id)) continue; if (await putP(p)) presets.push(p); else ok = false; } if (ok) try { localStorage.removeItem(SKEY); } catch {} }
+  presetList();
     pages = layout(); preview();
     $('#count').textContent = `${chars(S.text.replace(/\n/g,'')).length.toLocaleString()}자`;
     const id = ++tick; await fontsReady(); if (id===tick) { pages = layout(); preview(); }
@@ -332,7 +336,7 @@ $('#replace').onclick = () => { const f = $('#from').value; if (!f) return toast
 function fontButtons() {
   $('#fonts').replaceChildren(...[...FONTS,...(userFont?[['내 폰트','내 폰트']]:[])].map(([f,n]) => { const b = document.createElement('button'); b.textContent = n; b.dataset.f = f; b.style.fontFamily = `"${f}"`; b.onclick = () => set({font:f}); return b; }));
 }
-async function useFont(buf) { const f = new FontFace('내 폰트',buf); await f.load(); document.fonts.forEach(x=>{ if (x.family.replace(/"/g,'')==='내 폰트') document.fonts.delete(x) }); document.fonts.add(f); userFont = true; fontButtons(); }
+async function useFont(buf) { const f = new FontFace('내 폰트',buf.slice(0)); await f.load(); document.fonts.forEach(x=>{ if (x.family.replace(/"/g,'')==='내 폰트') document.fonts.delete(x) }); document.fonts.add(f); userFont = true; fontBuf = buf; fontButtons(); }
 $('#fontFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const b = await f.arrayBuffer(); await useFont(b.slice(0)); await db('readwrite',s=>s.put(b,'font')); set({font:'내 폰트'}); } catch { toast('이 폰트 파일은 열 수 없어요'); } };
 $('#themes').append(...THEMES.map(([n,bg,ink,accent]) => { const b = document.createElement('button'); b.textContent = n; b.style.cssText = `background:${bg};color:${ink};border-bottom:5px solid ${accent}`; b.onclick = () => set({bg,ink,accent}); return b; }));
 
@@ -344,10 +348,62 @@ $('#bgFile').onchange = async e => {
 };
 $('#bgDel').onclick = () => { bgImg = null; blurCache = {}; db('readwrite',s=>s.delete('photo')); sync(); render(); };
 
-function styleList() {
-  $('#saved').replaceChildren(...styles.map((s,i) => { const d = document.createElement('div'), a = document.createElement('button'), x = document.createElement('button'); a.textContent = s.name; a.style.cssText = `background:${s.v.bg};color:${s.v.ink}`; a.onclick = () => { page = 0; set(s.v); }; x.textContent = '×'; x.setAttribute('aria-label',s.name+' 삭제'); x.onclick = () => { const old = styles; styles = styles.filter((_,j)=>j!==i); store(SKEY,styles); styleList(); toast('스타일을 지웠어요',()=>{ styles = old; store(SKEY,styles); styleList(); }); }; d.append(a,x); return d; }));
+/* ---------- 프리셋 ---------- */
+// 하나당 IndexedDB 기록 하나. 사진과 내 폰트도 함께 넣어 두어 나중에 바꿔도 프리셋은 그대로
+const snap = () => { const v = {...S}; CONTENT.forEach(k=>delete v[k]); return {v,photo:bgImg&&bgImg.src,av1:av[1]&&av[1].src,av2:av[2]&&av[2].src,font:S.font==='내 폰트'?fontBuf:null}; };
+async function apply(p) {
+  const keep = (k,d) => db('readwrite',s=>d?s.put(d,k):s.delete(k));
+  try { bgImg = p.photo ? await pic(p.photo) : null; } catch { bgImg = null; } blurCache = {}; keep('photo',bgImg&&p.photo);
+  for (const k of [1,2]) { try { const d = p['av'+k]; if (d) av[k] = await pic(d); else delete av[k]; } catch { delete av[k]; } keep('av'+k,av[k]&&p['av'+k]); }
+  const v = {...p.v};
+  if (v.font==='내 폰트') { try { if (p.font && p.font!==fontBuf) { await useFont(p.font); keep('font',p.font); } } catch {} if (!userFont) v.font = DEF.font; }
+  page = 0; set({...DEF,...v,...Object.fromEntries(CONTENT.map(k=>[k,S[k]]))});
 }
-$('#saveStyle').onclick = () => { const v = {...S}; CONTENT.forEach(k=>delete v[k]); const n = Math.max(0,...styles.map(s=>+s.name.split(' ')[1]||0))+1; styles = [...styles,{name:'스타일 '+n,v}]; store(SKEY,styles); styleList(); };
+const putP = async p => { const ok = await db('readwrite',s=>s.put(p,'p:'+p.id)); if (!ok) toast('저장 공간이 부족하거나 막혀 있어 저장하지 못했어요'); return !!ok; };
+const newId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function presetList() {
+  const box = $('#presets');
+  if (!presets.length) { const e = document.createElement('p'); e.className = 'hint'; e.textContent = '아직 저장한 프리셋이 없어요.'; return box.replaceChildren(e); }
+  const el = (t,c,x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  box.replaceChildren(...presets.map(p => {
+    const d = el('div','preset'), o = el('button','open'), sw = el('span','sw','가'), a = el('div','acts');
+    sw.style.background = p.v.grad ? `linear-gradient(135deg,${p.v.bg},${p.v.bg2})` : p.v.bg; if (p.photo) { sw.style.backgroundImage = `url("${p.photo}")`; sw.style.backgroundSize = 'cover'; }
+    sw.style.color = p.v.ink; sw.style.borderBottom = `5px solid ${p.v.accent}`; sw.setAttribute('aria-hidden','true');
+    o.append(sw,el('span','',p.name)); o.onclick = async () => { const old = snap(); await apply(p); toast(`‘${p.name}’을 불러왔어요`.replace('을 ',jong(p.name)===0?'를 ':'을 '),()=>apply(old)); };
+    const act = (t,fn) => { const b = el('button','',t); b.setAttribute('aria-label',`${p.name} ${t}`); b.onclick = fn; a.append(b); };
+    act('지금 설정으로 덮어쓰기',() => overwrite(p));
+    act('이름 바꾸기',async () => { const n = (prompt('새 이름',p.name)||'').trim().slice(0,30); if (!n || n===p.name) return; if (presets.some(q=>q.name===n)) return toast('같은 이름의 프리셋이 있어요'); const q = {...p,name:n}; if (await putP(q)) { presets = presets.map(x=>x.id===p.id?q:x); presetList(); } });
+    act('삭제',async () => { await db('readwrite',s=>s.delete('p:'+p.id)); presets = presets.filter(q=>q.id!==p.id); presetList(); toast('프리셋을 지웠어요',async()=>{ if (await putP(p)) { presets = [...presets,p].sort((a,b)=>a.at-b.at); presetList(); } }); });
+    d.append(o,a); return d;
+  }));
+}
+async function overwrite(p) { const put = async q => { if (!await putP(q)) return false; presets = presets.map(x=>x.id===q.id?q:x); presetList(); return true; }; if (await put({...p,font:null,...snap()})) toast('지금 설정으로 덮어썼어요',()=>put(p)); }
+$('#newPreset').onsubmit = async e => {
+  e.preventDefault(); const i = $('#presetName'), name = i.value.trim(); if (!name) { i.focus(); return toast('이름을 적어 주세요'); }
+  const same = presets.find(p=>p.name===name); if (same) { await overwrite(same); i.value = ''; i.blur(); return; }
+  const p = {id:newId(),at:Date.now(),name,...snap()}; if (!await putP(p)) return;
+  presets.push(p); presetList(); i.value = ''; i.blur(); toast('프리셋을 저장했어요'); try { navigator.storage.persist(); } catch {}
+};
+const b64 = buf => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(new Blob([buf])); });
+$('#expP').onclick = async () => {
+  if (!presets.length) return toast('내보낼 프리셋이 없어요');
+  const list = await Promise.all(presets.map(async p => ({...p,font:p.font?await b64(p.font):null}))), f = new File([JSON.stringify({excerptPresets:1,list})],'excerpt-presets.json',{type:'application/json'});
+  const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),60000);
+};
+// 가져온 파일은 아는 항목과 올바른 형식만 받음
+function clean(p) {
+  const v = {}; for (const k in DEF) { const x = p.v && p.v[k]; if (CONTENT.includes(k) || typeof x!==typeof DEF[k]) continue; if (/^#/.test(DEF[k]) && !/^#[0-9a-f]{6}$/i.test(x)) continue; if (typeof x==='number' && !isFinite(x)) continue; v[k] = x; }
+  const img = x => typeof x==='string' && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x) ? x : null;
+  if (v.ratio && !['auto','1:1','4:5','3:4','9:16','16:9'].includes(v.ratio)) delete v.ratio;
+  let font = null; if (typeof p.font==='string') try { font = Uint8Array.from(atob(p.font.split(',')[1]),c=>c.charCodeAt(0)).buffer; } catch {}
+  return {id:newId(),at:Date.now(),name:String(p.name||'프리셋').slice(0,30),v:{...Object.fromEntries(Object.entries(DEF).filter(([k])=>!CONTENT.includes(k))),...v},photo:img(p.photo),av1:img(p.av1),av2:img(p.av2),font};
+}
+$('#impP').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; let list;
+  try { const j = JSON.parse(await f.text()); if (!j.excerptPresets) throw 0; list = j.list.map(clean); } catch { return toast('프리셋 파일이 아니에요'); }
+  let n = 0; for (const p of list) { let name = p.name, i = 2; while (presets.some(q=>q.name===name)) name = `${p.name} (${i++})`; p.name = name; p.at += n; if (!await putP(p)) break; presets.push(p); n++; }
+  presetList(); if (n) toast(`프리셋 ${n}개를 가져왔어요`);
+};
 
 /* ---------- 저장 ---------- */
 let files = [], urls = [];
@@ -373,7 +429,7 @@ $('#share').onclick = async () => { try { await navigator.share({files}); } catc
 $('#down').onclick = () => files.forEach((f,i) => setTimeout(()=>{ const a = document.createElement('a'); a.href = urls[i]; a.download = f.name; a.click(); },i*250));
 $('#closeSheet').onclick = () => $('#sheet').close();
 
-fontButtons(); styleList(); sync(); render();
+fontButtons(); sync(); render();
 window.addEventListener('load', render);
 (async () => {
   const [f,p] = [await db('readonly',s=>s.get('font')),await db('readonly',s=>s.get('photo'))];
