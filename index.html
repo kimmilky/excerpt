@@ -15,7 +15,7 @@
 <link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -113,14 +113,14 @@
 <details class="sec" open>
 <summary><b>디자인</b><span id="vSkin"></span></summary>
 <div class="in">
-<div class="seg" data-seg="skin" id="skins"><button data-v="none">기본</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button></div>
+<div class="seg" data-seg="skin" id="skins"><button data-v="none">기본</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button><button data-v="glass">반짝 레트로창</button><button data-v="retro">픽셀 레트로창</button><button data-v="letter">편지지</button></div>
 <div class="field" data-plain><span>테두리</span><div class="seg" data-seg="frame"><button data-v="none">없음</button><button data-v="line">한 줄</button><button data-v="double">두 줄</button><button data-v="corner">모서리</button></div></div>
 <div class="grid2" data-doc><label>위쪽 글<input type="text" data-k="cap" placeholder="메모, 오늘의 문장"></label><label>날짜 또는 작은 글<input type="text" data-k="sub" placeholder="비워도 돼요"></label></div>
 <label class="check" data-memo><input type="checkbox" data-k="rule"> 노트처럼 줄 긋기</label>
-<div class="field" data-skin><span>오른쪽 위 그림</span><div class="seg" data-seg="icon"><button data-v="heart">하트</button><button data-v="cat">고양이</button><button data-v="rabbit">토끼</button><button data-v="bear">곰</button><button data-v="paw">발바닥</button><button data-v="star">별</button><button data-v="moon">달</button><button data-v="flower">꽃</button><button data-v="emoji">이모지</button><button data-v="img">내 그림</button><button data-v="none">없음</button></div>
+<div class="field" data-skin><span>장식 그림</span><div class="seg" data-seg="icon"><button data-v="heart">하트</button><button data-v="cat">고양이</button><button data-v="rabbit">토끼</button><button data-v="bear">곰</button><button data-v="paw">발바닥</button><button data-v="star">별</button><button data-v="moon">달</button><button data-v="flower">꽃</button><button data-v="emoji">이모지</button><button data-v="img">내 그림</button><button data-v="none">없음</button></div>
 <label id="emojiBox">이모지 (3개까지)<input type="text" data-k="emoji" autocomplete="off"></label>
 <div id="iconBox"><label class="btn file">그림 고르기<input type="file" id="iconFile" accept="image/*"></label> <span class="hint">배경이 투명한 PNG가 가장 예뻐요.</span></div></div>
-<label class="check" data-doc><input type="checkbox" data-k="peek"> 그림이 창 위로 빼꼼 나오게 하기</label>
+<label class="check" id="peekBox"><input type="checkbox" data-k="peek"> 그림이 창 위로 빼꼼 나오게 하기</label>
 </div></details>
 <details class="sec" data-chat>
 <summary><b>이름과 프로필</b><span id="vName"></span></summary>
@@ -147,7 +147,7 @@
 <details class="sec">
 <summary><b>배경 무늬와 사진</b><span id="vBg"></span></summary>
 <div class="in">
-<div class="field"><span>무늬</span><div class="seg" data-seg="pattern"><button data-v="none">없음</button><button data-v="lines">줄</button><button data-v="grid">모눈</button><button data-v="dots">점</button></div></div>
+<div class="field"><span>무늬</span><div class="seg" data-seg="pattern"><button data-v="none">없음</button><button data-v="lines">줄</button><button data-v="grid">모눈</button><button data-v="dots">점</button><button data-v="check">체크</button></div></div>
 <div class="row"><label class="btn file">배경 사진 넣기<input type="file" id="bgFile" accept="image/*"></label><button class="btn" id="bgDel" hidden>사진 빼기</button></div>
 <div id="photoOpts" hidden><label class="range">배경색 덮기<input type="range" data-k="dim" min="0" max="95"><output></output></label><label class="range">흐리게<input type="range" data-k="blur" min="0" max="10"><output></output></label><label class="range">사진 위치<input type="range" data-k="pos" min="0" max="100"><output></output></label></div>
 </div></details>
@@ -163,6 +163,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
