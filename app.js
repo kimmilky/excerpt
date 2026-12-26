@@ -2,10 +2,12 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
-const DEF = {text:SAMPLE,title:'',author:'',credit:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰'};
+const DEF = {text:SAMPLE,title:'',author:'',credit:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true};
 const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
-const PALS = [['분홍','#f7dfe3','#e3e3f2','#fdf5f7','#2b2226','#ee8f9b','#ffffff','#2b2226'],['딸기우유','#fbd3dd','#fdeef1','#ffffff','#33242a','#f2799a','#f3eff1','#2b2226'],['라벤더','#e4dcf4','#f6dfe9','#f9f7fd','#28233a','#a78bd8','#ffffff','#28233a'],['하늘','#d8e8f7','#ece4f5','#f5f9fd','#1f2a36','#6fa9e0','#ffffff','#1f2a36'],['밤 분홍','#3a2430','#1f2036','#17151a','#f3e8ec','#ee8199','#2d282f','#f3e8ec']];
+const DOC = '아침부터 눈이 내렸다. 창틀에 쌓인 눈을 손가락으로 쓸어 보다가, 문득 네가 했던 말이 떠올랐다.\n\n겨울은 기다리는 계절이라고 했지. ==기다리는 동안에는 무엇이든 조금씩 다정해진다고.== 그때는 웃어넘겼는데, 오늘은 그 말이 이상하게 오래 남았다.\n\n주전자에서 물 끓는 소리가 났다. 컵을 두 개 꺼내 놓고 나서야, 아직 혼자라는 걸 알았다. 그래도 하나를 도로 넣지는 않았다.\n\n“금방 올 거니까.”';
+const isChat = k => k==='im'||k==='dm', isDoc = k => k==='memo'||k==='win';
+const PALS = [['분홍','#f7dfe3','#e3e3f2','#fdf5f7','#2b2226','#ee8f9b','#ffffff','#2b2226'],['딸기우유','#fbd3dd','#fdeef1','#ffffff','#33242a','#f2799a','#f3eff1','#2b2226'],['라벤더','#e4dcf4','#f6dfe9','#f9f7fd','#28233a','#a78bd8','#ffffff','#28233a'],['하늘','#d8e8f7','#ece4f5','#f5f9fd','#1f2a36','#6fa9e0','#ffffff','#1f2a36'],['밤 분홍','#3a2430','#1f2036','#17151a','#f3e8ec','#ee8199','#2d282f','#f3e8ec'],['버터','#fbeecb','#fbe3dc','#fffdf5','#3a3226','#eab04c','#fff3d2','#3a3226'],['민트','#d5ede3','#e3e8f5','#f7fcfa','#20332c','#62b598','#ffffff','#20332c'],['쿠키','#ead9c8','#f3e3e0','#fdf9f4','#3b2d24','#b9835a','#f6eadd','#3b2d24']];
 const FONTS = [['Noto Serif KR','본명조'],['Gowun Batang','고운바탕'],['Nanum Myeongjo','나눔명조'],['Hahmlet','함렛'],['Pretendard Variable','프리텐다드'],['Gowun Dodum','고운돋움'],['Nanum Pen Script','나눔손글씨 펜']];
 const THEMES = [['종이','#f3f0ea','#2a2724','#94704a'],['백지','#ffffff','#1c1c1c','#7d7d7d'],['새벽','#dde5ee','#25303d','#54708f'],['이끼','#dde4d5','#273020','#607545'],['장미','#f5e4e4','#43272b','#ad5a68'],['와인','#38151e','#f2e0dd','#d39a99'],['잉크','#1a2843','#e6ebf5','#9fb6de'],['밤','#141619','#d9dce2','#8b9bb8']];
 const UNIT = {size:v=>v,lh:v=>(+v).toFixed(2),ls:v=>v,para:v=>v,dim:v=>v+'%',blur:v=>v,pos:v=>v+'%',margin:v=>v};
@@ -88,15 +90,15 @@ function drawLine(c, L, x, y, width, size, h, color, align) {
 
 /* ---------- 배치 ---------- */
 function flow(full, maxH) {
-  const inset = S.skin!=='none' ? S.size*.5 : 0, width = full-inset*2;
+  const ruled = S.rule && S.skin==='memo', inset = isChat(S.skin) ? S.size*.5 : 0, width = full-inset*2;
   const out = [], z = S.size, lh = z*S.lh, gap = z*S.para; let who = 0;
   const lines = (s,x,w,size,h,color,align,base,indent) => wrapText(s,w,size,base,indent).forEach(L => out.push({h,draw:(c,X,y)=>drawLine(c,L,X+inset+x,y,w,size,h,color,align)}));
-  const space = h => out.push({h,gap:1});
+  const space = h => { if (ruled) h = h>=lh*.5?lh:0; if (h) out.push({h,gap:1}); };
   const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim());
   for (let li = 0; li < src.length; li++) {
     const s = src[li]; let m;
     if (!s) { space(lh*.6); who = 0; continue; }
-    if (/^(-{3,}|\*{3,})$/.test(s)) { out.push({h:lh*1.4,draw:(c,X,y)=>{ c.fillStyle=S.accent; for (const d of [-1,0,1]) { c.beginPath(); c.arc(X+full/2+d*z*.7,y+lh*.7,z*.08,0,7); c.fill(); } }}); who = 0; continue; }
+    if (/^(-{3,}|\*{3,})$/.test(s)) { const dh = ruled?lh:lh*1.4; out.push({h:dh,draw:(c,X,y)=>{ c.fillStyle=S.accent; for (const d of [-1,0,1]) { c.beginPath(); c.arc(X+full/2+d*z*.7,y+dh/2,z*.08,0,7); c.fill(); } }}); who = 0; continue; }
     if (m = /^\[d\]\s*(.*)$/i.exec(s)) {
       const L = wrapText(m[1]||' ',full*.8,z*.76)[0]; if (who) space(z*.3); who = 0;
       out.push({h:z*2.1,draw:(c,X,y)=>{ const bw = L.w+z*1.3; c.fillStyle = rgba(S.accent,.14); round(c,X+(full-bw)/2,y+z*.2,bw,z*1.5,z); c.fill(); drawLine(c,L,X+(full-L.w)/2,y+z*.2,L.w,z*.76,z*1.5,rgba(S.ink,.7),'left'); }}); space(z*.35); continue;
@@ -126,13 +128,15 @@ function flow(full, maxH) {
       continue;
     }
     if (who) { space(z*.5); who = 0; }
-    if (m = /^(#{1,2})\s+(.*)$/.exec(s)) { const q = z*(m[1].length===1?1.4:1.15); lines(m[2],0,width,q,q*1.6,S.ink,S.align==='center'?'center':'left',{b:1}); space(z*.35); continue; }
+    if (m = /^(#{1,2})\s+(.*)$/.exec(s)) { const q = z*(m[1].length===1?(ruled?1.25:1.4):1.15); lines(m[2],0,width,q,ruled?lh:q*1.6,S.ink,S.align==='center'?'center':'left',{b:1}); space(z*.35); continue; }
     if (m = /^>\s*(.*)$/.exec(s)) { const at = out.length; lines(m[1]||' ',z*.9,width-z*.9,z,lh,rgba(S.ink,.82),S.align); for (const it of out.slice(at)) { const d = it.draw; it.draw = (c,X,y)=>{ c.fillStyle=S.accent; c.fillRect(X+inset,y,z*.09,lh+.6); d(c,X,y) } } space(gap); continue; }
     lines(s,0,width,z,lh,S.ink,S.align,{},S.indent?z:0); space(gap);
   }
   while (out.length && out[out.length-1].gap) out.pop();
-  return out;
+  return ruled ? snapRuns(out,lh) : out;
 }
+// 말풍선처럼 높이가 다른 것 뒤에는 다음 줄까지 빈칸을 채움
+function snapRuns(a, lh) { const o = []; for (const it of a) { o.push(it); const r = it.h/lh, miss = Math.ceil(r-.001)-r; if (miss>.001) o.push({h:miss*lh,gap:1}); } return o; }
 function round(c,x,y,w,h,r){ r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath() }
 
 const mix = (a,b,t) => '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
@@ -140,6 +144,10 @@ const dark = h => parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.59+par
 /* 채팅방 틀의 위치. 여백 슬라이더는 바깥 여백으로 쓰임 */
 function geo(foot) {
   const M = S.margin; if (S.skin==='none') return {x:M,w:W-M*2,top:M,bot:M+(foot?S.size*1.5:0)};
+  if (isDoc(S.skin)) {
+    const o = Math.max(24,M*.42), up = S.peek&&S.icon!=='none'?84:0, memo = S.skin==='memo', head = memo?92:80, bar = memo?92:S.sub?62:0, low = o+(foot?40:0), x = o+60;
+    return {o,oy:o+up,head,bar,low,x,w:W-x*2,top:o+up+head+(memo?(S.sub?84:36):48),bot:low+bar+(memo?34:48)};
+  }
   const o = Math.max(24,M*.42), head = S.skin==='im'?178:138, bar = 116, low = o+(foot?40:0), x = o+42;
   return {o,head,bar,low,x,w:W-x*2,top:o+head+34,bot:low+bar+38};
 }
@@ -175,7 +183,35 @@ function badge(c, x, y, s) {
   c.restore();
 }
 function fit(c,t,w) { if (c.measureText(t).width<=w) return t; const a = chars(t); while (a.length && c.measureText(a.join('')+'…').width>w) a.pop(); return a.join('')+'…'; }
+function docRoom(c, H) {
+  const {o,oy,head,bar,low} = geo(pages[0].foot), x = o, y = oy, w = W-o*2, h = H-oy-low, R = S.skin==='memo'?40:30, dk = dark(S.panel), k = c.getTransform().a, peek = S.peek&&S.icon!=='none';
+  if (peek) badge(c,x+w-(S.icon==='emoji'?125:135),y-(S.icon==='rabbit'?42:30),136);
+  c.save(); c.shadowColor = `rgba(60,30,45,${dk?.4:.16})`; c.shadowBlur = 44*k; c.shadowOffsetY = 12*k; c.fillStyle = S.panel; round(c,x,y,w,h,R); c.fill(); c.restore();
+  c.save(); round(c,x,y,w,h,R); c.clip(); c.fillStyle = S.skin==='win' ? rgba(S.accent,dk?.2:.16) : dk?'rgba(255,255,255,.05)':'rgba(255,255,255,.75)'; c.fillRect(x,y,w,head);
+  if (bar) { c.fillStyle = S.skin==='win' ? rgba(S.accent,.08) : dk?'rgba(255,255,255,.05)':'rgba(255,255,255,.75)'; c.fillRect(x,y+h-bar,w,bar); }
+  c.restore(); c.fillStyle = rgba(S.ink,.09); c.fillRect(x,y+head-1.5,w,1.5); if (bar) c.fillRect(x,y+h-bar,w,1.5);
+  c.textBaseline = 'middle'; c.lineCap = c.lineJoin = 'round'; const cy = y+head/2;
+  if (S.skin==='win') {
+    ['#ff8d87','#ffcf70','#86d796'].forEach((q,i)=>{ c.fillStyle = q; c.beginPath(); c.arc(x+44+i*36,cy,12,0,7); c.fill(); });
+    c.textAlign = 'center'; c.font = fontOf({b:1},25); c.fillStyle = rgba(S.ink,.72); c.fillText(fit(c,S.cap||'오늘의 문장',w-340),W/2,cy+1);
+    if (!peek) badge(c,x+w-54,cy,42);
+    if (S.sub) { c.font = fontOf({},21); c.fillStyle = rgba(S.ink,.55); c.fillText(fit(c,S.sub,w-100),W/2,y+h-bar/2+1); }
+    return;
+  }
+  c.strokeStyle = S.accent; c.lineWidth = 5; c.beginPath(); c.moveTo(x+46,cy-15); c.lineTo(x+31,cy); c.lineTo(x+46,cy+15); c.stroke();
+  c.textAlign = 'left'; c.font = fontOf({},29); c.fillStyle = S.accent; c.fillText(fit(c,S.cap||'메모',w-280),x+62,cy+1);
+  if (!peek) badge(c,x+w-54,cy,44);
+  else { c.lineWidth = 3; c.beginPath(); c.arc(x+w-54,cy,19,0,7); c.stroke(); for (const i of [-1,0,1]) { c.beginPath(); c.arc(x+w-54+i*8.5,cy,2.7,0,7); c.fill(); } }
+  if (S.sub) { c.textAlign = 'center'; c.font = fontOf({},21); c.fillStyle = rgba(S.ink,.45); c.fillText(fit(c,S.sub,w-120),W/2,y+head+42); }
+  // 아래 도구 막대: 체크, 사진기, 펜, 새 메모
+  const by = y+h-bar/2, at = i => x+w*(.13+i*.2467); c.strokeStyle = S.accent; c.lineWidth = 3.4; let q = at(0);
+  c.beginPath(); c.arc(q,by,17,0,7); c.stroke(); c.beginPath(); c.moveTo(q-7,by); c.lineTo(q-2,by+6); c.lineTo(q+8,by-6); c.stroke();
+  q = at(1); round(c,q-21,by-12,42,29,7); c.stroke(); c.beginPath(); c.arc(q,by+2,8,0,7); c.stroke(); c.beginPath(); c.moveTo(q-8,by-13); c.lineTo(q-5,by-18); c.lineTo(q+5,by-18); c.lineTo(q+8,by-13); c.stroke();
+  q = at(2); c.beginPath(); c.arc(q,by,18,0,7); c.stroke(); c.beginPath(); c.moveTo(q-7,by+16); c.lineTo(q-5,by-2); c.lineTo(q,by-11); c.lineTo(q+5,by-2); c.lineTo(q+7,by+16); c.stroke();
+  q = at(3); c.beginPath(); c.moveTo(q+3,by-15); c.lineTo(q-11,by-15); c.quadraticCurveTo(q-17,by-15,q-17,by-9); c.lineTo(q-17,by+11); c.quadraticCurveTo(q-17,by+17,q-11,by+17); c.lineTo(q+9,by+17); c.quadraticCurveTo(q+15,by+17,q+15,by+11); c.lineTo(q+15,by-2); c.moveTo(q-4,by+4); c.lineTo(q+17,by-17); c.stroke();
+}
 function room(c, H) {
+  if (isDoc(S.skin)) return docRoom(c,H);
   const {o,head,bar,low} = geo(pages[0].foot), x = o, y = o, w = W-o*2, h = H-o-low, R = 40, dk = dark(S.panel), im = S.skin==='im';
   c.save(); c.shadowColor = `rgba(60,30,45,${dk?.4:.14})`; c.shadowBlur = 40*c.getTransform().a; c.shadowOffsetY = 10*c.getTransform().a; c.fillStyle = S.panel; round(c,x,y,w,h,R); c.fill(); c.restore();
   c.save(); round(c,x,y,w,h,R); c.clip();
@@ -206,10 +242,10 @@ function room(c, H) {
 function layout() {
   const foot = !!(S.credit || (S.pageno && S.ratio!=='auto')), G = geo(foot), w = G.w, z = S.size, auto = S.ratio==='auto';
   const fixed = auto ? 0 : (([a,b]) => Math.round(W*b/a))(S.ratio.split(':').map(Number));
-  const head = [];
-  if (S.title) wrapText(S.title,w,z*1.6,{b:1}).forEach(L=>head.push({h:z*2.2,draw:(c,X,y)=>drawLine(c,L,X,y,w,z*1.6,z*2.2,S.ink,S.align==='center'?'center':'left')}));
-  if (S.author) wrapText(S.author,w,z*.8).forEach(L=>head.push({h:z*1.3,draw:(c,X,y)=>drawLine(c,L,X,y,w,z*.8,z*1.3,rgba(S.ink,.7),S.align==='center'?'center':'left')}));
-  if (head.length) head.push({h:z*1.3,gap:1,keep:1});
+  const head = [], ruled = S.rule && S.skin==='memo', RL = z*S.lh, doc = isDoc(S.skin), tz = z*(ruled?1.4:doc?1.45:1.6), th = ruled?RL:z*(doc?2:2.2);
+  if (S.title) wrapText(S.title,w,tz,{b:1}).forEach(L=>head.push({h:th,draw:(c,X,y)=>drawLine(c,L,X,y,w,tz,th,S.ink,S.align==='center'?'center':'left')}));
+  if (S.author) wrapText(S.author,w,z*.8).forEach(L=>head.push({h:ruled?RL:z*1.3,draw:(c,X,y)=>drawLine(c,L,X,y,w,z*.8,ruled?RL:z*1.3,rgba(S.ink,.7),S.align==='center'?'center':'left')}));
+  if (head.length) head.push({h:ruled?RL:z*(doc?.8:1.3),gap:1,keep:1});
   const avail = Math.max(z*3,(auto?7000:fixed)-G.top-G.bot);
   const list = [...head,...flow(w,avail)], ps = []; let cur = [], h = 0;
   for (const it of list) {
@@ -253,6 +289,7 @@ function draw(cv, i, scale) {
   if (S.frame==='corner') { c.lineWidth = 3; for (const [x,y,a,b] of [[f,f,1,1],[W-f,f,-1,1],[f,H-f,1,-1],[W-f,H-f,-1,-1]]) { c.beginPath(); c.moveTo(x+a*48,y); c.lineTo(x,y); c.lineTo(x,y+b*48); c.stroke(); } }
   }
   let y = G.top + (S.valign==='center' ? Math.max(0,(p.avail-p.h)/2) : 0);
+  if (S.rule && S.skin==='memo') { const L = S.size*S.lh, end = H-G.low-G.bar-6; let q = y; while (q-L > G.top-1) q -= L; c.fillStyle = rgba(S.accent,.24); for (q += L; q < end; q += L) c.fillRect(G.x,Math.round(q-S.size*.12),G.w,1.5); }
   for (const it of p.items) { it.draw && it.draw(c,G.x,y); y += it.h; }
   if (p.foot) {
     const q = skin?22:Math.max(22,S.size*.62), fy = skin?H-26:H-M; c.font = fontOf({},q); c.fillStyle = rgba(S.ink,.65); c.textBaseline = 'alphabetic';
@@ -273,7 +310,7 @@ function preview() {
   $('#prev').disabled = page===0; $('#next').disabled = page===pages.length-1;
 }
 async function fontsReady() {
-  const t = S.text+S.title+S.author+S.credit+S.n1+S.n2+S.room+S.emoji+S.status+S.ph+'메시지 보내기…0123456789/ 가';
+  const t = S.text+S.title+S.author+S.credit+S.n1+S.n2+S.room+S.cap+S.sub+'오늘의 문장메모'+S.emoji+S.status+S.ph+'메시지 보내기…0123456789/ 가';
   try { await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(`${w} 40px "${S.font}"`,t))),new Promise(r=>setTimeout(r,6000))]); } catch {}
 }
 let raf = 0, tick = 0, saveT = 0;
@@ -295,7 +332,7 @@ function sync() {
   $$('[data-k]').forEach(e => { const v = S[e.dataset.k]; if (e.type==='checkbox') e.checked = v; else if (e.value !== String(v)) e.value = v; const o = e.parentElement.querySelector('output'); if (o) o.textContent = UNIT[e.dataset.k](v); });
   $$('[data-seg]').forEach(g => [...g.children].forEach(b => b.setAttribute('aria-pressed',b.dataset.v===S[g.dataset.seg])));
   $$('#fonts button').forEach(b => b.setAttribute('aria-pressed',b.dataset.f===S.font));
-  $('#avDel1').hidden = !av[1]; $('#avDel2').hidden = !av[2]; $$('[data-skin]').forEach(e=>e.hidden=S.skin==='none');
+  $('#avDel1').hidden = !av[1]; $('#avDel2').hidden = !av[2]; $$('[data-skin]').forEach(e=>e.hidden=S.skin==='none'); $$('[data-chat]').forEach(e=>e.hidden=!isChat(S.skin)); $$('[data-doc]').forEach(e=>e.hidden=!isDoc(S.skin)); $$('[data-memo]').forEach(e=>e.hidden=S.skin!=='memo');
   $('#emojiBox').hidden = S.icon!=='emoji'; $('#iconBox').hidden = S.icon!=='img';
   $('#photoOpts').hidden = $('#bgDel').hidden = !bgImg;
 }
@@ -325,8 +362,15 @@ const pal = ([,bg,bg2,panel,ink,accent,b1,t1]) => ({bg,bg2,panel,ink,accent,b1,t
 $('#pals').append(...PALS.map(p => { const b = document.createElement('button'); b.textContent = p[0]; b.style.cssText = `background:linear-gradient(135deg,${p[1]},${p[2]});color:${p[4]};border-bottom:5px solid ${p[5]}`; b.onclick = () => set(pal(p)); return b; }));
 $('#skins').onclick = e => { const v = e.target.dataset.v; if (!v) return; const was = S.skin; page = 0;
   if (v==='none') return set(was==='none'?{}:{skin:v,grad:false,size:40,hl:'full'});
-  const o = {skin:v}; if (was==='none') Object.assign(o,pal(PALS[0]),{font:'Pretendard Variable',size:32,lh:1.8,wrap:'char',hl:'low',pattern:'dots',margin:100,indent:false});
-  if (S.text===SAMPLE) o.text = CHAT; set(o); if (!/^\[[12]\]/m.test(S.text)) toast('대사 줄 앞에 [1]이나 [2]를 붙이면 말풍선이 돼요'); };
+  if (v===was) return;
+  const old = {...S}, o = {skin:v}, moved = isDoc(v)!==isDoc(was) || was==='none';
+  if (was==='none') Object.assign(o,pal(PALS[0]),{pattern:'dots',margin:100,hl:'low',indent:false,frame:'none'});
+  if (moved) Object.assign(o,isDoc(v) ? {font:v==='memo'?'Gowun Dodum':'Gowun Batang',size:31,lh:1.95,wrap:'char',align:'justify',para:.4} : {font:'Pretendard Variable',size:32,lh:1.8,wrap:'char'});
+  if (v==='memo') { o.rule = true; if (!S.sub) { const d = new Date(); o.sub = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`; } }
+  if (moved && isDoc(v) && S.icon==='heart') o.icon = 'rabbit';
+  if ([SAMPLE,CHAT,DOC].includes(S.text)) o.text = isDoc(v)?DOC:CHAT; set(o);
+  if (isChat(v) && !/^\[[12]\]/m.test(S.text)) toast('대사 줄 앞에 [1]이나 [2]를 붙이면 말풍선이 돼요');
+  else if (moved && was!=='none') toast('글꼴과 크기도 디자인에 맞췄어요',()=>set(old)); };
 const square = im => { const c = document.createElement('canvas'), n = Math.min(im.width,im.height); c.width = c.height = 320; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,320,320); return c; };
 $('#iconFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f);

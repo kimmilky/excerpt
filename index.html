@@ -15,7 +15,7 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -31,7 +31,7 @@
     <button role="tab" data-tab="font" aria-selected="false">글꼴</button>
     <button role="tab" data-tab="bg" aria-selected="false">배경</button>
     <button role="tab" data-tab="layout" aria-selected="false">배치</button>
-    <button role="tab" data-tab="chat" aria-selected="false">대화</button>
+    <button role="tab" data-tab="chat" aria-selected="false">디자인</button>
     <button role="tab" data-tab="preset" aria-selected="false">프리셋</button>
   </nav>
 
@@ -106,8 +106,17 @@
     </div>
 
     <div data-pane="chat" hidden>
-      <div class="field"><span>채팅방 디자인</span><div class="seg" data-seg="skin" id="skins"><button data-v="none">없음</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button></div></div>
+      <div class="field"><span>디자인 고르기</span><div class="seg" data-seg="skin" id="skins"><button data-v="none">없음</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button></div></div>
       <div class="themes" id="pals" data-skin></div>
+      <div class="grid2" data-doc>
+        <label>위쪽 글<input type="text" data-k="cap" placeholder="메모, 오늘의 문장"></label>
+        <label>날짜 또는 작은 글<input type="text" data-k="sub" placeholder="비워도 돼요"></label>
+      </div>
+      <label class="check" data-memo><input type="checkbox" data-k="rule"> 노트처럼 줄 긋기</label>
+      <label class="check" data-doc><input type="checkbox" data-k="peek"> 그림이 창 위로 빼꼼 나오게 하기</label>
+      <div class="field" data-skin><span>오른쪽 위 그림</span><div class="seg" data-seg="icon"><button data-v="heart">하트</button><button data-v="cat">고양이</button><button data-v="rabbit">토끼</button><button data-v="bear">곰</button><button data-v="paw">발바닥</button><button data-v="star">별</button><button data-v="moon">달</button><button data-v="flower">꽃</button><button data-v="emoji">이모지</button><button data-v="img">내 그림</button><button data-v="none">없음</button></div>
+        <label id="emojiBox">이모지 (3개까지)<input type="text" data-k="emoji" autocomplete="off"></label>
+        <div id="iconBox"><label class="btn file">그림 고르기<input type="file" id="iconFile" accept="image/*"></label> <span class="hint">배경이 투명한 PNG가 가장 예뻐요.</span></div></div>
       <div class="field"><span>커서가 있는 줄을 바꾸기</span><div class="row"><button class="btn" data-bubble="[1] ">왼쪽</button><button class="btn" data-bubble="[2] ">오른쪽</button><button class="btn" data-bubble="[-] ">번역</button><button class="btn" data-bubble="[d] ">날짜</button></div></div>
       <p class="hint">글에 직접 적어도 돼요. [1] 왼쪽 대사, [2] 오른쪽 대사, [-] 바로 위 말풍선의 번역, [d] 날짜. 아무것도 없는 줄은 지문이 돼요.</p>
       <div class="grid2">
@@ -117,18 +126,15 @@
       <div class="row"><label class="btn file">왼쪽 프로필 사진<input type="file" id="av1" accept="image/*"></label><button class="btn" id="avDel1" hidden>빼기</button></div>
       <div class="row"><label class="btn file">오른쪽 프로필 사진<input type="file" id="av2" accept="image/*"></label><button class="btn" id="avDel2" hidden>빼기</button></div>
       <label class="check"><input type="checkbox" data-k="showName"> 말풍선 위에 이름 보이기</label>
-      <div class="grid2" data-skin>
+      <div class="grid2" data-chat>
         <label>채팅방 제목<input type="text" data-k="room" placeholder="비우면 왼쪽 이름"></label>
         <label>상태 글<input type="text" data-k="status" placeholder="예: 온라인"></label>
         <label class="wide">입력창 글<input type="text" data-k="ph" placeholder="메시지 보내기…"></label>
       </div>
-      <div class="field" data-skin><span>오른쪽 위 그림</span><div class="seg" data-seg="icon"><button data-v="heart">하트</button><button data-v="cat">고양이</button><button data-v="rabbit">토끼</button><button data-v="bear">곰</button><button data-v="paw">발바닥</button><button data-v="star">별</button><button data-v="moon">달</button><button data-v="flower">꽃</button><button data-v="emoji">이모지</button><button data-v="img">내 그림</button><button data-v="none">없음</button></div>
-        <label id="emojiBox">이모지 (3개까지)<input type="text" data-k="emoji" autocomplete="off"></label>
-        <div id="iconBox"><label class="btn file">그림 고르기<input type="file" id="iconFile" accept="image/*"></label> <span class="hint">배경이 투명한 PNG가 가장 예뻐요.</span></div></div>
-      <label class="check" data-skin><input type="checkbox" data-k="duo"> 위쪽에 두 사람 사진 같이 보이기</label>
+      <label class="check" data-chat><input type="checkbox" data-k="duo"> 위쪽에 두 사람 사진 같이 보이기</label>
       <div class="colors">
         <label data-skin>포인트<input type="color" data-k="accent"></label>
-        <label data-skin>채팅방<input type="color" data-k="panel"></label>
+        <label data-skin>안쪽 색<input type="color" data-k="panel"></label>
         <label>왼쪽 풍선<input type="color" data-k="b1"></label>
         <label>왼쪽 글자<input type="color" data-k="t1"></label>
         <label>오른쪽 풍선<input type="color" data-k="b2"></label>
@@ -153,6 +159,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
