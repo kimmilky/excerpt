@@ -2,12 +2,13 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
-const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:34,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',noteLines:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig',memoSeen:false,letterSeen:false,hTag:'기록 열람',hLoc:'구역 C-3 / 강우',hRec:'기록 중',hA:'#ffb37a',hB:'#7cc4ff',tz:100,az:100,cz:100};
+const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:34,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',noteLines:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig',memoSeen:false,letterSeen:false,homeSeen:false,hmPhoto:true,hmName:'',hmLine:'눈이 오면 생각나는 사람',hmMood:'설렘',hmToday:'12',hmTotal:'1226',hmSong:'겨울 산책',hmBoard:'일기장',hmTabs:'홈, 일기, 사진',hTag:'기록 열람',hLoc:'구역 C-3 / 강우',hRec:'기록 중',hA:'#ffb37a',hB:'#7cc4ff',tz:100,az:100,cz:100};
 const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
 const DOC = '아침부터 눈이 내렸다. 창틀에 쌓인 눈을 손가락으로 쓸어 보다가, 문득 네가 했던 말이 떠올랐다.\n\n겨울은 기다리는 계절이라고 했지. ==기다리는 동안에는 무엇이든 조금씩 다정해진다고.== 그때는 웃어넘겼는데, 오늘은 그 말이 이상하게 오래 남았다.\n\n주전자에서 물 끓는 소리가 났다. 컵을 두 개 꺼내 놓고 나서야, 아직 혼자라는 걸 알았다. 그래도 하나를 도로 넣지는 않았다.\n\n“금방 올 거니까.”';
 const HUDT = '무전기 너머로 낮은 잡음이 깔렸다. 비는 두 시간째 그치지 않았다.\n\n[1] “거기 상황은 어때.”\n[2] “이상 없습니다. 조금 춥습니다.”\n\n짧은 침묵이 흘렀다. 그가 헛기침을 하고 나서야, 다시 목소리가 들렸다.\n\n[1] “……곧 데리러 간다. 버텨.”';
-const isChat = k => k==='im'||k==='dm', isDoc = k => ['memo','win','glass','retro','letter','hud'].includes(k), hasRule = () => S.noteLines && (S.skin==='memo'||S.skin==='letter');
+const HOMET = '아침부터 눈이 내렸다. 창틀에 쌓인 눈을 쓸어 보다가, 문득 네가 했던 말이 떠올랐다.\n\n[1] 오늘은 일찍 왔네.\n[2] 응, 보고 싶어서.\n\n그때는 웃어넘겼는데, 오늘은 그 말이 이상하게 오래 남았다.\n\n[1] 추운데 손 이리 줘. 따뜻한 거 마시러 가자.';
+const isChat = k => k==='im'||k==='dm', isDoc = k => ['memo','win','glass','retro','letter','hud','home'].includes(k), hasRule = () => S.noteLines && (S.skin==='memo'||S.skin==='letter');
 const PALS = [['분홍','#f7dfe3','#e3e3f2','#fdf5f7','#2b2226','#ee8f9b','#ffffff','#2b2226'],['딸기우유','#fbd3dd','#fdeef1','#ffffff','#33242a','#f2799a','#f3eff1','#2b2226'],['라벤더','#e4dcf4','#f6dfe9','#f9f7fd','#28233a','#a78bd8','#ffffff','#28233a'],['하늘','#d8e8f7','#ece4f5','#f5f9fd','#1f2a36','#6fa9e0','#ffffff','#1f2a36'],['밤 분홍','#3a2430','#1f2036','#17151a','#f3e8ec','#ee8199','#2d282f','#f3e8ec'],['버터','#fbeecb','#fbe3dc','#fffdf5','#3a3226','#eab04c','#fff3d2','#3a3226'],['민트','#d5ede3','#e3e8f5','#f7fcfa','#20332c','#62b598','#ffffff','#20332c'],['편지지','#c3dbee','#d3e4f2','#fbf6e3','#4a4543','#d982ae','#ffffff','#4a4543'],['회색 창','#f0ecee','#e2dfe4','#ffffff','#2b282b','#e0668c','#f1eef0','#2b282b'],['전술 청록','#0b1015','#101c22','#0f171d','#e6edf0','#6fd6c6','#22303a','#e6edf0','#ffb37a','#7cc4ff'],['전술 초록','#0b110c','#141f13','#101810','#e6eee2','#8fd07c','#243223','#e6eee2','#f0c26a','#86d8c0'],['전술 호박','#130f0a','#20180d','#19140d','#f3eadb','#f0b35a','#33291a','#f3eadb','#ff9b73','#a9cf8c'],['전술 적색','#130c0e','#211217','#191114','#f3e7e8','#f0707a','#35232a','#f3e7e8','#ffb98a','#9fc0f0'],['쿠키','#ead9c8','#f3e3e0','#fdf9f4','#3b2d24','#b9835a','#f6eadd','#3b2d24']];
 const FONTS = [['Noto Serif KR','본명조'],['Gowun Batang','고운바탕'],['Nanum Myeongjo','나눔명조'],['Hahmlet','함렛'],['Pretendard Variable','프리텐다드'],['Gowun Dodum','고운돋움'],['Nanum Pen Script','나눔손글씨 펜']];
 const THEMES = [['종이','#f3f0ea','#2a2724','#94704a'],['백지','#ffffff','#1c1c1c','#7d7d7d'],['새벽','#dde5ee','#25303d','#54708f'],['이끼','#dde4d5','#273020','#607545'],['장미','#f5e4e4','#43272b','#ad5a68'],['와인','#38151e','#f2e0dd','#d39a99'],['잉크','#1a2843','#e6ebf5','#9fb6de'],['밤','#141619','#d9dce2','#8b9bb8']];
@@ -89,6 +90,7 @@ function wrapText(s, width, size, base = {}, indent = 0) {
 function rgba(h,a){ const n = parseInt(h.slice(1),16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})` }
 
 const who = k => { const q = S['c'+k]; return dark(S.skin==='none'?S.bg:S.panel) && dark(q) ? mix(q,'#ffffff',.38) : q; };
+const deep = () => dark(S.panel) ? S.accent : '#'+[1,3,5].map(i=>Math.max(0,parseInt(S.accent.slice(i,i+2),16)-62).toString(16).padStart(2,'0')).join(''); // 글자로 써도 읽히는 포인트 색
 function drawLine(c, L, x, y, width, size, h, color, align) {
   let extraS = 0, extraA = 0; x += L.indent; width -= L.indent;
   const free = width - L.w + S.ls;
@@ -138,11 +140,11 @@ function flow(full, maxH) {
   const out = [], z = S.size, lh = z*S.lh, gap = z*S.para; let who = 0;
   const lines = (s,x,w,size,h,color,align,base,indent) => wrapText(s,w,size,base,indent).forEach(L => out.push({h,draw:(c,X,y)=>drawLine(c,L,X+inset+x,y,w,size,h,color,align)}));
   const space = h => { if (ruled) h = h>=lh*.5?lh:0; if (h) out.push({h,gap:1}); };
-  const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim()).flatMap(splitPics).map(x=>x.replace(/^((?:\*{1,3}|__|~~|==|\[[AB]\])+)\s*(\[[12-]\]|#{1,2}(?=\s)|>)\s*/i,'$2 $1'));
+  let num = 0; const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim()).flatMap(splitPics).map(x=>x.replace(/^((?:\*{1,3}|__|~~|==|\[[AB]\])+)\s*(\[[12-]\]|#{1,2}(?=\s)|>)\s*/i,'$2 $1'));
   for (let li = 0; li < src.length; li++) {
     const s = src[li]; let m;
     if (!s) { space(lh*.6); who = 0; continue; }
-    if (/^(-{3,}|\*{3,})$/.test(s)) { const dh = ruled?lh:lh*1.4; out.push({h:dh,draw:(c,X,y)=>{ c.fillStyle=S.accent; for (const d of [-1,0,1]) { if (S.skin==='hud') { if (d) c.fillRect(d<0?X:X+full/2+z*.6,y+dh/2-1,full/2-z*.6,2); else c.fillRect(X+full/2-z*.13,y+dh/2-z*.13,z*.26,z*.26); continue; } if (S.skin==='glass'||S.skin==='retro') { pixHeart(c,X+full/2+d*z*1.3,y+dh/2,z*.8); continue; } if (S.skin==='letter') { star(c,X+full/2+d*z*1.1,y+dh/2,z*.55,S.accent,d*.2); continue; } c.beginPath(); c.arc(X+full/2+d*z*.7,y+dh/2,z*.08,0,7); c.fill(); } }}); who = 0; continue; }
+    if (/^(-{3,}|\*{3,})$/.test(s)) { const dh = ruled?lh:lh*1.4; out.push({h:dh,draw:(c,X,y)=>{ c.fillStyle=S.accent; for (const d of [-1,0,1]) { if (S.skin==='hud') { if (d) c.fillRect(d<0?X:X+full/2+z*.6,y+dh/2-1,full/2-z*.6,2); else c.fillRect(X+full/2-z*.13,y+dh/2-z*.13,z*.26,z*.26); continue; } if (['glass','retro','home'].includes(S.skin)) { pixHeart(c,X+full/2+d*z*1.3,y+dh/2,z*.8); continue; } if (S.skin==='letter') { star(c,X+full/2+d*z*1.1,y+dh/2,z*.55,S.accent,d*.2); continue; } c.beginPath(); c.arc(X+full/2+d*z*.7,y+dh/2,z*.08,0,7); c.fill(); } }}); who = 0; continue; }
     if (m = /^\[d\]\s*(.*)$/i.exec(s)) {
       const L = wrapText(m[1]||' ',full*.8,z*.76)[0]; if (who) space(z*.3); who = 0;
       out.push({h:z*2.1,draw:(c,X,y)=>{ const bw = L.w+z*1.3; c.fillStyle = rgba(S.accent,.14); round(c,X+(full-bw)/2,y+z*.2,bw,z*1.5,z); c.fill(); drawLine(c,L,X+(full-L.w)/2,y+z*.2,L.w,z*.76,z*1.5,rgba(S.ink,.7),'left'); }}); space(z*.35); continue;
@@ -158,6 +160,21 @@ function flow(full, maxH) {
       while (/^\[-\]/.test(src[li+1]||'')) rows.push(...wrapText(src[++li].replace(/^\[-\]\s*/,'')||' ',w,z*.9).map(L=>({L,col:rgba(S.ink,.68),size:z*.9})));
       const per = Math.max(1,Math.floor((maxH-pad*1.1-nh)/bh));
       for (let i = 0; i < rows.length; i += per) { const part = rows.slice(i,i+per), top = i||ph ? 0 : nh; frame(top+part.length*bh+pad,(c,x,y)=>{ if (top) name(c,x,y); part.forEach((a,n)=>drawLine(c,a.L,x,y+top+n*bh,w,a.size,bh,a.col,'left')); }); }
+      continue;
+    }
+    if ((m = /^\[([12-])\]\s*(.*)$/.exec(s)) && S.skin==='home') {
+      const k = m[1]==='-' ? (who||'1') : m[1], pad = z*.7, bh = z*Math.min(S.lh,1.6), top = z*1.5, fs = S.hmPhoto ? z*3 : 0, tx = pad+(fs?fs+z*.7:0), w = full-tx-pad, isPh = t => /^(\[사진\d+\]\s*)+$/.test(t);
+      if (!who) space(z*.2); who = k; const no = ++num, rows = [], add = (t,q,col) => rows.push(...wrapText(t||' ',w,q).map(L=>({L,col,size:q}))), soft = rgba(S.ink,.68);
+      const frame = (h,head,fn) => { out.push({h,draw:(c,X,y)=>{
+        c.fillStyle = dark(S.panel)?mix(S.panel,'#ffffff',.04):mix(S.panel,'#ffffff',.6); round(c,X,y,full,h,14); c.fill();
+        if (head) { c.save(); c.clip(); c.fillStyle = rgba(S.accent,.17); c.fillRect(X,y,full,top); c.restore(); const q = z*.72; if (S.showName && S['n'+k]) drawLine(c,wrapText(S['n'+k],full*.7,q,{b:1})[0],X+pad,y,full*.7,q,top,deep(),'left'); const L = wrapText('No.'+no,full*.3,q)[0]; drawLine(c,L,X+full-pad-L.w,y,L.w,q,top,soft,'left'); }
+        c.strokeStyle = mix(S.accent,S.panel,.5); c.lineWidth = 2; round(c,X,y,full,h,14); c.stroke(); fn(c,X,y+(head?top:0));
+      }}); space(z*.4); };
+      if (isPh(m[2]) && m[1]!=='-') { const b = photoBox(m[2],w*S.pw/100,maxH-top-pad*2), h = Math.max(fs,b.h); frame(top+h+pad*2,1,(c,x,y)=>{ if (fs) faceSq(c,k,x+pad,y+pad,fs); b.draw(c,x+tx,y+pad); }); continue; }
+      if (m[1]==='-') li--; else add(m[2],z,S.ink);
+      for (;;) { const nx = src[li+1]||''; let q; if (/^\[-\]/.test(nx)) add(nx.replace(/^\[-\]\s*/,''),z*.9,soft); else if ((q = /^\[([12])\]\s*(.*)$/.exec(nx)) && q[1]===k && !isPh(q[2])) add(q[2],z,S.ink); else break; li++; }
+      const per = Math.max(1,Math.floor((maxH-top-pad*2)/bh));
+      for (let i = 0; i < rows.length; i += per) { const part = rows.slice(i,i+per), th = part.length*bh, h = Math.max(i?0:fs,th), H1 = !i; frame((H1?top:0)+h+pad*2,H1,(c,x,y)=>{ if (H1 && fs) faceSq(c,k,x+pad,y+pad,fs); part.forEach((a,n)=>drawLine(c,a.L,x+tx,y+pad+(h-th)/2+n*bh,w,a.size,bh,a.col,'left')); }); }
       continue;
     }
     if (m = /^\[([12-])\]\s*(.*)$/.exec(s)) {
@@ -207,6 +224,12 @@ const dark = h => parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.59+par
 function geo(foot) {
   const cs = Math.max(1,S.cz/100);
   const M = S.margin; if (S.skin==='none') return {x:M,w:W-M*2,top:M,bot:M+(foot?S.size*1.5*cs:0)};
+  if (S.skin==='home') {
+    const o = Math.max(24,M*.42), tabs = S.hmTabs.split(/[,，]/).map(t=>t.trim()).filter(Boolean).slice(0,5), tw = tabs.length?62:0, cw = W-o*2-tw, ix = o+34, iw = cw-68;
+    const L = [[S.hmName||S.n1,48],[S.hmLine,40],[S.hmMood,54]].map(([t,h])=>t?h:0), lh = L.reduce((a,b)=>a+b,0), ph = S.ratio==='16:9' ? 0 : Math.max(S.hmPhoto?170:0,lh); // 납작한 비율에서는 글 자리를 위해 프로필을 뺌
+    const r1 = S.hmToday||S.hmTotal||S.hmSong ? 48 : 0, py = o+32+r1+60, prof = ph?ph+40:0, by = py+(prof?prof+16:0), bh = S.hmBoard||S.sub ? 74 : 0, bar = 34+48*cs;
+    return {o,oy:o,cw,tabs,ix,iw,r1,L,lh,ph,py,prof,by,bh,bar,low:o,x:ix+36,w:iw-72,top:by+bh+30,bot:o+bar+32};
+  }
   if (S.skin==='hud') {
     const o = Math.max(24,M*.42), x = o+56, head = (S.hTag?158:112)+36, bar = S.hRec||foot ? 40+44*cs : 24;
     return {o,oy:o,head,bar,low:o,x,w:W-x*2,top:o+head+34,bot:o+bar+34};
@@ -267,6 +290,42 @@ function star(c, x, y, s, col, rot = 0, shadow) {
   c.beginPath(); for (let i=0;i<10;i++) { const a = -Math.PI/2+i*Math.PI/5, q = s*(i%2?.25:.5); c.lineTo(Math.cos(a)*q,Math.sin(a)*q); } c.closePath(); c.fillStyle = c.strokeStyle = col; c.lineJoin = 'round'; c.lineWidth = s*.07; c.fill(); c.shadowColor = 'transparent'; c.stroke(); c.restore();
 }
 function tape(c, x, y, w, h, rot, col) { c.save(); c.translate(x,y); c.rotate(rot); c.globalAlpha = .82; c.fillStyle = col; c.beginPath(); c.moveTo(-w/2,-h/2); c.lineTo(w/2,-h/2); for (let i=1;i<=6;i++) c.lineTo(w/2+(i%2?-5:0),-h/2+h*i/6); c.lineTo(-w/2,h/2); for (let i=5;i>=0;i--) c.lineTo(-w/2+(i%2?5:0),-h/2+h*i/6); c.fill(); c.restore(); }
+function faceSq(c, k, x, y, d) {
+  c.save(); round(c,x,y,d,d,Math.min(16,d*.12)); c.clip();
+  if (av[k]) { c.imageSmoothingQuality = 'high'; c.drawImage(av[k],x,y,d,d); }
+  else { const g = c.createLinearGradient(0,y,0,y+d); g.addColorStop(0,mix(S.accent,S.panel,.72)); g.addColorStop(1,mix(S.accent,S.panel,.45)); c.fillStyle = g; c.fillRect(x,y,d,d); c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.arc(x+d/2,y+d*.4,d*.17,0,7); c.fill(); c.beginPath(); c.arc(x+d/2,y+d,d*.35,0,7); c.fill(); }
+  c.restore(); c.strokeStyle = mix(S.accent,S.panel,.45); c.lineWidth = 2; round(c,x,y,d,d,Math.min(16,d*.12)); c.stroke();
+}
+function homeRoom(c, H, n) {
+  const G = geo(pages[0].foot), {o,cw,tabs,ix,iw,r1,L,lh,ph,py,prof,by,bh,bar} = G, h = H-o*2, A = S.accent, dk = dark(S.panel), k = c.getTransform().a, edge = mix(A,S.ink,.08), thin = mix(A,S.panel,.5), card = dk?mix(S.panel,A,.12):mix(A,'#ffffff',.9), soft = rgba(S.ink,.68), T = deep();
+  c.textBaseline = 'middle';
+  tabs.forEach((t,i) => { const y = o+120+i*64; c.fillStyle = i?mix(A,S.panel,dk?.45:.25):card; round(c,o+cw-16,y,80,54,13); c.fill(); c.strokeStyle = edge; c.lineWidth = 3; c.stroke(); c.textAlign = 'center'; c.font = fontOf({b:1},21); c.fillStyle = i?(dk?'#ffffff':mix(S.ink,A,.12)):T; c.fillText(fit(c,t,52),o+cw+32,y+28); });
+  c.save(); c.shadowColor = `rgba(60,30,45,${dk?.4:.18})`; c.shadowBlur = 34*k; c.shadowOffsetY = 10*k; c.fillStyle = card; round(c,o,o,cw,h,30); c.fill(); c.restore();
+  c.strokeStyle = edge; c.lineWidth = 4; round(c,o,o,cw,h,30); c.stroke();
+  if (tabs.length) { c.fillStyle = card; c.fillRect(o+cw-4,o+122,28,50); }
+  c.save(); c.setLineDash([9,7]); c.strokeStyle = thin; c.lineWidth = 2; round(c,o+17,o+17,cw-34,h-34,18); c.stroke(); c.restore();
+  const y1 = o+32+22;
+  if (r1) {
+    c.textAlign = 'left'; let q = ix+4; const put = (t,b,col) => { c.font = fontOf(b?{b:1}:{},21); c.fillStyle = col; c.fillText(t,q,y1); q += c.measureText(t).width; };
+    if (S.hmToday) { put('TODAY ',0,soft); put(fit(c,S.hmToday,130),1,T); } if (S.hmToday&&S.hmTotal) put('  │  ',0,rgba(S.ink,.35)); if (S.hmTotal) { put('TOTAL ',0,soft); put(fit(c,S.hmTotal,150),0,soft); }
+    if (S.hmSong) { c.font = fontOf({},20); const t = fit(c,S.hmSong,300), w = c.measureText(t).width+64, x = ix+iw-w; c.fillStyle = S.panel; round(c,x,y1-20,w,40,20); c.fill(); c.strokeStyle = thin; c.lineWidth = 2; c.stroke(); c.fillStyle = c.strokeStyle = T; c.beginPath(); c.ellipse(x+23,y1+8,6,4.6,-.3,0,7); c.fill(); c.lineWidth = 2.6; c.beginPath(); c.moveTo(x+28,y1+7); c.lineTo(x+28,y1-11); c.quadraticCurveTo(x+31,y1-5,x+36,y1-3); c.stroke(); c.fillStyle = S.ink; c.fillText(t,x+46,y1+1); }
+  }
+  c.textAlign = 'center'; c.font = fontOf({b:1},36); c.fillStyle = T; c.fillText(fit(c,S.cap||'오늘의 문장',iw-40),ix+iw/2,py-32);
+  const panel = (y,q) => { c.fillStyle = S.panel; round(c,ix,y,iw,q,18); c.fill(); c.strokeStyle = thin; c.lineWidth = 2.5; c.stroke(); };
+  if (prof) {
+    panel(py,prof); const on = S.hmPhoto; if (on) faceSq(c,1,ix+20,py+20+(ph-170)/2,170);
+    const x = ix+(on?216:30), w = ix+iw-24-x; let y = py+20+(ph-lh)/2; c.textAlign = 'left';
+    if (L[0]) { c.font = fontOf({b:1},32); c.fillStyle = T; c.fillText(fit(c,S.hmName||S.n1,w),x,y+22); y += L[0]; }
+    if (L[1]) { c.font = fontOf({},25); c.fillStyle = S.ink; c.fillText(fit(c,S.hmLine,w),x,y+17); y += L[1]; }
+    if (L[2]) { c.font = fontOf({},21); const a = '기분', aw = c.measureText(a).width; c.font = fontOf({b:1},21); const t = fit(c,S.hmMood,w-aw-90), tw = c.measureText(t).width; c.fillStyle = card; round(c,x,y+8,aw+tw+72,42,10); c.fill(); c.strokeStyle = thin; c.lineWidth = 2; c.stroke(); c.fillStyle = A; heart(c,x+aw+30,y+29,17); c.fillStyle = T; c.fillText(t,x+aw+48,y+30); c.font = fontOf({},21); c.fillStyle = soft; c.fillText(a,x+14,y+30); }
+  }
+  panel(by,H-o-bar-by);
+  if (bh) { const y = by+44; c.textAlign = 'left'; c.font = fontOf({b:1},27); c.fillStyle = S.ink; c.fillText(fit(c,S.hmBoard,G.w*.55),G.x,y); c.textAlign = 'right'; c.font = fontOf({},21); c.fillStyle = soft; c.fillText(fit(c,S.sub,G.w*.42),G.x+G.w,y+1); c.fillStyle = thin; c.fillRect(G.x,by+bh,G.w,2.5); }
+  const y = H-o-17-(bar-17)/2, q = 22*S.cz/100; let x = ix+iw-6; const num = S.pageno && pages.length>1 ? `${n+1} / ${pages.length}` : '';
+  c.font = fontOf({},q); c.fillStyle = soft; if (num) { c.textAlign = 'right'; c.fillText(num,x,y); x -= c.measureText(num).width+24; }
+  const many = S.icon==='emoji' && chars(S.emoji.trim()).length>1; if (S.icon!=='none') for (let i=0;i<(many?1:3);i++) { badge(c,x-14,y,26); x -= many?100:36; }
+  c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = fontOf({},q); c.fillStyle = soft; c.fillText(fit(c,credit(),x-ix-24),ix+4,y);
+}
 function hudRoom(c, H, n) {
   const {o,head,bar,x,w} = geo(pages[0].foot), r = W-o, b = H-o, A = S.accent, soft = rgba(S.ink,.66), R = x+w;
   c.fillStyle = rgba(A,.055); if (S.pattern!=='grid' && S.pattern!=='check') { for (let q=60;q<W;q+=60) c.fillRect(q,0,1.5,H); for (let q=60;q<H;q+=60) c.fillRect(0,q,W,1.5); }
@@ -370,6 +429,7 @@ function docRoom(c, H) {
 }
 function room(c, H, n) {
   if (S.skin==='hud') return hudRoom(c,H,n);
+  if (S.skin==='home') return homeRoom(c,H,n);
   if (['glass','retro','letter'].includes(S.skin)) return decoRoom(c,H);
   if (isDoc(S.skin)) return docRoom(c,H);
   const {o,head,bar,low} = geo(pages[0].foot), x = o, y = o, w = W-o*2, h = H-o-low, R = 40, dk = dark(S.panel), im = S.skin==='im';
@@ -452,7 +512,7 @@ function draw(cv, i, scale) {
   let y = G.top + (S.valign==='center' ? Math.max(0,(p.avail-p.h)/2) : 0);
   if (hasRule()) { const L = S.size*S.lh, end = H-G.low-G.bar-6; let q = y; while (q-L > G.top-1) q -= L; c.fillStyle = rgba(S.accent,.24); for (q += L; q < end; q += L) c.fillRect(G.x,Math.round(q-S.size*.12),G.w,1.5); }
   for (const it of p.items) { it.draw && it.draw(c,G.x,y); y += it.h; }
-  if (p.foot && S.skin!=='hud') {
+  if (p.foot && S.skin!=='hud' && S.skin!=='home') {
     const q = (skin?22:Math.max(22,S.size*.62))*S.cz/100, fy = skin?H-G.low/2+q*.3:H-M; c.font = fontOf({},q); c.fillStyle = rgba(S.ink,.65); c.textBaseline = 'alphabetic';
     const num = S.pageno && pages.length>1;
     if (skin && S.pattern==='check') { // 체크무늬 위에서도 표기가 잘 읽히게 바탕을 깔아 줌
@@ -475,7 +535,7 @@ function preview() {
   $('#prev').disabled = page===0; $('#next').disabled = page===pages.length-1;
 }
 async function fontsReady() {
-  const t = S.text+S.title+S.author+credit()+S.n1+S.n2+S.room+S.cap+S.sub+S.hTag+S.hLoc+S.hRec+'작전 기록'+'오늘의 문장메모'+S.emoji+S.status+S.ph+'메시지 보내기…0123456789/ 가';
+  const t = S.text+S.title+S.author+credit()+S.n1+S.n2+S.room+S.cap+S.sub+S.hmName+S.hmLine+S.hmMood+S.hmToday+S.hmTotal+S.hmSong+S.hmBoard+S.hmTabs+'TODAY TOTAL No. 기분 │'+S.hTag+S.hLoc+S.hRec+'작전 기록'+'오늘의 문장메모'+S.emoji+S.status+S.ph+'메시지 보내기…0123456789/ 가';
   try { await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(`${w} 40px "${S.font}"`,t))),new Promise(r=>setTimeout(r,6000))]); } catch {}
 }
 let raf = 0, tick = 0, saveT = 0;
@@ -505,7 +565,7 @@ function sync() {
   $('#dotA').style.background = S.cA; $('#dotB').style.background = S.cB;
   put('vTitle',[S.title,S.author,credit()].filter(Boolean).join(' · ')); put('vFont',`${(FONTS.find(f=>f[0]===S.font)||['','내 폰트'])[1]} · ${S.size}`); put('vLay',`${lab('ratio',S.ratio)} · ${lab('align',S.align)}`);
   put('vSkin',lab('skin',S.skin)); put('vName',[S.n1,S.n2].filter(Boolean).join(', ')); put('vBg',bgImg?'내 사진':lab('pattern',S.pattern));
-  const th = S.skin==='none' ? THEMES.find(t=>t[1]===S.bg&&t[2]===S.ink) : PALS.find(t=>t[1]===S.bg&&t[5]===S.accent); put('vCol',th?th[0]:'직접 고른 색'); $$('[data-chat]').forEach(e=>e.hidden=!isChat(S.skin)); $$('[data-doc]').forEach(e=>e.hidden=!isDoc(S.skin)); $$('[data-memo]').forEach(e=>e.hidden=S.skin!=='memo'&&S.skin!=='letter'); const hud = S.skin==='hud'; $('#peekBox').hidden = !isDoc(S.skin)||S.skin==='letter'||hud; $('#iconField').hidden = S.skin==='none'||hud; $$('[data-hud]').forEach(e=>e.hidden=!hud); $$('[data-bub]').forEach(e=>e.hidden=!hud&&!isChat(S.skin)); $$('#pals [data-tac="1"]').forEach(e=>e.style.order=hud?-1:0);
+  const th = S.skin==='none' ? THEMES.find(t=>t[1]===S.bg&&t[2]===S.ink) : PALS.find(t=>t[1]===S.bg&&t[5]===S.accent); put('vCol',th?th[0]:'직접 고른 색'); $$('[data-chat]').forEach(e=>e.hidden=!isChat(S.skin)); $$('[data-doc]').forEach(e=>e.hidden=!isDoc(S.skin)); $$('[data-memo]').forEach(e=>e.hidden=S.skin!=='memo'&&S.skin!=='letter'); const hud = S.skin==='hud'; $('#peekBox').hidden = !isDoc(S.skin)||S.skin==='letter'||hud||S.skin==='home'; $$('[data-home]').forEach(e=>e.hidden=S.skin!=='home'); $$('[data-av]').forEach(e=>e.hidden=S.skin!=='home'&&!isChat(S.skin)); $('#iconField').hidden = S.skin==='none'||hud; $$('[data-hud]').forEach(e=>e.hidden=!hud); $$('[data-bub]').forEach(e=>e.hidden=!hud&&S.skin!=='home'&&!isChat(S.skin)); $$('#pals [data-tac="1"]').forEach(e=>e.style.order=hud?-1:0);
   $('#emojiBox').hidden = S.icon!=='emoji'; $('#iconBox').hidden = S.icon!=='img';
   $('#photoOpts').hidden = $('#bgDel').hidden = !bgImg;
 }
@@ -557,8 +617,9 @@ $('#skins').onclick = e => { const v = e.target.dataset.v; if (!v) return; const
   const o = {skin:v};
   if (v!=='none' && ['bg','ink','accent'].every(k=>S[k]===DEF[k])) Object.assign(o,pal(PALS.find(q=>q[0]===(v==='hud'?'전술 청록':v==='letter'?'편지지':v==='retro'?'회색 창':'분홍'))),S.pattern==='none'?{pattern:'dots'}:{});
   if (v==='letter' && !S.letterSeen) { o.letterSeen = true; if (['none','dots'].includes(S.pattern)) o.pattern = 'check'; }
+  if (v==='home' && !S.homeSeen) { o.homeSeen = true; if (!S.sub) { const d = new Date(); o.sub = `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${'일월화수목금토'[d.getDay()]}`; } }
   if (v==='memo' && !S.memoSeen) { o.memoSeen = true; if (!S.sub) { const d = new Date(); o.sub = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`; } }
-  if (v!=='none' && [SAMPLE,CHAT,DOC,HUDT].includes(S.text)) o.text = v==='hud'?HUDT:isDoc(v)?DOC:CHAT; set(o);
+  if (v!=='none' && [SAMPLE,CHAT,DOC,HUDT,HOMET].includes(S.text)) o.text = v==='hud'?HUDT:v==='home'?HOMET:isDoc(v)?DOC:CHAT; set(o);
   if (v==='hud' && !dark(S.panel)) toast('어두운 전술 색으로 바꿀까요?',()=>set(pal(PALS.find(q=>q[0]==='전술 청록'))),'바꾸기');
   if (isChat(v) && !/^\[[12]\]/m.test(S.text)) toast('대사 줄 앞에 [1]이나 [2]를 붙이면 말풍선이 돼요'); };
 const square = im => { const c = document.createElement('canvas'), n = Math.min(im.width,im.height); c.width = c.height = 320; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,320,320); return c; };
