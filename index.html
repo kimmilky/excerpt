@@ -15,7 +15,7 @@
 <link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -56,7 +56,7 @@
 <summary><b>대사 색</b><span id="vWho"></span></summary>
 <div class="in">
 <div class="colors"><label>A 대사<input type="color" data-k="cA"></label><label>B 대사<input type="color" data-k="cB"></label></div>
-<p class="hint">대사를 드래그해서 고른 뒤 A나 B 버튼을 누르세요. 고르지 않고 누르면 커서가 있는 줄 전체에 색이 들어가요.</p>
+<p class="hint">대사를 드래그해서 고른 뒤 A나 B 버튼을 누르세요. 고르지 않고 누르면 커서가 있는 줄 전체에 색이 들어가요. 같은 버튼을 다시 누르면 빠져요.</p>
 </div></details>
 <details class="sec">
 <summary><b>제목과 표기</b><span id="vTitle"></span></summary>
@@ -66,6 +66,9 @@
 <label>부제 또는 작가<input type="text" data-k="author" placeholder="비워도 돼요"></label>
 <div class="wide field"><span>아래쪽 표기</span><div class="pair"><input type="text" data-k="credit" aria-label="아래쪽 표기 앞 칸" placeholder="작가"><i aria-hidden="true">│</i><input type="text" data-k="credit2" aria-label="아래쪽 표기 뒤 칸" placeholder="캐릭터 이름"></div></div>
 </div>
+<label class="range">제목 크기<input type="range" data-k="tz" min="50" max="220" step="5"><output></output></label>
+<label class="range">부제 크기<input type="range" data-k="az" min="50" max="220" step="5"><output></output></label>
+<label class="range">표기 크기<input type="range" data-k="cz" min="50" max="250" step="5"><output></output></label>
 </div></details>
 <details class="sec">
 <summary><b>글꼴과 간격</b><span id="vFont"></span></summary>
@@ -160,6 +163,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

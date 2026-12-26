@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
-const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:34,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig',memoSeen:false};
+const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:34,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig',memoSeen:false,tz:100,az:100,cz:100};
 const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
 const DOC = '아침부터 눈이 내렸다. 창틀에 쌓인 눈을 손가락으로 쓸어 보다가, 문득 네가 했던 말이 떠올랐다.\n\n겨울은 기다리는 계절이라고 했지. ==기다리는 동안에는 무엇이든 조금씩 다정해진다고.== 그때는 웃어넘겼는데, 오늘은 그 말이 이상하게 오래 남았다.\n\n주전자에서 물 끓는 소리가 났다. 컵을 두 개 꺼내 놓고 나서야, 아직 혼자라는 걸 알았다. 그래도 하나를 도로 넣지는 않았다.\n\n“금방 올 거니까.”';
@@ -10,7 +10,7 @@ const isChat = k => k==='im'||k==='dm', isDoc = k => k==='memo'||k==='win';
 const PALS = [['분홍','#f7dfe3','#e3e3f2','#fdf5f7','#2b2226','#ee8f9b','#ffffff','#2b2226'],['딸기우유','#fbd3dd','#fdeef1','#ffffff','#33242a','#f2799a','#f3eff1','#2b2226'],['라벤더','#e4dcf4','#f6dfe9','#f9f7fd','#28233a','#a78bd8','#ffffff','#28233a'],['하늘','#d8e8f7','#ece4f5','#f5f9fd','#1f2a36','#6fa9e0','#ffffff','#1f2a36'],['밤 분홍','#3a2430','#1f2036','#17151a','#f3e8ec','#ee8199','#2d282f','#f3e8ec'],['버터','#fbeecb','#fbe3dc','#fffdf5','#3a3226','#eab04c','#fff3d2','#3a3226'],['민트','#d5ede3','#e3e8f5','#f7fcfa','#20332c','#62b598','#ffffff','#20332c'],['쿠키','#ead9c8','#f3e3e0','#fdf9f4','#3b2d24','#b9835a','#f6eadd','#3b2d24']];
 const FONTS = [['Noto Serif KR','본명조'],['Gowun Batang','고운바탕'],['Nanum Myeongjo','나눔명조'],['Hahmlet','함렛'],['Pretendard Variable','프리텐다드'],['Gowun Dodum','고운돋움'],['Nanum Pen Script','나눔손글씨 펜']];
 const THEMES = [['종이','#f3f0ea','#2a2724','#94704a'],['백지','#ffffff','#1c1c1c','#7d7d7d'],['새벽','#dde5ee','#25303d','#54708f'],['이끼','#dde4d5','#273020','#607545'],['장미','#f5e4e4','#43272b','#ad5a68'],['와인','#38151e','#f2e0dd','#d39a99'],['잉크','#1a2843','#e6ebf5','#9fb6de'],['밤','#141619','#d9dce2','#8b9bb8']];
-const UNIT = {size:v=>v,lh:v=>(+v).toFixed(2),ls:v=>v,para:v=>v,dim:v=>v+'%',blur:v=>v,pos:v=>v+'%',margin:v=>v,pw:v=>v+'%',pr:v=>v};
+const UNIT = {size:v=>v,lh:v=>(+v).toFixed(2),ls:v=>v,para:v=>v,dim:v=>v+'%',blur:v=>v,pos:v=>v+'%',margin:v=>v,pw:v=>v+'%',pr:v=>v,tz:v=>v+'%',az:v=>v+'%',cz:v=>v+'%'};
 
 const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
 const store = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)) } catch {} };
@@ -30,13 +30,28 @@ async function db(mode, fn, again = true) {
 }
 
 /* ---------- 글 해석 ---------- */
-function inline(s, st = {}) {
-  const w = /\[([AB])\](.+?)\[\/\1\]/i.exec(s);
-  if (w) return [...inline(s.slice(0,w.index),st), ...inline(w[2],{...st,c:w[1].toUpperCase()}), ...inline(s.slice(w.index+w[0].length),st)];
-  const m = /(\*\*|__|~~|==|\*)(?=\S)(.+?)\1/.exec(s);
-  if (!m) return s ? [{t:s,st}] : [];
-  const k = {'**':'b','__':'u','~~':'s','==':'h','*':'i'}[m[1]];
-  return [...inline(s.slice(0,m.index),st), ...inline(m[2],{...st,[k]:1}), ...inline(s.slice(m.index+m[0].length),st)];
+// 표시를 켜고 끄는 방식으로 읽어서, 굵게와 대사 색 등이 어떤 순서로 겹쳐도 됨
+const MK = {'**':'b','__':'u','~~':'s','==':'h','*':'i'};
+function inline(s, base = {}) {
+  const T = [], re = /\*+|_+|~+|=+|\[\/?[AB]\]/gi; let m;
+  while (m = re.exec(s)) {
+    const t = m[0], n = t.length;
+    if (t[0]==='[') T.push({at:m.index,n,c:t.toUpperCase()});
+    else if (t[0]==='*' && n<=3) { if (n>1) T.push({at:m.index,n:2,k:'**'}); if (n!==2) T.push({at:m.index+(n>1?2:0),n:1,k:'*'}); }
+    else if (t[0]!=='*' && n===2) T.push({at:m.index,n,k:t});
+  }
+  const open = {}; // 짝이 없는 기호는 글자 그대로 둠
+  for (const t of T) if (t.k) { const o = open[t.k]; if (o) { o.on = t.on = 1; open[t.k] = null; } else if (/\S/.test(s[t.at+t.n]||' ')) open[t.k] = t; }
+  const out = [], cs = [], f = {}; let p = 0, trim = false;
+  const put = e => { let t = s.slice(p,e); if (trim && t) { t = t.replace(/^\s+/,''); trim = false; } if (!t) return; const st = {...base}; for (const k in f) if (f[k]) st[k] = 1; if (cs.length) st.c = cs[cs.length-1]; out.push({t,st}); };
+  for (const t of T) {
+    if (!t.c && !t.on) continue;
+    put(t.at); p = t.at+t.n;
+    if (t.k) f[MK[t.k]] = !f[MK[t.k]];
+    else if (t.c[1]==='/') { const q = cs.lastIndexOf(t.c[2]); if (q>=0) cs.splice(q,1); }
+    else { cs.push(t.c[1]); trim = true; }
+  }
+  put(s.length); return out;
 }
 const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ko',{granularity:'grapheme'}) : null;
 const chars = s => seg ? [...seg.segment(s)].map(x=>x.segment) : [...s];
@@ -121,7 +136,7 @@ function flow(full, maxH) {
   const out = [], z = S.size, lh = z*S.lh, gap = z*S.para; let who = 0;
   const lines = (s,x,w,size,h,color,align,base,indent) => wrapText(s,w,size,base,indent).forEach(L => out.push({h,draw:(c,X,y)=>drawLine(c,L,X+inset+x,y,w,size,h,color,align)}));
   const space = h => { if (ruled) h = h>=lh*.5?lh:0; if (h) out.push({h,gap:1}); };
-  const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim()).flatMap(splitPics).map(x=>/^\[[AB]\]/i.test(x)&&!/\[\/[AB]\]/i.test(x)?`[${x[1]}]${x.slice(3).trim()}[/${x[1]}]`:x);
+  const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim()).flatMap(splitPics).map(x=>x.replace(/^((?:\*{1,3}|__|~~|==|\[[AB]\])+)\s*(\[[12-]\]|#{1,2}(?=\s)|>)\s*/i,'$2 $1'));
   for (let li = 0; li < src.length; li++) {
     const s = src[li]; let m;
     if (!s) { space(lh*.6); who = 0; continue; }
@@ -175,12 +190,13 @@ const mix = (a,b,t) => '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)
 const dark = h => parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.59+parseInt(h.slice(5,7),16)*.11 < 128;
 /* 채팅방 틀의 위치. 여백 슬라이더는 바깥 여백으로 쓰임 */
 function geo(foot) {
-  const M = S.margin; if (S.skin==='none') return {x:M,w:W-M*2,top:M,bot:M+(foot?S.size*1.5:0)};
+  const cs = Math.max(1,S.cz/100);
+  const M = S.margin; if (S.skin==='none') return {x:M,w:W-M*2,top:M,bot:M+(foot?S.size*1.5*cs:0)};
   if (isDoc(S.skin)) {
-    const o = Math.max(24,M*.42), up = S.peek&&S.icon!=='none'?84:0, memo = S.skin==='memo', head = memo?92:80, bar = memo?92:S.sub?62:0, low = o+(foot?40:0), x = o+60;
+    const o = Math.max(24,M*.42), up = S.peek&&S.icon!=='none'?84:0, memo = S.skin==='memo', head = memo?92:80, bar = memo?92:S.sub?62:0, low = o+(foot?40*cs:0), x = o+60;
     return {o,oy:o+up,head,bar,low,x,w:W-x*2,top:o+up+head+(memo?(S.sub?84:36):48),bot:low+bar+(memo?34:48)};
   }
-  const o = Math.max(24,M*.42), head = S.skin==='im'?178:138, bar = 116, low = o+(foot?40:0), x = o+42;
+  const o = Math.max(24,M*.42), head = S.skin==='im'?178:138, bar = 116, low = o+(foot?40*cs:0), x = o+42;
   return {o,head,bar,low,x,w:W-x*2,top:o+head+34,bot:low+bar+38};
 }
 const av = {};
@@ -274,9 +290,9 @@ function room(c, H) {
 function layout() {
   const foot = !!(credit() || (S.pageno && S.ratio!=='auto')), G = geo(foot), w = G.w, z = S.size, auto = S.ratio==='auto';
   const fixed = auto ? 0 : (([a,b]) => Math.round(W*b/a))(S.ratio.split(':').map(Number));
-  const head = [], ruled = S.rule && S.skin==='memo', RL = z*S.lh, doc = isDoc(S.skin), tz = z*(ruled?1.4:doc?1.45:1.6), th = ruled?RL:z*(doc?2:2.2);
+  const head = [], ruled = S.rule && S.skin==='memo', RL = z*S.lh, doc = isDoc(S.skin), tz = z*(ruled?1.4:doc?1.45:1.6)*S.tz/100, th = ruled?Math.ceil(tz*1.15/RL)*RL:tz*1.375, sz = z*.8*S.az/100, sh = ruled?Math.ceil(sz*1.15/RL)*RL:sz*1.625;
   if (S.title) wrapText(S.title,w,tz,{b:1}).forEach(L=>head.push({h:th,draw:(c,X,y)=>drawLine(c,L,X,y,w,tz,th,S.ink,S.align==='center'?'center':'left')}));
-  if (S.author) wrapText(S.author,w,z*.8).forEach(L=>head.push({h:ruled?RL:z*1.3,draw:(c,X,y)=>drawLine(c,L,X,y,w,z*.8,ruled?RL:z*1.3,rgba(S.ink,.7),S.align==='center'?'center':'left')}));
+  if (S.author) wrapText(S.author,w,sz).forEach(L=>head.push({h:sh,draw:(c,X,y)=>drawLine(c,L,X,y,w,sz,sh,rgba(S.ink,.7),S.align==='center'?'center':'left')}));
   if (head.length) head.push({h:ruled?RL:z*(doc?.8:1.3),gap:1,keep:1});
   const avail = Math.max(z*3,(auto?7000:fixed)-G.top-G.bot);
   const list = [...head,...flow(w,avail)], ps = []; let cur = [], h = 0;
@@ -324,9 +340,9 @@ function draw(cv, i, scale) {
   if (S.rule && S.skin==='memo') { const L = S.size*S.lh, end = H-G.low-G.bar-6; let q = y; while (q-L > G.top-1) q -= L; c.fillStyle = rgba(S.accent,.24); for (q += L; q < end; q += L) c.fillRect(G.x,Math.round(q-S.size*.12),G.w,1.5); }
   for (const it of p.items) { it.draw && it.draw(c,G.x,y); y += it.h; }
   if (p.foot) {
-    const q = skin?22:Math.max(22,S.size*.62), fy = skin?H-26:H-M; c.font = fontOf({},q); c.fillStyle = rgba(S.ink,.65); c.textBaseline = 'alphabetic';
+    const q = (skin?22:Math.max(22,S.size*.62))*S.cz/100, fy = skin?H-G.low/2+q*.3:H-M; c.font = fontOf({},q); c.fillStyle = rgba(S.ink,.65); c.textBaseline = 'alphabetic';
     const num = S.pageno && pages.length>1; 
-    if (credit()) { c.textAlign = num?'left':S.align==='center'?'center':'right'; c.fillText(fit(c,credit(),W-M*2-(num?160:0)),num?M:S.align==='center'?W/2:W-M,fy); }
+    if (credit()) { c.textAlign = num?'left':S.align==='center'?'center':'right'; c.fillText(fit(c,credit(),W-M*2-(num?160*Math.max(1,S.cz/100):0)),num?M:S.align==='center'?W/2:W-M,fy); }
     if (num) { c.textAlign = credit()?'right':'center'; c.fillText(`${i+1} / ${pages.length}`,credit()?W-M:W/2,fy); }
   }
 }
@@ -391,12 +407,29 @@ $('#tools').onpointerdown = e => e.preventDefault(); // 선택 영역 유지
 $('#tools').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; ta.focus();
   const {selectionStart:a,selectionEnd:z,value:v} = ta, k = b.dataset.wrap;
-  if (k) { // 여러 줄을 선택해도 줄마다 적용
-    const t = v.slice(a,z), r = t ? t.split('\n').map(l=>l.trim()?l.replace(/^(\s*)(.*?)(\s*)$/,`$1${k}$2${k}$3`):l).join('\n') : k+k;
-    edit(a,z,r,t?a:a+k.length,t?a+r.length:a+k.length);
-  } else if (b.dataset.line==='---') { const r = '\n---\n'; edit(z,z,r,z+r.length,z+r.length); }
+  if (k) mark(k,k);
+  else if (b.dataset.line==='---') { const r = '\n---\n'; edit(z,z,r,z+r.length,z+r.length); }
   else prefix(b.dataset.line);
 };
+// 고른 글에 표시를 붙이고, 이미 있으면 뗌. 줄 앞의 말풍선, 소제목, 인용 표시는 밖에 둠
+const HEAD = /^\s*(?:\[[12-]\]\s*|#{1,2}\s+|>\s*)?/, LAY = /^(?:\*\*|\*|__|~~|==|\[[AB]\])/i, LAYE = /(?:\*\*|\*|__|~~|==|\[\/[AB]\])$/i;
+function mark(o, c) {
+  let {selectionStart:a,selectionEnd:z,value:v} = ta; const who = o[0]==='[';
+  if (a===z) { const r = o+c; return edit(a,z,r,a+o.length,a+o.length); }
+  const run = (t,ch) => { let n = 0; while (t[t.length-1-n]===ch) n++; return n; }, l = v.slice(0,a), rt = v.slice(z);
+  if (l.endsWith(o) && rt.startsWith(c) && (o!=='*' || run(l,'*')!==2)) return edit(a-o.length,z+c.length,v.slice(a,z),a-o.length,z-o.length);
+  const peel = b => { const L = [], R = []; let m; while (m = LAY.exec(b)) { L.push(m[0]); b = b.slice(m[0].length); } while (m = LAYE.exec(b)) { R.unshift(m[0]); b = b.slice(0,-m[0].length); } return {L,R,b}; };
+  const lines = v.slice(a,z).split('\n').map(x => { const h = HEAD.exec(x)[0], e = /\s*$/.exec(x.slice(h.length))[0]; return {h,e,...peel(x.slice(h.length,x.length-e.length))}; });
+  const real = lines.filter(q=>q.b), has = q => q.L.includes(o) && (q.R.includes(c)||who), off = real.length && real.every(has);
+  const t = lines.map(q => {
+    if (!q.b) return q.h+q.L.join('')+q.R.join('')+q.e;
+    if (who) { q.L = q.L.filter(x=>x[0]!=='['); q.R = q.R.filter(x=>x[0]!=='['); q.b = q.b.replace(/\[\/?[AB]\]/gi,'').trim(); }
+    else if (has(q)) { q.L.splice(q.L.indexOf(o),1); q.R.splice(q.R.lastIndexOf(c),1); }
+    const w = off ? [q.L.join(''),q.R.join('')] : [o+q.L.join(''),q.R.join('')+c];
+    return q.h+w[0]+q.b+w[1]+q.e;
+  }).join('\n');
+  edit(a,z,t,a,a+t.length);
+}
 function prefix(p) { const {selectionStart:a,value:v} = ta, s = v.lastIndexOf('\n',a-1)+1, old = /^(\[[12d-]\] ?|\[[AB]\] ?(?!.*\[\/)|#{1,2} |> ?)/.exec(v.slice(s)), n = old?old[0].length:0, add = old&&old[0]===p?'':p, c = Math.max(s,a-n)+add.length; edit(s,s+n,add,c,c); }
 $$('[data-bubble]').forEach(b => b.onclick = () => prefix(b.dataset.bubble));
 const pal = ([,bg,bg2,panel,ink,accent,b1,t1]) => ({bg,bg2,panel,ink,accent,b1,t1,b2:accent,t2:'#ffffff',grad:true});
@@ -423,11 +456,13 @@ for (const k of [1,2]) {
 
 $('#tools2').onpointerdown = e => { if (!e.target.closest('label')) e.preventDefault(); };
 $$('[data-who]').forEach(b => b.onclick = () => {
-  ta.focus(); const {selectionStart:a,selectionEnd:z,value:v} = ta, w = b.dataset.who, t = v.slice(a,z);
-  if (!t.trim()) return prefix(`[${w}] `);
-  const un = t.replace(/\[\/?[AB]\]/gi,''), same = t.includes(`[${w}]`); // 같은 색을 다시 누르면 색을 뺌
-  const n = same ? un : un.split('\n').map(l=>l.trim()?l.replace(/^(\s*(?:\[[12-]\]\s*)?)(.*?)(\s*)$/,(_,p,q,e)=>`${p}[${w}]${q}[/${w}]${e}`):l).join('\n');
-  edit(a,z,n,a,a+n.length);
+  ta.focus(); const w = b.dataset.who, v = ta.value;
+  if (ta.selectionStart===ta.selectionEnd) { // 고르지 않았으면 커서가 있는 줄 전체
+    const a = ta.selectionStart, s = v.lastIndexOf('\n',a-1)+1, e = v.indexOf('\n',a)<0?v.length:v.indexOf('\n',a);
+    if (!v.slice(s,e).replace(HEAD,'').trim()) return edit(a,a,`[${w}][/${w}]`,a+3,a+3);
+    ta.setSelectionRange(s,e); mark(`[${w}]`,`[/${w}]`); ta.setSelectionRange(ta.selectionEnd,ta.selectionEnd); return;
+  }
+  mark(`[${w}]`,`[/${w}]`);
 });
 const savePics = () => db('readwrite',s=>s.put(Object.fromEntries(Object.entries(pics).map(([n,i])=>[n,i.src])),'pics'));
 function insertPic(t) { const a = ta.selectionEnd, v = ta.value, pre = a && v[a-1]!=='\n' ? '\n':'', post = v[a]==='\n' ? '':'\n', r = pre+t+post; edit(a,a,r,a+r.length,a+r.length); }
