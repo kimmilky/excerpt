@@ -77,9 +77,12 @@
       <div class="themes" id="themes"></div>
       <div class="colors">
         <label>배경<input type="color" data-k="bg"></label>
+        <label>배경 끝색<input type="color" data-k="bg2"></label>
         <label>글자<input type="color" data-k="ink"></label>
         <label>포인트<input type="color" data-k="accent"></label>
       </div>
+      <label class="check"><input type="checkbox" data-k="grad"> 배경에서 끝색으로 그라데이션</label>
+      <div class="field"><span>형광펜 모양</span><div class="seg" data-seg="hl"><button data-v="full">전체</button><button data-v="low">아래쪽만</button></div></div>
       <div class="field"><span>무늬</span><div class="seg" data-seg="pattern"><button data-v="none">없음</button><button data-v="lines">줄</button><button data-v="grid">모눈</button><button data-v="dots">점</button></div></div>
       <div class="row"><label class="btn file">배경 사진 넣기<input type="file" id="bgFile" accept="image/*"></label><button class="btn" id="bgDel" hidden>사진 빼기</button></div>
       <div id="photoOpts" hidden>
@@ -103,13 +106,26 @@
     </div>
 
     <div data-pane="chat" hidden>
-      <p class="hint">글에서 줄 앞에 [1] 또는 [2]를 붙이면 말풍선이 돼요. 아래 버튼을 누르면 커서가 있는 줄에 붙어요.</p>
-      <div class="row"><button class="btn" data-bubble="[1] ">왼쪽 말풍선</button><button class="btn" data-bubble="[2] ">오른쪽 말풍선</button></div>
+      <div class="field"><span>채팅방 디자인</span><div class="seg" data-seg="skin" id="skins"><button data-v="none">없음</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button></div></div>
+      <div class="themes" id="pals" data-skin></div>
+      <div class="field"><span>커서가 있는 줄을 바꾸기</span><div class="row"><button class="btn" data-bubble="[1] ">왼쪽</button><button class="btn" data-bubble="[2] ">오른쪽</button><button class="btn" data-bubble="[-] ">번역</button><button class="btn" data-bubble="[d] ">날짜</button></div></div>
+      <p class="hint">글에 직접 적어도 돼요. [1] 왼쪽 대사, [2] 오른쪽 대사, [-] 바로 위 말풍선의 번역, [d] 날짜. 아무것도 없는 줄은 지문이 돼요.</p>
       <div class="grid2">
         <label>왼쪽 이름<input type="text" data-k="n1" placeholder="비워도 돼요"></label>
         <label>오른쪽 이름<input type="text" data-k="n2" placeholder="비워도 돼요"></label>
       </div>
+      <div class="row"><label class="btn file">왼쪽 프로필 사진<input type="file" id="av1" accept="image/*"></label><button class="btn" id="avDel1" hidden>빼기</button></div>
+      <div class="row"><label class="btn file">오른쪽 프로필 사진<input type="file" id="av2" accept="image/*"></label><button class="btn" id="avDel2" hidden>빼기</button></div>
+      <label class="check"><input type="checkbox" data-k="showName"> 말풍선 위에 이름 보이기</label>
+      <div class="grid2" data-skin>
+        <label>채팅방 제목<input type="text" data-k="room" placeholder="비우면 왼쪽 이름"></label>
+        <label>상태 글<input type="text" data-k="status" placeholder="예: 온라인"></label>
+        <label class="wide">입력창 글<input type="text" data-k="ph" placeholder="메시지 보내기…"></label>
+      </div>
+      <label class="check" data-skin><input type="checkbox" data-k="duo"> 위쪽에 두 사람 사진 같이 보이기</label>
       <div class="colors">
+        <label data-skin>포인트<input type="color" data-k="accent"></label>
+        <label data-skin>채팅방<input type="color" data-k="panel"></label>
         <label>왼쪽 풍선<input type="color" data-k="b1"></label>
         <label>왼쪽 글자<input type="color" data-k="t1"></label>
         <label>오른쪽 풍선<input type="color" data-k="b2"></label>
