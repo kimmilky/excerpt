@@ -15,7 +15,7 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -122,6 +122,9 @@
         <label>상태 글<input type="text" data-k="status" placeholder="예: 온라인"></label>
         <label class="wide">입력창 글<input type="text" data-k="ph" placeholder="메시지 보내기…"></label>
       </div>
+      <div class="field" data-skin><span>오른쪽 위 그림</span><div class="seg" data-seg="icon"><button data-v="heart">하트</button><button data-v="cat">고양이</button><button data-v="rabbit">토끼</button><button data-v="bear">곰</button><button data-v="paw">발바닥</button><button data-v="star">별</button><button data-v="moon">달</button><button data-v="flower">꽃</button><button data-v="emoji">이모지</button><button data-v="img">내 그림</button><button data-v="none">없음</button></div>
+        <label id="emojiBox">이모지 (3개까지)<input type="text" data-k="emoji" autocomplete="off"></label>
+        <div id="iconBox"><label class="btn file">그림 고르기<input type="file" id="iconFile" accept="image/*"></label> <span class="hint">배경이 투명한 PNG가 가장 예뻐요.</span></div></div>
       <label class="check" data-skin><input type="checkbox" data-k="duo"> 위쪽에 두 사람 사진 같이 보이기</label>
       <div class="colors">
         <label data-skin>포인트<input type="color" data-k="accent"></label>
@@ -150,6 +153,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

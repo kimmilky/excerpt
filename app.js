@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
-const DEF = {text:SAMPLE,title:'',author:'',credit:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true};
+const DEF = {text:SAMPLE,title:'',author:'',credit:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰'};
 const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
 const PALS = [['분홍','#f7dfe3','#e3e3f2','#fdf5f7','#2b2226','#ee8f9b','#ffffff','#2b2226'],['딸기우유','#fbd3dd','#fdeef1','#ffffff','#33242a','#f2799a','#f3eff1','#2b2226'],['라벤더','#e4dcf4','#f6dfe9','#f9f7fd','#28233a','#a78bd8','#ffffff','#28233a'],['하늘','#d8e8f7','#ece4f5','#f5f9fd','#1f2a36','#6fa9e0','#ffffff','#1f2a36'],['밤 분홍','#3a2430','#1f2036','#17151a','#f3e8ec','#ee8199','#2d282f','#f3e8ec']];
@@ -151,6 +151,29 @@ function face(c, k, x, y, d) {
   c.restore();
 }
 function heart(c,x,y,s) { c.beginPath(); c.moveTo(x,y+s*.45); c.bezierCurveTo(x-s*.75,y-s*.05,x-s*.5,y-s*.55,x-s*.22,y-s*.45); c.quadraticCurveTo(x-s*.06,y-s*.4,x,y-s*.22); c.quadraticCurveTo(x+s*.06,y-s*.4,x+s*.22,y-s*.45); c.bezierCurveTo(x+s*.5,y-s*.55,x+s*.75,y-s*.05,x,y+s*.45); c.fill(); }
+/* 오른쪽 위 그림. s는 그림 칸의 한 변 */
+let iconImg = null;
+function badge(c, x, y, s) {
+  const k = S.icon, hole = mix(S.panel,dark(S.panel)?'#ffffff':'#ffffff',dark(S.panel)?.05:.8);
+  const oval = (dx,dy,rx,ry,a=0) => { c.beginPath(); c.ellipse(x+dx*s,y+dy*s,rx*s,ry*s,a,0,7); c.fill(); };
+  const face2 = dy => { c.fillStyle = hole; oval(-.15,dy,.042,.055); oval(.15,dy,.042,.055); oval(0,dy+.11,.04,.028); };
+  c.save(); c.fillStyle = S.accent;
+  if (k==='heart') heart(c,x,y,s*.75);
+  else if (k==='cat') {
+    c.lineJoin = 'round'; c.strokeStyle = S.accent; c.lineWidth = s*.07;
+    for (const d of [-1,1]) { c.beginPath(); c.moveTo(x+d*s*.37,y-s*.4); c.lineTo(x+d*s*.4,y+s*.05); c.lineTo(x+d*s*.06,y-s*.2); c.closePath(); c.fill(); c.stroke(); }
+    oval(0,.1,.45,.36); face2(.07);
+    c.strokeStyle = hole; c.lineWidth = s*.03; c.lineCap = 'round'; for (const d of [-1,1]) for (const e of [0,1]) { c.beginPath(); c.moveTo(x+d*s*.25,y+s*(.19+e*.07)); c.lineTo(x+d*s*.38,y+s*(.16+e*.11)); c.stroke(); }
+  } else if (k==='rabbit') { oval(-.17,-.26,.1,.27,-.14); oval(.17,-.26,.1,.27,.14); c.fillStyle = hole; oval(-.17,-.27,.04,.17,-.14); oval(.17,-.27,.04,.17,.14); c.fillStyle = S.accent; oval(0,.2,.36,.31); face2(.17); }
+  else if (k==='bear') { oval(-.3,-.26,.16,.16); oval(.3,-.26,.16,.16); oval(0,.06,.44,.4); c.fillStyle = hole; oval(-.16,-.02,.042,.052); oval(.16,-.02,.042,.052); oval(0,.18,.17,.125); c.fillStyle = S.accent; oval(0,.14,.055,.04); }
+  else if (k==='paw') { oval(0,.2,.27,.22); oval(-.36,-.02,.1,.14,-.35); oval(.36,-.02,.1,.14,.35); oval(-.14,-.27,.105,.15,-.1); oval(.14,-.27,.105,.15,.1); }
+  else if (k==='star') { c.lineJoin = 'round'; c.strokeStyle = S.accent; c.lineWidth = s*.12; c.beginPath(); for (let i=0;i<10;i++) { const a = -Math.PI/2+i*Math.PI/5, q = s*(i%2?.2:.41); c.lineTo(x+Math.cos(a)*q,y+s*.03+Math.sin(a)*q); } c.closePath(); c.fill(); c.stroke(); }
+  else if (k==='moon') { const f = -.615, a = .933, b = 1.447; c.beginPath(); c.arc(x,y,s*.42,f+a,f-a+Math.PI*2); c.arc(x+s*.17,y-s*.12,s*.34,f-b,f+b,true); c.closePath(); c.fill(); }
+  else if (k==='flower') { for (let i=0;i<5;i++) { const a = -Math.PI/2+i*Math.PI*.4; oval(Math.cos(a)*.25,Math.sin(a)*.25,.2,.2); } c.fillStyle = hole; oval(0,0,.12,.12); }
+  else if (k==='emoji' && S.emoji.trim()) { c.textAlign = 'right'; c.textBaseline = 'middle'; c.font = fontOf({},s*.86); const t = chars(S.emoji.trim()).slice(0,3).join(''), n = c.measureText(t).width; if (n<=s*1.15) { c.textAlign = 'center'; c.fillText(t,x,y+s*.04); } else c.fillText(t,x+s*.5,y+s*.04); }
+  else if (k==='img' && iconImg) { const b = s*1.45, q = Math.min(b/iconImg.width,b/iconImg.height), w = iconImg.width*q, h = iconImg.height*q; c.imageSmoothingQuality = 'high'; c.drawImage(iconImg,x-w/2,y-h/2,w,h); }
+  c.restore();
+}
 function fit(c,t,w) { if (c.measureText(t).width<=w) return t; const a = chars(t); while (a.length && c.measureText(a.join('')+'…').width>w) a.pop(); return a.join('')+'…'; }
 function room(c, H) {
   const {o,head,bar,low} = geo(pages[0].foot), x = o, y = o, w = W-o*2, h = H-o-low, R = 40, dk = dark(S.panel), im = S.skin==='im';
@@ -165,11 +188,11 @@ function room(c, H) {
   if (im) {
     c.textAlign = 'center'; c.fillStyle = S.ink; c.font = fontOf({b:1},27); c.fillText(fit(c,name,w*.6),W/2,y+(S.status?124:136));
     if (S.status) { c.font = fontOf({},20); c.fillStyle = rgba(S.ink,.55); c.fillText(fit(c,S.status,w*.6),W/2,y+154); }
-    c.fillStyle = S.accent; heart(c,x+w-46,cy,34);
+    c.fillStyle = S.accent; badge(c,x+w-50,cy,44);
   } else {
-    const tx = fx+tw+22, mw = x+w-90-tx; c.textAlign = 'left'; c.fillStyle = S.ink; c.font = fontOf({b:1},30); c.fillText(fit(c,name,mw),tx,cy-(S.status?18:0));
+    const tx = fx+tw+22, mw = x+w-(S.icon==='none'?40:S.icon==='emoji'&&chars(S.emoji.trim()).length>1?200:100)-tx; c.textAlign = 'left'; c.fillStyle = S.ink; c.font = fontOf({b:1},30); c.fillText(fit(c,name,mw),tx,cy-(S.status?18:0));
     if (S.status) { c.fillStyle = '#6cc58a'; c.beginPath(); c.arc(tx+7,cy+22,6,0,7); c.fill(); c.font = fontOf({},22); c.fillStyle = rgba(S.ink,.55); c.fillText(fit(c,S.status,mw-24),tx+24,cy+22); }
-    c.fillStyle = S.accent; heart(c,x+w-50,cy,36);
+    c.fillStyle = S.accent; badge(c,x+w-54,cy,48);
   }
   const by = y+h-bar/2, bx = x+92, bw = w-92-(im?28:96), ph = S.ph||'메시지 보내기…'; c.textAlign = 'left';
   c.fillStyle = rgba(S.ink,.07); c.beginPath(); c.arc(x+52,by,28,0,7); c.fill(); c.strokeStyle = rgba(S.ink,.55); c.lineWidth = 3; c.beginPath(); c.moveTo(x+42,by); c.lineTo(x+62,by); c.moveTo(x+52,by-10); c.lineTo(x+52,by+10); c.stroke();
@@ -250,7 +273,7 @@ function preview() {
   $('#prev').disabled = page===0; $('#next').disabled = page===pages.length-1;
 }
 async function fontsReady() {
-  const t = S.text+S.title+S.author+S.credit+S.n1+S.n2+S.room+S.status+S.ph+'메시지 보내기…0123456789/ 가';
+  const t = S.text+S.title+S.author+S.credit+S.n1+S.n2+S.room+S.emoji+S.status+S.ph+'메시지 보내기…0123456789/ 가';
   try { await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(`${w} 40px "${S.font}"`,t))),new Promise(r=>setTimeout(r,6000))]); } catch {}
 }
 let raf = 0, tick = 0, saveT = 0;
@@ -273,6 +296,7 @@ function sync() {
   $$('[data-seg]').forEach(g => [...g.children].forEach(b => b.setAttribute('aria-pressed',b.dataset.v===S[g.dataset.seg])));
   $$('#fonts button').forEach(b => b.setAttribute('aria-pressed',b.dataset.f===S.font));
   $('#avDel1').hidden = !av[1]; $('#avDel2').hidden = !av[2]; $$('[data-skin]').forEach(e=>e.hidden=S.skin==='none');
+  $('#emojiBox').hidden = S.icon!=='emoji'; $('#iconBox').hidden = S.icon!=='img';
   $('#photoOpts').hidden = $('#bgDel').hidden = !bgImg;
 }
 const set = o => { Object.assign(S,o); sync(); render(); };
@@ -304,6 +328,11 @@ $('#skins').onclick = e => { const v = e.target.dataset.v; if (!v) return; const
   const o = {skin:v}; if (was==='none') Object.assign(o,pal(PALS[0]),{font:'Pretendard Variable',size:32,lh:1.8,wrap:'char',hl:'low',pattern:'dots',margin:100,indent:false});
   if (S.text===SAMPLE) o.text = CHAT; set(o); if (!/^\[[12]\]/m.test(S.text)) toast('대사 줄 앞에 [1]이나 [2]를 붙이면 말풍선이 돼요'); };
 const square = im => { const c = document.createElement('canvas'), n = Math.min(im.width,im.height); c.width = c.height = 320; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,320,320); return c; };
+$('#iconFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f);
+  try { const i = await pic(u), q = Math.min(1,320/Math.max(i.width,i.height)), c = document.createElement('canvas'); c.width = Math.max(1,Math.round(i.width*q)); c.height = Math.max(1,Math.round(i.height*q)); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i,0,0,c.width,c.height); const d = c.toDataURL('image/png'); iconImg = await pic(d); db('readwrite',s=>s.put(d,'icon')); set({icon:'img'}); }
+  catch { toast('이 그림은 열 수 없어요'); } finally { URL.revokeObjectURL(u); }
+};
 const pic = u => new Promise((ok,no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
 for (const k of [1,2]) {
   $('#av'+k).onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f); try { const d = square(await pic(u)).toDataURL('image/png'); av[k] = await pic(d); db('readwrite',s=>s.put(d,'av'+k)); if (k===2) S.duo = true; sync(); render(); } catch { toast('이 사진은 열 수 없어요'); } finally { URL.revokeObjectURL(u); } };
@@ -350,11 +379,12 @@ $('#bgDel').onclick = () => { bgImg = null; blurCache = {}; db('readwrite',s=>s.
 
 /* ---------- 프리셋 ---------- */
 // 하나당 IndexedDB 기록 하나. 사진과 내 폰트도 함께 넣어 두어 나중에 바꿔도 프리셋은 그대로
-const snap = () => { const v = {...S}; CONTENT.forEach(k=>delete v[k]); return {v,photo:bgImg&&bgImg.src,av1:av[1]&&av[1].src,av2:av[2]&&av[2].src,font:S.font==='내 폰트'?fontBuf:null}; };
+const snap = () => { const v = {...S}; CONTENT.forEach(k=>delete v[k]); return {v,photo:bgImg&&bgImg.src,av1:av[1]&&av[1].src,av2:av[2]&&av[2].src,icon:iconImg&&iconImg.src,font:S.font==='내 폰트'?fontBuf:null}; };
 async function apply(p) {
   const keep = (k,d) => db('readwrite',s=>d?s.put(d,k):s.delete(k));
   try { bgImg = p.photo ? await pic(p.photo) : null; } catch { bgImg = null; } blurCache = {}; keep('photo',bgImg&&p.photo);
   for (const k of [1,2]) { try { const d = p['av'+k]; if (d) av[k] = await pic(d); else delete av[k]; } catch { delete av[k]; } keep('av'+k,av[k]&&p['av'+k]); }
+  if (p.icon) try { iconImg = await pic(p.icon); keep('icon',p.icon); } catch {}
   const v = {...p.v};
   if (v.font==='내 폰트') { try { if (p.font && p.font!==fontBuf) { await useFont(p.font); keep('font',p.font); } } catch {} if (!userFont) v.font = DEF.font; }
   page = 0; set({...DEF,...v,...Object.fromEntries(CONTENT.map(k=>[k,S[k]]))});
@@ -396,7 +426,7 @@ function clean(p) {
   const img = x => typeof x==='string' && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x) ? x : null;
   if (v.ratio && !['auto','1:1','4:5','3:4','9:16','16:9'].includes(v.ratio)) delete v.ratio;
   let font = null; if (typeof p.font==='string') try { font = Uint8Array.from(atob(p.font.split(',')[1]),c=>c.charCodeAt(0)).buffer; } catch {}
-  return {id:newId(),at:Date.now(),name:String(p.name||'프리셋').slice(0,30),v:{...Object.fromEntries(Object.entries(DEF).filter(([k])=>!CONTENT.includes(k))),...v},photo:img(p.photo),av1:img(p.av1),av2:img(p.av2),font};
+  return {id:newId(),at:Date.now(),name:String(p.name||'프리셋').slice(0,30),v:{...Object.fromEntries(Object.entries(DEF).filter(([k])=>!CONTENT.includes(k))),...v},photo:img(p.photo),av1:img(p.av1),av2:img(p.av2),icon:img(p.icon),font};
 }
 $('#impP').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; let list;
@@ -435,6 +465,7 @@ window.addEventListener('load', render);
   const [f,p] = [await db('readonly',s=>s.get('font')),await db('readonly',s=>s.get('photo'))];
   try { if (f) await useFont(f); } catch {} try { if (p) await usePhoto(p); } catch {}
   for (const k of [1,2]) try { const a = await db('readonly',s=>s.get('av'+k)); if (a) av[k] = await pic(a); } catch {}
+  try { const a = await db('readonly',s=>s.get('icon')); if (a) iconImg = await pic(a); } catch {}
   if (S.font==='내 폰트' && !userFont) S.font = DEF.font;
   sync(); render();
 })();
