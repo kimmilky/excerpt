@@ -15,7 +15,7 @@
 <link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -64,7 +64,7 @@
 <div class="grid2">
 <label>제목<input type="text" data-k="title" placeholder="비워도 돼요"></label>
 <label>부제 또는 작가<input type="text" data-k="author" placeholder="비워도 돼요"></label>
-<label class="wide">아래쪽 표기<input type="text" data-k="credit" placeholder="예: @아이디"></label>
+<div class="wide field"><span>아래쪽 표기</span><div class="pair"><input type="text" data-k="credit" aria-label="아래쪽 표기 앞 칸" placeholder="작가"><i aria-hidden="true">│</i><input type="text" data-k="credit2" aria-label="아래쪽 표기 뒤 칸" placeholder="캐릭터 이름"></div></div>
 </div>
 </div></details>
 <details class="sec">
@@ -160,6 +160,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

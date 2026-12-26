@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
-const DEF = {text:SAMPLE,title:'',author:'',credit:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig'};
+const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:40,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',rule:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig'};
 const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
 const DOC = '아침부터 눈이 내렸다. 창틀에 쌓인 눈을 손가락으로 쓸어 보다가, 문득 네가 했던 말이 떠올랐다.\n\n겨울은 기다리는 계절이라고 했지. ==기다리는 동안에는 무엇이든 조금씩 다정해진다고.== 그때는 웃어넘겼는데, 오늘은 그 말이 이상하게 오래 남았다.\n\n주전자에서 물 끓는 소리가 났다. 컵을 두 개 꺼내 놓고 나서야, 아직 혼자라는 걸 알았다. 그래도 하나를 도로 넣지는 않았다.\n\n“금방 올 거니까.”';
@@ -89,6 +89,9 @@ function drawLine(c, L, x, y, width, size, h, color, align) {
   }
   L.u.forEach((a,i) => { for (const [k,dy] of [['u',.56],['s',.02]]) if (a.st[k]) { c.fillStyle = k==='u'?S.accent:a.st.c?S['c'+a.st.c]:color; c.fillRect(pos[i][0],base+size*dy,pos[i][1]-pos[i][0]+.6,Math.max(2,size*.05)); } });
 }
+
+// 아래쪽 표기 두 칸을 하나로 이음. 한 칸만 쓰면 구분선 없이
+const credit = () => [S.credit,S.credit2].map(x=>x.trim()).filter(Boolean).join(' │ ');
 
 /* ---------- 배치 ---------- */
 /* 글 속 사진: 한 줄에 여러 장이면 높이를 맞춰 나란히 */
@@ -264,7 +267,7 @@ function room(c, H) {
 }
 
 function layout() {
-  const foot = !!(S.credit || (S.pageno && S.ratio!=='auto')), G = geo(foot), w = G.w, z = S.size, auto = S.ratio==='auto';
+  const foot = !!(credit() || (S.pageno && S.ratio!=='auto')), G = geo(foot), w = G.w, z = S.size, auto = S.ratio==='auto';
   const fixed = auto ? 0 : (([a,b]) => Math.round(W*b/a))(S.ratio.split(':').map(Number));
   const head = [], ruled = S.rule && S.skin==='memo', RL = z*S.lh, doc = isDoc(S.skin), tz = z*(ruled?1.4:doc?1.45:1.6), th = ruled?RL:z*(doc?2:2.2);
   if (S.title) wrapText(S.title,w,tz,{b:1}).forEach(L=>head.push({h:th,draw:(c,X,y)=>drawLine(c,L,X,y,w,tz,th,S.ink,S.align==='center'?'center':'left')}));
@@ -318,8 +321,8 @@ function draw(cv, i, scale) {
   if (p.foot) {
     const q = skin?22:Math.max(22,S.size*.62), fy = skin?H-26:H-M; c.font = fontOf({},q); c.fillStyle = rgba(S.ink,.65); c.textBaseline = 'alphabetic';
     const num = S.pageno && pages.length>1; 
-    if (S.credit) { c.textAlign = num?'left':S.align==='center'?'center':'right'; c.fillText(S.credit,num?M:S.align==='center'?W/2:W-M,fy,W-M*2-(num?160:0)); }
-    if (num) { c.textAlign = S.credit?'right':'center'; c.fillText(`${i+1} / ${pages.length}`,S.credit?W-M:W/2,fy); }
+    if (credit()) { c.textAlign = num?'left':S.align==='center'?'center':'right'; c.fillText(fit(c,credit(),W-M*2-(num?160:0)),num?M:S.align==='center'?W/2:W-M,fy); }
+    if (num) { c.textAlign = credit()?'right':'center'; c.fillText(`${i+1} / ${pages.length}`,credit()?W-M:W/2,fy); }
   }
 }
 
@@ -334,7 +337,7 @@ function preview() {
   $('#prev').disabled = page===0; $('#next').disabled = page===pages.length-1;
 }
 async function fontsReady() {
-  const t = S.text+S.title+S.author+S.credit+S.n1+S.n2+S.room+S.cap+S.sub+'오늘의 문장메모'+S.emoji+S.status+S.ph+'메시지 보내기…0123456789/ 가';
+  const t = S.text+S.title+S.author+credit()+S.n1+S.n2+S.room+S.cap+S.sub+'오늘의 문장메모'+S.emoji+S.status+S.ph+'메시지 보내기…0123456789/ 가';
   try { await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(`${w} 40px "${S.font}"`,t))),new Promise(r=>setTimeout(r,6000))]); } catch {}
 }
 let raf = 0, tick = 0, saveT = 0;
@@ -359,7 +362,7 @@ function sync() {
   $('#avDel1').hidden = !av[1]; $('#avDel2').hidden = !av[2]; $$('[data-skin]').forEach(e=>e.hidden=S.skin==='none'); $$('[data-plain]').forEach(e=>e.hidden=S.skin!=='none');
   const lab = (k,v) => { const b = $(`[data-seg=${k}] [data-v="${v}"]`); return b?b.textContent:''; }, put = (i,t) => { $('#'+i).textContent = t; };
   $('#dotA').style.background = S.cA; $('#dotB').style.background = S.cB;
-  put('vTitle',[S.title,S.author,S.credit].filter(Boolean).join(' · ')); put('vFont',`${(FONTS.find(f=>f[0]===S.font)||['','내 폰트'])[1]} · ${S.size}`); put('vLay',`${lab('ratio',S.ratio)} · ${lab('align',S.align)}`);
+  put('vTitle',[S.title,S.author,credit()].filter(Boolean).join(' · ')); put('vFont',`${(FONTS.find(f=>f[0]===S.font)||['','내 폰트'])[1]} · ${S.size}`); put('vLay',`${lab('ratio',S.ratio)} · ${lab('align',S.align)}`);
   put('vSkin',lab('skin',S.skin)); put('vName',[S.n1,S.n2].filter(Boolean).join(', ')); put('vBg',bgImg?'내 사진':lab('pattern',S.pattern));
   const th = S.skin==='none' ? THEMES.find(t=>t[1]===S.bg&&t[2]===S.ink) : PALS.find(t=>t[1]===S.bg&&t[5]===S.accent); put('vCol',th?th[0]:'직접 고른 색'); $$('[data-chat]').forEach(e=>e.hidden=!isChat(S.skin)); $$('[data-doc]').forEach(e=>e.hidden=!isDoc(S.skin)); $$('[data-memo]').forEach(e=>e.hidden=S.skin!=='memo');
   $('#emojiBox').hidden = S.icon!=='emoji'; $('#iconBox').hidden = S.icon!=='img';
