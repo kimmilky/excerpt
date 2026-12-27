@@ -15,7 +15,7 @@
 <link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Playfair+Display:wght@700&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -114,7 +114,7 @@
 <details class="sec" open>
 <summary><b>디자인</b><span id="vSkin"></span></summary>
 <div class="in">
-<div class="seg" data-seg="skin" id="skins"><button data-v="none">기본</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button><button data-v="glass">반짝 레트로창</button><button data-v="retro">픽셀 레트로창</button><button data-v="letter">편지지</button><button data-v="hud">전술 화면</button><button data-v="home">미니홈피풍</button><button data-v="news">신문지</button><button data-v="pair">페어 등록증</button><button data-v="mind">정신 풍경</button></div>
+<div class="seg" data-seg="skin" id="skins"><button data-v="none">기본</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button><button data-v="glass">반짝 레트로창</button><button data-v="retro">픽셀 레트로창</button><button data-v="letter">편지지</button><button data-v="hud">전술 화면</button><button data-v="home">미니홈피풍</button><button data-v="news">신문지</button><button data-v="pair">페어 등록증</button><button data-v="mind">정신 풍경</button><button data-v="night">야간 투시경</button></div>
 <div class="field" data-plain><span>테두리</span><div class="seg" data-seg="frame"><button data-v="none">없음</button><button data-v="line">한 줄</button><button data-v="double">두 줄</button><button data-v="corner">모서리</button></div></div>
 <div class="in" data-pair>
 <p class="hint">왼쪽은 센티넬, 오른쪽은 가이드예요. 이름과 사진은 아래 ‘이름과 프로필’에서 넣어요.</p>
@@ -124,6 +124,12 @@
 <label>가운데 작은 글<input type="text" data-k="prLabel" placeholder="비우면 사라져요"></label><label>가운데 숫자<input type="text" data-k="prMatch" placeholder="비우면 사라져요"></label></div>
 <label class="check"><input type="checkbox" data-k="prPhoto"> 프로필 사진 보이기</label>
 <label class="check"><input type="checkbox" data-k="prCode"> 바코드 보이기</label></div>
+<div class="in" data-night>
+<div class="grid2"><label>제목 위 작은 글<input type="text" data-k="nvSub" placeholder="비우면 사라져요"></label><label>큰 제목<input type="text" data-k="cap" placeholder="비 내리는 고지"></label>
+<label>왼쪽 위 글<input type="text" data-k="nvRec" placeholder="비우면 사라져요"></label><label>오른쪽 위 글<input type="text" data-k="nvBat" placeholder="비우면 사라져요"></label>
+<label class="wide">아래쪽 방위와 거리<input type="text" data-k="nvInfo" placeholder="비우면 사라져요"></label></div>
+<div class="field"><span>조준선 위치</span><div class="seg" data-seg="nvPos"><button data-v="tr">오른쪽 위</button><button data-v="br">오른쪽 아래</button><button data-v="bc">아래 가운데</button><button data-v="none">없음</button></div></div>
+<label class="check"><input type="checkbox" data-k="nvHill"> 산 능선 보이기</label></div>
 <div class="in" data-mind>
 <div class="field"><span>별자리</span><div class="seg" data-seg="mdShape"><button data-v="rabbit">토끼</button><button data-v="cat">고양이</button><button data-v="fox">여우</button><button data-v="wolf">늑대</button><button data-v="deer">사슴</button><button data-v="whale">고래</button><button data-v="butterfly">나비</button><button data-v="heart">하트</button><button data-v="flower">꽃</button><button data-v="snow">눈꽃</button><button data-v="moon">초승달</button><button data-v="star">별</button><button data-v="crown">왕관</button><button data-v="none">없음</button></div></div>
 <div class="grid2"><label class="wide">큰 제목<input type="text" data-k="cap" placeholder="고요해진 밤"></label><label class="wide">제목 위 작은 글<input type="text" data-k="mdSub" placeholder="비우면 사라져요"></label></div></div>
@@ -171,7 +177,7 @@
 <div class="themes" id="pals" data-skin></div>
 <div class="colors"><label>배경<input type="color" data-k="bg"></label><label>배경 끝색<input type="color" data-k="bg2"></label><label>글자<input type="color" data-k="ink"></label><label>포인트<input type="color" data-k="accent"></label><label data-skin>안쪽 색<input type="color" data-k="panel"></label></div>
 <label class="check"><input type="checkbox" data-k="grad"> 배경에서 끝색으로 그라데이션</label>
-<div class="colors" data-hud><label>[1] 대사 칸<input type="color" data-k="hA"></label><label>[2] 대사 칸<input type="color" data-k="hB"></label></div>
+<div class="colors" id="hColors"><label>[1] 대사 칸<input type="color" data-k="hA"></label><label>[2] 대사 칸<input type="color" data-k="hB"></label></div>
 <div class="colors" data-chat><label>왼쪽 풍선<input type="color" data-k="b1"></label><label>왼쪽 글자<input type="color" data-k="t1"></label><label>오른쪽 풍선<input type="color" data-k="b2"></label><label>오른쪽 글자<input type="color" data-k="t2"></label></div>
 <div class="field"><span>형광펜 모양</span><div class="seg" data-seg="hl"><button data-v="full">전체</button><button data-v="low">아래쪽만</button></div></div>
 </div></details>
@@ -202,6 +208,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="out" data-out hidden>브라우저로 열어서 저장</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
