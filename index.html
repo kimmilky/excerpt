@@ -15,7 +15,7 @@
 <link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Playfair+Display:wght@700&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -132,7 +132,7 @@
 <label>왼쪽 위 글<input type="text" data-k="npIssue" placeholder="비우면 사라져요"></label><label>오른쪽 위 글<input type="text" data-k="npNo" placeholder="비우면 사라져요"></label>
 <label class="wide">기사 제목<input type="text" data-k="cap" placeholder="오늘의 문장"></label><label class="wide">날짜<input type="text" data-k="sub" placeholder="비워도 돼요"></label></div>
 <div class="field"><span>글 나누기</span><div class="seg" data-seg="npCols"><button data-v="1">1단</button><button data-v="2">2단</button></div></div>
-<div class="row"><label class="btn file">기사 사진 넣기<input type="file" id="newsFile" accept="image/*"></label><button class="btn" id="newsDel" hidden>빼기</button></div>
+<div class="row"><label class="btn file">기사 사진 넣기<input type="file" id="newsFile" accept="image/*"></label><button class="btn" data-crop="news" hidden>자르기</button><button class="btn" id="newsDel" hidden>빼기</button></div>
 <label class="check"><input type="checkbox" data-k="npPhoto"> 기사 사진 보이기</label>
 <label class="check"><input type="checkbox" data-k="npGray"> 사진을 신문처럼 흑백으로</label></div>
 <div class="grid2" id="docText"><label>위쪽 글<input type="text" data-k="cap" placeholder="메모, 오늘의 문장"></label><label>날짜 또는 작은 글<input type="text" data-k="sub" placeholder="비워도 돼요"></label></div>
@@ -149,7 +149,7 @@
 <label class="check" data-memo><input type="checkbox" data-k="noteLines"> 노트처럼 줄 긋기</label>
 <div class="field" id="iconField"><span>장식 그림</span><div class="seg" data-seg="icon"><button data-v="heart">하트</button><button data-v="cat">고양이</button><button data-v="rabbit">토끼</button><button data-v="bear">곰</button><button data-v="paw">발바닥</button><button data-v="star">별</button><button data-v="moon">달</button><button data-v="flower">꽃</button><button data-v="emoji">이모지</button><button data-v="img">내 그림</button><button data-v="none">없음</button></div>
 <label id="emojiBox">이모지 (3개까지)<input type="text" data-k="emoji" autocomplete="off"></label>
-<div id="iconBox"><label class="btn file">그림 고르기<input type="file" id="iconFile" accept="image/*"></label> <span class="hint">배경이 투명한 PNG가 가장 예뻐요.</span></div></div>
+<div id="iconBox"><label class="btn file">그림 고르기<input type="file" id="iconFile" accept="image/*"></label> <button class="btn" data-crop="icon" hidden>자르기</button> <span class="hint">배경이 투명한 PNG가 가장 예뻐요.</span></div></div>
 <label class="check" id="peekBox"><input type="checkbox" data-k="peek"> 그림이 창 위로 빼꼼 나오게 하기</label>
 </div></details>
 <details class="sec" data-bub>
@@ -159,8 +159,8 @@
 <label>왼쪽 이름<input type="text" data-k="n1" placeholder="비워도 돼요"></label><label>오른쪽 이름<input type="text" data-k="n2" placeholder="비워도 돼요"></label>
 <label data-chat>채팅방 제목<input type="text" data-k="room" placeholder="비우면 왼쪽 이름"></label><label data-chat>상태 글<input type="text" data-k="status" placeholder="예: 온라인"></label>
 <label data-chat class="wide">입력창 글<input type="text" data-k="ph" placeholder="메시지 보내기…"></label></div>
-<div class="row" data-av><label class="btn file">왼쪽 프로필 사진<input type="file" id="av1" accept="image/*"></label><button class="btn" id="avDel1" hidden>빼기</button></div>
-<div class="row" data-av><label class="btn file">오른쪽 프로필 사진<input type="file" id="av2" accept="image/*"></label><button class="btn" id="avDel2" hidden>빼기</button></div>
+<div class="row" data-av><label class="btn file">왼쪽 프로필 사진<input type="file" id="av1" accept="image/*"></label><button class="btn" data-crop="av1" hidden>자르기</button><button class="btn" id="avDel1" hidden>빼기</button></div>
+<div class="row" data-av><label class="btn file">오른쪽 프로필 사진<input type="file" id="av2" accept="image/*"></label><button class="btn" data-crop="av2" hidden>자르기</button><button class="btn" id="avDel2" hidden>빼기</button></div>
 <label class="check"><input type="checkbox" data-k="showName"> 대사 위에 이름 보이기</label>
 <label class="check" data-chat><input type="checkbox" data-k="duo"> 위쪽에 두 사람 사진 같이 보이기</label>
 </div></details>
@@ -179,7 +179,7 @@
 <summary><b>배경 무늬와 사진</b><span id="vBg"></span></summary>
 <div class="in">
 <div class="field"><span>무늬</span><div class="seg" data-seg="pattern"><button data-v="none">없음</button><button data-v="lines">줄</button><button data-v="grid">모눈</button><button data-v="dots">점</button><button data-v="check">체크</button></div></div>
-<div class="row"><label class="btn file">배경 사진 넣기<input type="file" id="bgFile" accept="image/*"></label><button class="btn" id="bgDel" hidden>사진 빼기</button></div>
+<div class="row"><label class="btn file">배경 사진 넣기<input type="file" id="bgFile" accept="image/*"></label><button class="btn" data-crop="bg" hidden>자르기</button><button class="btn" id="bgDel" hidden>사진 빼기</button></div>
 <div id="photoOpts" hidden><label class="range">배경색 덮기<input type="range" data-k="dim" min="0" max="95"><output></output></label><label class="range">흐리게<input type="range" data-k="blur" min="0" max="10"><output></output></label><label class="range">사진 위치<input type="range" data-k="pos" min="0" max="100"><output></output></label></div>
 </div></details>
 </div>
@@ -187,6 +187,14 @@
   <div class="save"><button id="save">이미지로 저장</button></div>
 </section>
 
+<dialog id="cropBox" aria-labelledby="cropTitle">
+  <h2 id="cropTitle">사진 자르기</h2>
+  <p class="hint">끌어서 옮기고, 두 손가락으로 크기를 바꾸세요.</p>
+  <canvas id="cropCv" tabindex="0" role="img" aria-label="자를 부분 고르기. 방향키로 옮기고 더하기와 빼기 키로 확대하거나 축소"></canvas>
+  <div class="zoom"><button class="btn" id="cropOut" aria-label="축소">−</button><input type="range" id="cropZoom" min="-1" max="2.0794" step="0.001" aria-label="확대와 축소"><button class="btn" id="cropIn" aria-label="확대">+</button><output id="cropPct"></output></div>
+  <div class="seg" id="cropRatio"></div>
+  <div class="row"><button class="btn" id="cropTurn">돌리기</button><button class="btn" id="cropReset">처음으로</button><i class="gap"></i><button class="btn" id="cropNo">취소</button><button class="btn main" id="cropYes">적용</button></div>
+</dialog>
 <dialog id="sheet" aria-labelledby="sheetTitle">
   <h2 id="sheetTitle">이미지가 준비됐어요</h2>
   <p class="hint" id="sheetHint"></p>
@@ -194,6 +202,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="out" data-out hidden>브라우저로 열어서 저장</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

@@ -81,3 +81,7 @@ dialog h2{margin:0 0 4px;font-size:19px}
 .pair{display:flex;align-items:center;gap:8px}.pair input{flex:1;min-width:0}.pair i{font-style:normal;color:var(--soft)}
 .inapp{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px}.inapp span{flex:1}.inapp button{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--on);color:var(--on-ink);font-weight:650;white-space:nowrap}
 .toast{z-index:9}
+#cropBox{padding:16px;max-height:94dvh}#cropRatio{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#cropRatio button{flex:none}#cropBox .row{flex-wrap:nowrap}#cropBox .row .btn{padding:0 11px}.gap{flex:1}#cropBox[open]{display:grid;gap:12px}#cropBox h2,#cropBox .hint{margin:0}
+#cropCv{display:block;width:100%;height:min(44dvh,420px);border-radius:10px;box-shadow:none;margin:0;touch-action:none;cursor:grab}#cropCv:active{cursor:grabbing}
+.zoom{display:grid;grid-template-columns:44px 1fr 44px 48px;gap:10px;align-items:center}.zoom .btn{font-size:20px;padding:0}.zoom input{width:100%;accent-color:var(--on)}.zoom output{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.thumbs span{font-size:14px;color:var(--soft)}.thumbs .link{min-height:36px}

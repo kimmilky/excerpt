@@ -709,6 +709,7 @@ function sync() {
   put('vSkin',lab('skin',S.skin)); put('vName',[S.n1,S.n2].filter(Boolean).join(', ')); put('vBg',bgImg?'내 사진':lab('pattern',S.pattern));
   const th = S.skin==='none' ? THEMES.find(t=>t[1]===S.bg&&t[2]===S.ink) : PALS.find(t=>t[1]===S.bg&&t[5]===S.accent); put('vCol',th?th[0]:'직접 고른 색'); $$('[data-chat]').forEach(e=>e.hidden=!isChat(S.skin)); $$('[data-doc]').forEach(e=>e.hidden=!isDoc(S.skin)); $$('[data-memo]').forEach(e=>e.hidden=S.skin!=='memo'&&S.skin!=='letter'); const hud = S.skin==='hud', news = S.skin==='news'; const pm = isPM(); $('#docText').hidden = !isDoc(S.skin)||news||pm; $$('[data-pair]').forEach(e=>e.hidden=S.skin!=='pair'); $$('[data-mind]').forEach(e=>e.hidden=S.skin!=='mind'); $$('[data-news]').forEach(e=>e.hidden=!news); $('#newsDel').hidden = !news||!newsImg; $('#peekBox').hidden = !isDoc(S.skin)||S.skin==='letter'||hud||news||pm||S.skin==='home'; $$('[data-home]').forEach(e=>e.hidden=S.skin!=='home'); $$('[data-av]').forEach(e=>e.hidden=S.skin!=='home'&&S.skin!=='pair'&&!isChat(S.skin)); $('#iconField').hidden = S.skin==='none'||hud||news||pm; $$('[data-hud]').forEach(e=>e.hidden=!hud); $$('[data-bub]').forEach(e=>e.hidden=!hud&&!news&&!pm&&S.skin!=='home'&&!isChat(S.skin)); $$('#pals [data-tac="1"]').forEach(e=>e.style.order=hud?-1:0);
   $('#emojiBox').hidden = S.icon!=='emoji'; $('#iconBox').hidden = S.icon!=='img';
+  for (const [k,on] of [['av1',av[1]],['av2',av[2]],['news',newsImg],['icon',iconImg],['bg',bgImg]]) $(`[data-crop=${k}]`).hidden = !on;
   $('#photoOpts').hidden = $('#bgDel').hidden = !bgImg;
 }
 const set = o => { Object.assign(S,o); sync(); render(); };
@@ -768,21 +769,9 @@ $('#skins').onclick = e => { const v = e.target.dataset.v; if (!v) return; const
   const paper = PALS.find(q=>q[0]==='신문지'); if (v==='news' && !['신문지','누런 신문'].some(n=>PALS.find(q=>q[0]===n)[3]===S.panel)) toast('신문지 색으로 바꿀까요?',()=>set(pal(paper)),'바꾸기');
   if (v==='hud' && !dark(S.panel)) toast('어두운 전술 색으로 바꿀까요?',()=>set(pal(PALS.find(q=>q[0]==='전술 청록'))),'바꾸기');
   if (isChat(v) && !/^\[[12]\]/m.test(S.text)) toast('대사 줄 앞에 [1]이나 [2]를 붙이면 말풍선이 돼요'); };
-const square = im => { const c = document.createElement('canvas'), n = Math.min(im.width,im.height); c.width = c.height = 320; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,320,320); return c; };
-$('#newsFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f);
-  try { const i = await pic(u), q = Math.min(1,1600/Math.max(i.width,i.height)), c = document.createElement('canvas'); c.width = Math.max(1,Math.round(i.width*q)); c.height = Math.max(1,Math.round(i.height*q)); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.imageSmoothingQuality = 'high'; x.drawImage(i,0,0,c.width,c.height); const d = c.toDataURL('image/jpeg',.9); setNews(await pic(d)); db('readwrite',s=>s.put(d,'news')); set({npPhoto:true}); }
-  catch { toast('이 사진은 열 수 없어요'); } finally { URL.revokeObjectURL(u); }
-};
 $('#newsDel').onclick = () => { setNews(null); db('readwrite',s=>s.delete('news')); sync(); render(); };
-$('#iconFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f);
-  try { const i = await pic(u), q = Math.min(1,320/Math.max(i.width,i.height)), c = document.createElement('canvas'); c.width = Math.max(1,Math.round(i.width*q)); c.height = Math.max(1,Math.round(i.height*q)); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i,0,0,c.width,c.height); const d = c.toDataURL('image/png'); iconImg = await pic(d); db('readwrite',s=>s.put(d,'icon')); set({icon:'img'}); }
-  catch { toast('이 그림은 열 수 없어요'); } finally { URL.revokeObjectURL(u); }
-};
 const pic = u => new Promise((ok,no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
 for (const k of [1,2]) {
-  $('#av'+k).onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f); try { const d = square(await pic(u)).toDataURL('image/png'); av[k] = await pic(d); db('readwrite',s=>s.put(d,'av'+k)); if (k===2) S.duo = true; sync(); render(); } catch { toast('이 사진은 열 수 없어요'); } finally { URL.revokeObjectURL(u); } };
   $('#avDel'+k).onclick = () => { delete av[k]; db('readwrite',s=>s.delete('av'+k)); sync(); render(); };
 }
 
@@ -802,8 +791,9 @@ function thumbs() {
   const ns = Object.keys(pics); $('#picSec').hidden = !ns.length; $('#vPic').textContent = ns.length+'장';
   $('#thumbs').replaceChildren(...ns.map(n => { const d = document.createElement('div'), b = document.createElement('button'), x = document.createElement('button');
     b.className = 'im'; b.style.backgroundImage = `url("${pics[n].src}")`; b.setAttribute('aria-label',`사진${n} 넣기`); b.onclick = () => insertPic(`[사진${n}]`);
-    x.className = 'link'; x.textContent = `사진${n} 삭제`; x.onclick = () => { const im = pics[n], old = S.text; delete pics[n]; savePics(); thumbs(); set({text:old.split('\n').flatMap(l=>{ if (!l.includes(`[사진${n}]`)) return [l]; const k = l.split(`[사진${n}]`).join(''); return k.replace(/^\[[12]\]/,'').trim()?[k]:[]; }).join('\n')}); toast(`사진${n}을 지웠어요`,()=>{ pics[n] = im; savePics(); thumbs(); set({text:old}); }); };
-    d.append(b,x); return d; }));
+    const cr = document.createElement('button'), nm = document.createElement('span'); nm.textContent = `사진${n}`; cr.className = 'link'; cr.textContent = '자르기'; cr.setAttribute('aria-label',`사진${n} 자르기`); cr.onclick = () => openCrop('pic'+n);
+    x.className = 'link'; x.textContent = '삭제'; x.setAttribute('aria-label',`사진${n} 삭제`); x.onclick = () => { const im = pics[n], old = S.text; delete pics[n]; savePics(); thumbs(); set({text:old.split('\n').flatMap(l=>{ if (!l.includes(`[사진${n}]`)) return [l]; const k = l.split(`[사진${n}]`).join(''); return k.replace(/^\[[12]\]/,'').trim()?[k]:[]; }).join('\n')}); toast(`사진${n}을 지웠어요`,()=>{ pics[n] = im; savePics(); thumbs(); set({text:old}); }); };
+    d.append(b,nm,cr,x); return d; }));
 }
 $('#picFile').onchange = async e => {
   const fs = [...e.target.files]; e.target.value = ''; const add = []; let bad = 0;
@@ -847,12 +837,83 @@ $('#fontFile').onchange = async e => { const f = e.target.files[0]; e.target.val
 $('#themes').append(...THEMES.map(([n,bg,ink,accent]) => { const b = document.createElement('button'); b.textContent = n; b.style.cssText = `background:${bg};color:${ink};border-bottom:5px solid ${accent}`; b.onclick = () => set({bg,ink,accent}); return b; }));
 
 function usePhoto(url) { return new Promise((ok,no) => { const im = new Image(); im.onload = () => { bgImg = im; blurCache = {}; ok(); }; im.onerror = no; im.src = url; }); }
-$('#bgFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f);
-  try { await usePhoto(u); const k = Math.min(1,2200/Math.max(bgImg.width,bgImg.height)), c = document.createElement('canvas'); c.width = bgImg.width*k; c.height = bgImg.height*k; c.getContext('2d').drawImage(bgImg,0,0,c.width,c.height); const d = c.toDataURL('image/jpeg',.9); await usePhoto(d); sync(); render(); db('readwrite',s=>s.put(d,'photo')); }
-  catch { toast('이 사진은 열 수 없어요'); } finally { URL.revokeObjectURL(u); }
-};
 $('#bgDel').onclick = () => { bgImg = null; blurCache = {}; db('readwrite',s=>s.delete('photo')); sync(); render(); };
+
+/* ---------- 사진 자르기 ---------- */
+// 원본은 따로 보관해서, 나중에 다시 열어도 처음 사진에서 이어서 조절할 수 있음
+const FREE = [['orig','원본',0],['1:1','1:1',1],['4:3','4:3',4/3],['3:4','3:4',3/4],['16:9','16:9',16/9]];
+const cropTarget = key => {
+  const a = /^av([12])$/.exec(key), n = /^pic(\d+)$/.exec(key), save = (k,d) => db('readwrite',s=>s.put(d,k));
+  if (a) return {max:480,ratios:[['1:1','1:1',1]],now:()=>av[a[1]],put:async(d,fresh)=>{ av[a[1]] = await pic(d); save(key,d); if (fresh && a[1]==='2') S.duo = true; }};
+  if (n) return {max:1600,ratios:FREE,first:S.pshape,now:()=>pics[n[1]],put:async d=>{ pics[n[1]] = await pic(d); savePics(); thumbs(); }};
+  if (key==='icon') return {max:480,png:1,ratios:FREE.slice(0,4),now:()=>iconImg,put:async(d,fresh)=>{ iconImg = await pic(d); save(key,d); if (fresh) S.icon = 'img'; }};
+  if (key==='news') { const f = pages[0] && pages[0].photo; return {max:1600,ratios:[...(f?[['fit','지면에 맞게',f.w/f.h]]:[]),...FREE],now:()=>newsImg,put:async(d,fresh)=>{ setNews(await pic(d)); save(key,d); if (fresh) S.npPhoto = true; }}; }
+  return {max:2200,ratios:[['fit','이미지에 맞게',W/pages[Math.min(page,pages.length-1)].H],...FREE],now:()=>bgImg,put:async d=>{ await usePhoto(d); save('photo',d); }};
+};
+let crop = null;
+function shrink(im, max, png, turn = 0) {
+  const q = Math.min(1,max/Math.max(im.width,im.height)), w = Math.max(1,Math.round(im.width*q)), h = Math.max(1,Math.round(im.height*q)), c = document.createElement('canvas'), odd = turn%2; c.width = odd?h:w; c.height = odd?w:h;
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; if (!png) { x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); } x.translate(c.width/2,c.height/2); x.rotate(turn*Math.PI/2); x.drawImage(im,-w/2,-h/2,w,h); return c;
+}
+const isPng = u => /^data:image\/png/.test(u);
+async function openCrop(key, file) {
+  const t = cropTarget(key); let src, st = null, png;
+  if (file) { const u = URL.createObjectURL(file); try { png = !!t.png || (/^pic/.test(key) && /png|webp|gif/.test(file.type)); src = shrink(await pic(u),2400,png).toDataURL(png?'image/png':'image/jpeg',.92); } catch { return toast('이 사진은 열 수 없어요'); } finally { URL.revokeObjectURL(u); } }
+  else { const cur = t.now(); if (!cur) return; const o = await db('readonly',s=>s.get('orig:'+key)); if (o && o.out===cur.src) { src = o.src; st = o.st; } else src = cur.src; png = !!t.png || isPng(src); }
+  const im = await pic(src), rs = t.ratios, first = st && rs.some(q=>q[0]===st.r) ? st.r : t.first && rs.some(q=>q[0]===t.first) ? t.first : rs[0][0];
+  crop = {key,t,src,im,png,fresh:!!file,turn:st?st.turn:0,r:first,x:st?st.x:.5,y:st?st.y:.5,k:st?st.k:1};
+  $('#cropRatio').hidden = rs.length<2; $('#cropRatio').replaceChildren(...rs.map(([v,n]) => { const b = document.createElement('button'); b.textContent = n; b.dataset.v = v; b.onclick = () => { crop.r = v; crop.k = 1; crop.x = crop.y = .5; cropDraw(); }; return b; }));
+  crop.view = shrink(im,1600,png,crop.turn); $('#cropBox').showModal(); cropDraw();
+}
+// 틀은 가운데 고정이고 사진이 움직임. k는 틀을 꽉 채우는 크기를 1로 한 배율, x·y는 틀 가운데에 놓인 사진 위치(0~1)
+function cropGeo() {
+  const el = $('#cropCv'), vw = el.clientWidth, vh = el.clientHeight, v = crop.view, r = crop.t.ratios.find(q=>q[0]===crop.r)[2] || v.width/v.height, fw = Math.min(vw-32,(vh-32)*r), fh = fw/r, cover = Math.max(fw/v.width,fh/v.height), low = Math.min(fw/v.width,fh/v.height)/cover;
+  crop.low = low; crop.k = Math.max(low,Math.min(8,crop.k)); const z = cover*crop.k, hx = fw/z/v.width/2, hy = fh/z/v.height/2;
+  crop.x = hx>=.5 ? .5 : Math.max(hx,Math.min(1-hx,crop.x)); crop.y = hy>=.5 ? .5 : Math.max(hy,Math.min(1-hy,crop.y));
+  return {el,vw,vh,v,fw,fh,z,r};
+}
+function cropDraw() {
+  if (!crop) return; const {el,vw,vh,v,fw,fh,z} = cropGeo(), d = Math.min(3,devicePixelRatio||1), c = el.getContext('2d'); el.width = Math.round(vw*d); el.height = Math.round(vh*d); c.setTransform(d,0,0,d,0,0);
+  const fx = (vw-fw)/2, fy = (vh-fh)/2; c.fillStyle = '#1b2021'; c.fillRect(0,0,vw,vh);
+  c.fillStyle = '#fff'; c.fillRect(fx,fy,fw,fh); if (crop.png) { c.fillStyle = '#d5dadb'; c.save(); c.beginPath(); c.rect(fx,fy,fw,fh); c.clip(); for (let y=0;y<fh;y+=12) for (let x=(y/12%2)*12;x<fw;x+=24) c.fillRect(fx+x,fy+y,12,12); c.restore(); }
+  c.imageSmoothingQuality = 'high'; c.drawImage(v,vw/2-crop.x*v.width*z,vh/2-crop.y*v.height*z,v.width*z,v.height*z);
+  c.fillStyle = 'rgba(15,20,21,.66)'; c.beginPath(); c.rect(0,0,vw,vh); c.rect(fx,fy,fw,fh); c.fill('evenodd');
+  c.strokeStyle = 'rgba(255,255,255,.38)'; c.lineWidth = 1; c.beginPath(); for (const i of [1,2]) { c.moveTo(fx+fw*i/3,fy); c.lineTo(fx+fw*i/3,fy+fh); c.moveTo(fx,fy+fh*i/3); c.lineTo(fx+fw,fy+fh*i/3); } c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.strokeRect(fx,fy,fw,fh);
+  const g = $('#cropZoom'); g.min = Math.log(crop.low).toFixed(4); g.value = Math.log(crop.k); $('#cropPct').textContent = Math.round(crop.k*100)+'%';
+  [...$('#cropRatio').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===crop.r));
+}
+// 화면의 한 점(px,py)을 붙잡은 채 배율을 바꿈
+function cropZoomTo(k, px, py) { const {el,v,z} = cropGeo(), dx = px===undefined?0:px-el.clientWidth/2, dy = py===undefined?0:py-el.clientHeight/2, nk = Math.max(crop.low,Math.min(8,k)), nz = z*nk/crop.k; crop.x += dx/v.width*(1/z-1/nz); crop.y += dy/v.height*(1/z-1/nz); crop.k = nk; cropDraw(); }
+function cropMove(dx, dy) { const {v,z} = cropGeo(); crop.x -= dx/z/v.width; crop.y -= dy/z/v.height; cropDraw(); }
+{
+  const el = $('#cropCv'), on = new Map(), at = e => { const b = el.getBoundingClientRect(); return [e.clientX-b.left,e.clientY-b.top]; };
+  el.onpointerdown = e => { try { el.setPointerCapture(e.pointerId); } catch {} on.set(e.pointerId,at(e)); };
+  el.onpointermove = e => {
+    if (!on.has(e.pointerId) || !crop) return; const b0 = [...on.values()], me = on.get(e.pointerId), now = at(e); on.set(e.pointerId,now);
+    if (on.size===1) return cropMove(now[0]-me[0],now[1]-me[1]);
+    const a = [...on.values()], mid = q => [(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2], len = q => Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])||1, m0 = mid(b0), m1 = mid(a);
+    cropMove(m1[0]-m0[0],m1[1]-m0[1]); cropZoomTo(crop.k*len(a)/len(b0),m1[0],m1[1]);
+  };
+  el.onpointerup = el.onpointercancel = e => on.delete(e.pointerId);
+  el.addEventListener('wheel',e=>{ e.preventDefault(); cropZoomTo(crop.k*Math.exp(-e.deltaY*.0022),...at(e)); },{passive:false});
+  el.onkeydown = e => { const m = {ArrowLeft:[14,0],ArrowRight:[-14,0],ArrowUp:[0,14],ArrowDown:[0,-14]}[e.key]; if (m) { e.preventDefault(); cropMove(...m); } else if (e.key==='+'||e.key==='=') cropZoomTo(crop.k*1.1); else if (e.key==='-') cropZoomTo(crop.k/1.1); };
+  $('#cropZoom').oninput = e => cropZoomTo(Math.exp(+e.target.value));
+  $('#cropOut').onclick = () => cropZoomTo(crop.k/1.15); $('#cropIn').onclick = () => cropZoomTo(crop.k*1.15);
+  $('#cropTurn').onclick = () => { crop.turn = (crop.turn+1)%4; [crop.x,crop.y] = [1-crop.y,crop.x]; crop.view = shrink(crop.im,1600,crop.png,crop.turn); cropDraw(); };
+  $('#cropReset').onclick = () => { crop.turn = 0; crop.k = 1; crop.x = crop.y = .5; crop.view = shrink(crop.im,1600,crop.png); cropDraw(); };
+  $('#cropNo').onclick = () => $('#cropBox').close(); $('#cropBox').onclose = () => { crop = null; on.clear(); };
+  $('#cropYes').onclick = async () => {
+    const {v,fw,fh,z,r} = cropGeo(), {key,t,src,png,fresh,im} = crop, st = {turn:crop.turn,r:crop.r,x:crop.x,y:crop.y,k:crop.k}, full = shrink(im,2400,png,crop.turn), s = full.width/v.width, sw = fw/z*s, sh = fh/z*s, q = Math.min(1,t.max/Math.max(sw,sh)), c = document.createElement('canvas');
+    c.width = Math.max(1,Math.round(sw*q)); c.height = Math.max(1,Math.round(sh*q)); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; if (!png) { x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); }
+    x.drawImage(full,c.width/2-st.x*full.width*q,c.height/2-st.y*full.height*q,full.width*q,full.height*q);
+    let out = c.toDataURL(png?'image/png':'image/jpeg',.92); if (png && out.length>5e6) { x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); out = c.toDataURL('image/jpeg',.92); }
+    $('#cropBox').close(); try { await t.put(out,fresh); db('readwrite',s=>s.put({src,st,out},'orig:'+key)); sync(); render(); } catch { toast('사진을 저장하지 못했어요'); }
+  };
+  addEventListener('resize',()=>cropDraw());
+}
+for (const [id,key] of [['av1','av1'],['av2','av2'],['newsFile','news'],['iconFile','icon'],['bgFile','bg']]) $('#'+id).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) openCrop(key,f); };
+$$('[data-crop]').forEach(b => b.onclick = () => openCrop(b.dataset.crop));
+for (const [id,key] of [['avDel1','av1'],['avDel2','av2'],['newsDel','news'],['bgDel','bg']]) $('#'+id).addEventListener('click',()=>db('readwrite',s=>s.delete('orig:'+key)));
 
 /* ---------- 프리셋 ---------- */
 // 하나당 IndexedDB 기록 하나. 사진과 내 폰트도 함께 넣어 두어 나중에 바꿔도 프리셋은 그대로
