@@ -15,7 +15,7 @@
 <link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Playfair+Display:wght@700&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -48,10 +48,23 @@
 <summary><b>넣은 사진</b><span id="vPic"></span></summary>
 <div class="in">
 <div class="thumbs" id="thumbs"></div>
-<p class="hint">사진을 누르면 커서가 있는 곳에 다시 들어가요. 글에서 [사진1][사진2]처럼 붙여 쓰면 나란히 놓여요.</p>
-<label class="range">사진 크기<input type="range" data-k="pw" min="30" max="100"><output></output></label>
+<div class="pe" id="picEdit" hidden>
+<div class="row between"><b id="peName"></b><button class="link" id="peReset">처음 모습으로</button></div>
+<p class="hint" id="peMiss" hidden>이 사진은 지금 글에 없어요. <button class="link" id="peIns">글에 넣기</button></p>
+<div class="field"><span>위아래 자리</span><div class="seg" data-ps="v"><button data-v="top">맨 위</button><button data-v="mid">글 사이</button><button data-v="bottom">맨 아래</button></div></div>
+<div class="field"><span>좌우 자리</span><div class="seg" data-ps="al"><button data-v="l">왼쪽</button><button data-v="c">가운데</button><button data-v="r">오른쪽</button></div></div>
+<label class="check" id="peSideL"><input type="checkbox" id="peSide"> 사진 옆에 글 놓기</label>
+<label class="range">사진 크기<input type="range" data-pr="w" min="15" max="100"><output></output></label>
+<label class="range">위아래 길이<input type="range" data-pr="ht" min="20" max="200"><output></output></label>
+<label class="range">확대·축소<input type="range" data-pr="z" min="50" max="300"><output></output></label>
+<label class="range" data-move>좌우 이동<input type="range" data-pr="px" min="0" max="100"><output></output></label>
+<label class="range" data-move>위아래 이동<input type="range" data-pr="py" min="0" max="100"><output></output></label>
+<div class="field"><span>길이를 바꿀 때</span><div class="seg" data-ps="fit"><button data-v="crop">잘라서 맞추기</button><button data-v="stretch">눌러서 맞추기</button></div></div>
+</div>
+<p class="hint">사진을 눌러 고른 뒤 하나씩 조절하세요. 말풍선 속 사진은 말한 사람 쪽에 붙어요. 글에서 [사진1][사진2]처럼 붙여 쓰면 나란히 놓여요.</p>
+<label class="range">모든 사진 크기<input type="range" data-k="pw" min="30" max="100"><output></output></label>
 <label class="range">모서리<input type="range" data-k="pr" min="0" max="60"><output></output></label>
-<div class="field"><span>사진 비율</span><div class="seg" data-seg="pshape"><button data-v="orig">원본</button><button data-v="1:1">1:1</button><button data-v="4:3">4:3</button><button data-v="3:4">3:4</button><button data-v="16:9">16:9</button></div></div>
+<div class="field"><span>모든 사진 비율</span><div class="seg" data-seg="pshape"><button data-v="orig">원본</button><button data-v="1:1">1:1</button><button data-v="4:3">4:3</button><button data-v="3:4">3:4</button><button data-v="16:9">16:9</button></div></div>
 </div></details>
 <details class="sec">
 <summary><b>가리기 모양</b><span id="vCen"></span></summary>
@@ -239,6 +252,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="out" data-out hidden>브라우저로 열어서 저장</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>
