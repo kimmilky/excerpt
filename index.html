@@ -15,7 +15,7 @@
 <link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Playfair+Display:wght@700&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -36,7 +36,7 @@
 <div data-pane="text">
 <div class="write">
 <div class="tools" id="tools">
-<button data-wrap="**" aria-label="굵게"><b>가</b></button><button data-wrap="*" aria-label="기울임"><i>가</i></button><button data-wrap="__" aria-label="밑줄"><u>가</u></button><button data-wrap="~~" aria-label="취소선"><s>가</s></button><button data-wrap="==" aria-label="형광펜"><mark>가</mark></button><button data-line="# ">소제목</button><button data-line="> ">인용</button><button data-line="---">구분선</button>
+<button data-wrap="**" aria-label="굵게"><b>가</b></button><button data-wrap="*" aria-label="기울임"><i>가</i></button><button data-wrap="__" aria-label="밑줄"><u>가</u></button><button data-wrap="~~" aria-label="취소선"><s>가</s></button><button data-wrap="==" aria-label="형광펜"><mark>가</mark></button><button data-wrap="||" aria-label="가리기">가리기</button><button data-line="# ">소제목</button><button data-line="> ">인용</button><button data-line="---">구분선</button>
 </div>
 <div class="tools" id="tools2">
 <button data-who="A"><i class="dot" id="dotA"></i>A 대사</button><button data-who="B"><i class="dot" id="dotB"></i>B 대사</button><label class="btn file">사진 넣기<input type="file" id="picFile" accept="image/*" multiple></label><button data-bubble="[1] " data-bub>왼쪽 말풍선</button><button data-bubble="[2] " data-bub>오른쪽 말풍선</button><button data-bubble="[-] " data-bub>번역</button><button data-bubble="[d] " data-bub>날짜</button>
@@ -52,6 +52,13 @@
 <label class="range">사진 크기<input type="range" data-k="pw" min="30" max="100"><output></output></label>
 <label class="range">모서리<input type="range" data-k="pr" min="0" max="60"><output></output></label>
 <div class="field"><span>사진 비율</span><div class="seg" data-seg="pshape"><button data-v="orig">원본</button><button data-v="1:1">1:1</button><button data-v="4:3">4:3</button><button data-v="3:4">3:4</button><button data-v="16:9">16:9</button></div></div>
+</div></details>
+<details class="sec">
+<summary><b>가리기 모양</b><span id="vCen"></span></summary>
+<div class="in">
+<div class="seg" data-seg="cen"><button data-v="mosaic">모자이크</button><button data-v="blur">흐리게</button><button data-v="bar">색 막대</button></div>
+<label class="range" id="cenRange">가림 세기<input type="range" data-k="cenP" min="60" max="180" step="5"><output></output></label>
+<p class="hint">글에서 가리고 싶은 부분을 드래그해서 고른 뒤 ‘가리기’ 버튼을 누르세요. 같은 부분을 골라 다시 누르면 풀려요. 이름이나 연락처처럼 꼭 숨겨야 하는 글은 ‘색 막대’가 가장 안전해요.</p>
 </div></details>
 <details class="sec">
 <summary><b>대사 색</b><span id="vWho"></span></summary>
@@ -232,6 +239,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="out" data-out hidden>브라우저로 열어서 저장</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

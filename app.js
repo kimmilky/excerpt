@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const W = 1080, KEY = 'excerpt-v1', SKEY = 'excerpt-styles-v1';
 const SAMPLE = '# 첫눈\n창밖으로 눈이 내리고 있었다. 아무도 밟지 않은 골목이 조금씩 하얗게 지워졌다.\n\n“이제 정말 겨울이네.”\n\n그가 창문에 이마를 대고 말했다. ==유리 위로 하얗게 번진 숨이== 천천히 사라졌다.';
-const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:34,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',noteLines:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig',memoSeen:false,letterSeen:false,homeSeen:false,newsSeen:false,prTop:'SENTINEL · GUIDE CENTER',prNo:'No. 0412-S',prG1:'S급',prG2:'A급',prLabel:'매칭률',prMatch:'98%',prPhoto:true,prCode:true,mdSub:'정신 풍경 · 동조 98%',mdShape:'wolf',nvRec:'REC 02:14:07',nvBat:'BAT 64%',nvSub:'야간 정찰 기록',nvInfo:'N 312° · 240m',nvPos:'tr',nvHill:false,nvTitle:true,clText:'오늘의 뽑기',clArm:true,clDolls:'4',clCtrl:true,qsMark:'!',qsText:'그의 소원 들어주기',qsState:'진행 중',qsBox:true,qsLabel:'보상',qsR1:'설렘 +10',qsR2:'비밀 하나',qsBtn:'수락',muTitle:true,muArtist:'캐릭터 이름',muArt:true,muBar:true,muNow:'2:14',muEnd:'3:52',muCtrl:true,muState:'재생 중',npName:'DAILY LETTER',npIssue:'ISSUE, DECEMBER',npNo:'No. 27',npCols:'1',npPhoto:true,npGray:true,hmPhoto:true,hmName:'',hmLine:'눈이 오면 생각나는 사람',hmMood:'설렘',hmToday:'12',hmTotal:'1226',hmSong:'겨울 산책',hmBoard:'일기장',hmTabs:'홈, 일기, 사진',hTag:'기록 열람',hLoc:'구역 C-3 / 강우',hRec:'기록 중',hA:'#ffb37a',hB:'#7cc4ff',tz:100,az:100,cz:100};
+const DEF = {text:SAMPLE,title:'',author:'',credit:'',credit2:'',font:'Noto Serif KR',size:34,lh:1.85,ls:0,para:.4,bg:'#f3f0ea',ink:'#2a2724',accent:'#94704a',pattern:'none',dim:55,blur:0,pos:50,ratio:'auto',margin:110,align:'justify',valign:'top',wrap:'word',frame:'none',indent:false,pageno:true,n1:'',n2:'',b1:'#ffffff',t1:'#222222',b2:'#3f6b5c',t2:'#ffffff',skin:'none',panel:'#fdf5f7',grad:false,bg2:'#e4e3f1',hl:'full',cen:'mosaic',cenP:100,room:'',status:'',ph:'',duo:false,showName:true,icon:'heart',emoji:'🐰',cap:'',sub:'',noteLines:false,peek:true,cA:'#d6556f',cB:'#4a7cc2',pw:100,pr:24,pshape:'orig',memoSeen:false,letterSeen:false,homeSeen:false,newsSeen:false,prTop:'SENTINEL · GUIDE CENTER',prNo:'No. 0412-S',prG1:'S급',prG2:'A급',prLabel:'매칭률',prMatch:'98%',prPhoto:true,prCode:true,mdSub:'정신 풍경 · 동조 98%',mdShape:'wolf',nvRec:'REC 02:14:07',nvBat:'BAT 64%',nvSub:'야간 정찰 기록',nvInfo:'N 312° · 240m',nvPos:'tr',nvHill:false,nvTitle:true,clText:'오늘의 뽑기',clArm:true,clDolls:'4',clCtrl:true,qsMark:'!',qsText:'그의 소원 들어주기',qsState:'진행 중',qsBox:true,qsLabel:'보상',qsR1:'설렘 +10',qsR2:'비밀 하나',qsBtn:'수락',muTitle:true,muArtist:'캐릭터 이름',muArt:true,muBar:true,muNow:'2:14',muEnd:'3:52',muCtrl:true,muState:'재생 중',npName:'DAILY LETTER',npIssue:'ISSUE, DECEMBER',npNo:'No. 27',npCols:'1',npPhoto:true,npGray:true,hmPhoto:true,hmName:'',hmLine:'눈이 오면 생각나는 사람',hmMood:'설렘',hmToday:'12',hmTotal:'1226',hmSong:'겨울 산책',hmBoard:'일기장',hmTabs:'홈, 일기, 사진',hTag:'기록 열람',hLoc:'구역 C-3 / 강우',hRec:'기록 중',hA:'#ffb37a',hB:'#7cc4ff',tz:100,az:100,cz:100};
 const CONTENT = ['text','title','author']; // 프리셋에 넣지 않는 것
 const CHAT = '[d] 12월 25일\n[1] 지금 어디야?\n[1] 눈 오는데 우산은 챙겼어?\n[-] (안 챙겼으면 데리러 갈게.)\n[2] 이제 막 나왔어!\n\n휴대폰을 쥔 손끝이 빨갛게 얼어 있었다. ==답장을 보내자마자 읽음 표시가 떴다.== 어쩐지 웃음이 났다.\n\n[1] 거기 있어. 금방 갈게';
 const DOC = '아침부터 눈이 내렸다. 창틀에 쌓인 눈을 손가락으로 쓸어 보다가, 문득 네가 했던 말이 떠올랐다.\n\n겨울은 기다리는 계절이라고 했지. ==기다리는 동안에는 무엇이든 조금씩 다정해진다고.== 그때는 웃어넘겼는데, 오늘은 그 말이 이상하게 오래 남았다.\n\n주전자에서 물 끓는 소리가 났다. 컵을 두 개 꺼내 놓고 나서야, 아직 혼자라는 걸 알았다. 그래도 하나를 도로 넣지는 않았다.\n\n“금방 올 거니까.”';
@@ -19,7 +19,7 @@ const isChat = k => k==='im'||k==='dm', isDoc = k => ['memo','win','glass','retr
 const PALS = [['분홍','#f7dfe3','#e3e3f2','#fdf5f7','#2b2226','#ee8f9b','#ffffff','#2b2226'],['딸기우유','#fbd3dd','#fdeef1','#ffffff','#33242a','#f2799a','#f3eff1','#2b2226'],['라벤더','#e4dcf4','#f6dfe9','#f9f7fd','#28233a','#a78bd8','#ffffff','#28233a'],['하늘','#d8e8f7','#ece4f5','#f5f9fd','#1f2a36','#6fa9e0','#ffffff','#1f2a36'],['밤 분홍','#3a2430','#1f2036','#17151a','#f3e8ec','#ee8199','#2d282f','#f3e8ec'],['버터','#fbeecb','#fbe3dc','#fffdf5','#3a3226','#eab04c','#fff3d2','#3a3226'],['민트','#d5ede3','#e3e8f5','#f7fcfa','#20332c','#62b598','#ffffff','#20332c'],['편지지','#c3dbee','#d3e4f2','#fbf6e3','#4a4543','#d982ae','#ffffff','#4a4543'],['회색 창','#f0ecee','#e2dfe4','#ffffff','#2b282b','#e0668c','#f1eef0','#2b282b'],['전술 청록','#0b1015','#101c22','#0f171d','#e6edf0','#6fd6c6','#22303a','#e6edf0','#ffb37a','#7cc4ff'],['전술 초록','#0b110c','#141f13','#101810','#e6eee2','#8fd07c','#243223','#e6eee2','#f0c26a','#86d8c0'],['전술 호박','#130f0a','#20180d','#19140d','#f3eadb','#f0b35a','#33291a','#f3eadb','#ff9b73','#a9cf8c'],['전술 적색','#130c0e','#211217','#191114','#f3e7e8','#f0707a','#35232a','#f3e7e8','#ffb98a','#9fc0f0'],['신문지','#d9d6cf','#e6e3dc','#eae8e3','#1d1c1b','#8f8b84','#ffffff','#1d1c1b'],['누런 신문','#cdb98f','#dccba5','#f0e4c8','#2c241a','#a58a5c','#fffaf0','#2c241a'],['센터 남색','#cdd7e6','#aab9d0','#f8fafd','#26324a','#2c4270','#ffffff','#26324a'],['센터 장미','#f3dde2','#e2c1cc','#fffafb','#3b2630','#96445e','#ffffff','#3b2630'],['고요한 밤','#1a1b46','#e9b9bd','#17173a','#f3f0ff','#b79bff','#2b2b58','#f3f0ff'],['새벽 바다','#0e2347','#a5d6d2','#0d1c36','#ecf6ff','#6fd0e0','#1f3558','#ecf6ff'],['장밋빛 밤','#2c1538','#f5bcae','#26122f','#fff0f3','#ff9fb8','#402449','#fff0f3'],['투시경 초록','#060f08','#12351b','#0a1a0e','#e9f5e9','#9fe8a8','#1b3a22','#e9f5e9','#ffd694','#8fe6cf'],['열화상 흑백','#0b0c0d','#2d3033','#131516','#f1f2f2','#d5dadd','#2c3033','#f1f2f2','#ffc98a','#a9d4f2'],['투시경 호박','#110b04','#3a2709','#1a1207','#f8efdf','#f2bd62','#39290f','#f8efdf','#ffb08f','#c3dc96'],['투시경 푸른 밤','#060b16','#15294c','#0c1424','#e8eefb','#8fb8f5','#1d2c49','#e8eefb','#ffcf9a','#9fe3df'],['뮤직 분홍','#ffe8ee','#fbe9f4','#ffffff','#44343b','#ee6f8e','#fff2f5','#44343b'],['뮤직 라벤더','#ebe5fb','#f4ebfa','#ffffff','#3b3450','#a083dc','#f7f3ff','#3b3450'],['뮤직 민트','#dff2ec','#ebf7ef','#ffffff','#2f403b','#57b39d','#f0faf6','#2f403b'],['뮤직 하늘','#e0ecfb','#ecf0fc','#ffffff','#313b4d','#6a9ce2','#f1f6ff','#313b4d'],['오락실 분홍','#ffe6ed','#ffeef3','#fffcfd','#44343b','#f07f9b','#fff0f4','#44343b'],['오락실 포도','#e9e1fa','#f2ecfc','#fefdff','#3a3350','#9b80dc','#f5f1ff','#3a3350'],['오락실 소다','#dceefa','#eaf5fc','#fcfeff','#2f3d4a','#58a3d6','#eef7fd','#2f3d4a'],['오락실 레몬','#fff1cf','#fff8e4','#fffefa','#4a3d2b','#dc9427','#fff7e3','#4a3d2b'],['쿠키','#ead9c8','#f3e3e0','#fdf9f4','#3b2d24','#b9835a','#f6eadd','#3b2d24']];
 const FONTS = [['Noto Serif KR','본명조'],['Gowun Batang','고운바탕'],['Nanum Myeongjo','나눔명조'],['Hahmlet','함렛'],['Pretendard Variable','프리텐다드'],['Gowun Dodum','고운돋움'],['Nanum Pen Script','나눔손글씨 펜']];
 const THEMES = [['종이','#f3f0ea','#2a2724','#94704a'],['백지','#ffffff','#1c1c1c','#7d7d7d'],['새벽','#dde5ee','#25303d','#54708f'],['이끼','#dde4d5','#273020','#607545'],['장미','#f5e4e4','#43272b','#ad5a68'],['와인','#38151e','#f2e0dd','#d39a99'],['잉크','#1a2843','#e6ebf5','#9fb6de'],['밤','#141619','#d9dce2','#8b9bb8']];
-const UNIT = {size:v=>v,lh:v=>(+v).toFixed(2),ls:v=>v,para:v=>v,dim:v=>v+'%',blur:v=>v,pos:v=>v+'%',margin:v=>v,pw:v=>v+'%',pr:v=>v,tz:v=>v+'%',az:v=>v+'%',cz:v=>v+'%'};
+const UNIT = {size:v=>v,lh:v=>(+v).toFixed(2),ls:v=>v,para:v=>v,dim:v=>v+'%',blur:v=>v,pos:v=>v+'%',margin:v=>v,pw:v=>v+'%',pr:v=>v,tz:v=>v+'%',az:v=>v+'%',cz:v=>v+'%',cenP:v=>v+'%'};
 
 const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
 const store = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)) } catch {} };
@@ -40,9 +40,9 @@ async function db(mode, fn, again = true) {
 
 /* ---------- 글 해석 ---------- */
 // 표시를 켜고 끄는 방식으로 읽어서, 굵게와 대사 색 등이 어떤 순서로 겹쳐도 됨
-const MK = {'**':'b','__':'u','~~':'s','==':'h','*':'i'};
+const MK = {'**':'b','__':'u','~~':'s','==':'h','||':'m','*':'i'};
 function inline(s, base = {}) {
-  const T = [], re = /\*+|_+|~+|=+|\[\/?[AB]\]/gi; let m;
+  const T = [], re = /\*+|_+|~+|=+|\|+|\[\/?[AB]\]/gi; let m;
   while (m = re.exec(s)) {
     const t = m[0], n = t.length;
     if (t[0]==='[') T.push({at:m.index,n,c:t.toUpperCase()});
@@ -98,6 +98,18 @@ function rgba(h,a){ const n = parseInt(h.slice(1),16); return `rgba(${n>>16},${n
 
 const who = k => { const q = S['c'+k]; return dark(S.skin==='none'?S.bg:S.panel) && dark(q) ? mix(q,'#ffffff',.38) : q; };
 const deep = () => dark(S.panel) ? S.accent : '#'+[1,3,5].map(i=>Math.max(0,parseInt(S.accent.slice(i,i+2),16)-62).toString(16).padStart(2,'0')).join(''); // 글자로 써도 읽히는 포인트 색
+/* 가리기: 글자를 아주 작은 캔버스에 그린 뒤 키워서 모자이크나 흐림으로 만듦. 아이폰에서도 똑같이 보임 */
+const tiny = document.createElement('canvas');
+function censor(c, L, pos, a, b, base, size, color) {
+  const x0 = pos[a][0], x1 = pos[b-1][1]-S.ls, col = i => L.u[i].st.c?who(L.u[i].st.c):color, z = S.cenP/100;
+  if (S.cen==='bar') { c.fillStyle = col(a); round(c,x0,base-size*.54,x1-x0,size*1.1,size*.12); c.fill(); return; }
+  const blur = S.cen==='blur', q = Math.max(2,Math.round(size*(blur?.2:.3)*z)), pad = blur?2:0, X = Math.floor(x0)-pad*q, rows = Math.max(2,Math.round(size*1.2/q))+pad*2, Y = Math.round(base-rows*q/2), cols = Math.max(2,Math.ceil((x1-x0)/q))+pad*2;
+  tiny.width = cols; tiny.height = rows; const t = tiny.getContext('2d'); t.setTransform(1/q,0,0,1/q,-X/q,-Y/q); t.textBaseline = 'middle'; t.textAlign = 'left';
+  for (let i = a; i < b; i++) { t.font = fontOf(L.u[i].st,size); t.fillStyle = col(i); if (!blur && !L.u[i].sp) { t.globalAlpha = .16; t.fillRect(pos[i][0],base-size*.5,pos[i][1]-pos[i][0],size); t.globalAlpha = 1; } t.fillText(L.u[i].t,pos[i][0],base); }
+  c.save(); if (!blur) { c.imageSmoothingEnabled = false; c.drawImage(tiny,X,Y,cols*q,rows*q); }
+  else { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; const d = q*.55; c.globalAlpha = .34; for (const [i,j] of [[-d,-d],[d,-d],[-d,d],[d,d]]) c.drawImage(tiny,X+i,Y+j,cols*q,rows*q); }
+  c.restore();
+}
 function drawLine(c, L, x, y, width, size, h, color, align) {
   let extraS = 0, extraA = 0; x += L.indent; width -= L.indent;
   const free = width - L.w + S.ls;
@@ -114,6 +126,7 @@ function drawLine(c, L, x, y, width, size, h, color, align) {
   // 같은 모양이 이어지는 글자는 한 번에 그려 자연스러운 자간을 유지
   const joined = !S.ls && !extraA;
   for (let i = 0; i < L.u.length;) {
+    if (L.u[i].st.m) { let j = i+1; while (j < L.u.length && L.u[j].st.m) j++; censor(c,L,pos,i,j,base,size,color); i = j; continue; }
     let j = i+1, t = L.u[i].t;
     if (joined && !L.u[i].sp) while (j < L.u.length && L.u[j].st===L.u[i].st && !L.u[j].sp) t += L.u[j++].t;
     c.font = fontOf(L.u[i].st,size); c.fillStyle = L.u[i].st.c?who(L.u[i].st.c):color; c.fillText(t,pos[i][0],base); i = j;
@@ -147,7 +160,7 @@ function flow(full, maxH) {
   const out = [], z = S.size, lh = z*S.lh, gap = z*S.para; let who = 0;
   const lines = (s,x,w,size,h,color,align,base,indent) => wrapText(s,w,size,base,indent).forEach(L => out.push({h,draw:(c,X,y)=>drawLine(c,L,X+inset+x,y,w,size,h,color,align)}));
   const space = h => { if (ruled) h = h>=lh*.5?lh:0; if (h) out.push({h,gap:1}); };
-  let num = 0; const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim()).flatMap(splitPics).map(x=>x.replace(/^((?:\*{1,3}|__|~~|==|\[[AB]\])+)\s*(\[[12-]\]|#{1,2}(?=\s)|>)\s*/i,'$2 $1'));
+  let num = 0; const src = S.text.replace(/\r/g,'').split('\n').map(x=>x.trim()).flatMap(splitPics).map(x=>x.replace(/^((?:\*{1,3}|__|~~|==|\|\||\[[AB]\])+)\s*(\[[12-]\]|#{1,2}(?=\s)|>)\s*/i,'$2 $1'));
   for (let li = 0; li < src.length; li++) {
     const s = src[li]; let m;
     if (!s) { space(lh*.6); who = 0; continue; }
@@ -820,7 +833,7 @@ function render() {
   if (olds.length) { let ok = true; for (const [n,o] of olds.entries()) { const p = {...clean(o),id:'old'+n,at:n}; if (presets.some(q=>q.id===p.id)) continue; if (await putP(p)) presets.push(p); else ok = false; } if (ok) try { localStorage.removeItem(SKEY); } catch {} }
   presetList();
     pages = layout(); preview();
-    $('#count').textContent = `${chars(S.text.replace(/\n|\[사진\d+\]|\[\/?[ABab]\]/g,'')).length.toLocaleString()}자`;
+    $('#count').textContent = `${chars(S.text.replace(/\n|\[사진\d+\]|\[\/?[ABab]\]|\|\|/g,'')).length.toLocaleString()}자`;
     const id = ++tick; await fontsReady(); if (id===tick) { pages = layout(); preview(); }
   });
   clearTimeout(saveT); saveT = setTimeout(flush,300);
@@ -838,7 +851,7 @@ function sync() {
   const lab = (k,v) => { const b = $(`[data-seg=${k}] [data-v="${v}"]`); return b?b.textContent:''; }, put = (i,t) => { $('#'+i).textContent = t; };
   $('#dotA').style.background = S.cA; $('#dotB').style.background = S.cB;
   put('vTitle',[S.title,S.author,credit()].filter(Boolean).join(' · ')); put('vFont',`${(FONTS.find(f=>f[0]===S.font)||['','내 폰트'])[1]} · ${S.size}`); put('vLay',`${lab('ratio',S.ratio)} · ${lab('align',S.align)}`);
-  put('vSkin',lab('skin',S.skin)); put('vName',[S.n1,S.n2].filter(Boolean).join(', ')); put('vBg',bgImg?'내 사진':lab('pattern',S.pattern));
+  put('vCen',lab('cen',S.cen)); $('#cenRange').hidden = S.cen==='bar'; put('vSkin',lab('skin',S.skin)); put('vName',[S.n1,S.n2].filter(Boolean).join(', ')); put('vBg',bgImg?'내 사진':lab('pattern',S.pattern));
   const th = S.skin==='none' ? THEMES.find(t=>t[1]===S.bg&&t[2]===S.ink) : PALS.find(t=>t[1]===S.bg&&t[5]===S.accent); put('vCol',th?th[0]:'직접 고른 색'); $$('[data-chat]').forEach(e=>e.hidden=!isChat(S.skin)); $$('[data-doc]').forEach(e=>e.hidden=!isDoc(S.skin)); $$('[data-memo]').forEach(e=>e.hidden=S.skin!=='memo'&&S.skin!=='letter'); const hud = S.skin==='hud', news = S.skin==='news'; const pm = isPM(); $('#docText').hidden = !isDoc(S.skin)||news||pm; $$('[data-pair]').forEach(e=>e.hidden=S.skin!=='pair'); $$('[data-mind]').forEach(e=>e.hidden=S.skin!=='mind'); $$('[data-night]').forEach(e=>e.hidden=S.skin!=='night'); $$('[data-mu]').forEach(e=>e.hidden=e.dataset.mu?S.skin!==e.dataset.mu:!isMu()); $('#albumDel').hidden = !albumImg; $$('[data-claw]').forEach(e=>e.hidden=S.skin!=='claw'); $$('[data-quest]').forEach(e=>e.hidden=S.skin!=='quest'); $$('[data-news]').forEach(e=>e.hidden=!news); $('#newsDel').hidden = !news||!newsImg; $('#peekBox').hidden = !isDoc(S.skin)||S.skin==='letter'||hud||news||pm||S.skin==='home'; $$('[data-home]').forEach(e=>e.hidden=S.skin!=='home'); $$('[data-av]').forEach(e=>e.hidden=S.skin!=='home'&&S.skin!=='pair'&&!isChat(S.skin)); $('#iconField').hidden = S.skin==='none'||hud||news||(pm&&!isMu()&&S.skin!=='claw'); $$('[data-hud]').forEach(e=>e.hidden=!hud); $('#hColors').hidden = !hud&&S.skin!=='night'; $$('[data-bub]').forEach(e=>e.hidden=!hud&&!news&&!pm&&S.skin!=='home'&&!isChat(S.skin)); $$('#pals [data-tac="1"]').forEach(e=>e.style.order=hud||S.skin==='night'?-1:0);
   $('#emojiBox').hidden = S.icon!=='emoji'; $('#iconBox').hidden = S.icon!=='img';
   for (const [k,on] of [['av1',av[1]],['av2',av[2]],['news',newsImg],['album',albumImg],['icon',iconImg],['bg',bgImg]]) $(`[data-crop=${k}]`).hidden = !on;
@@ -864,7 +877,7 @@ $('#tools').onclick = e => {
   else prefix(b.dataset.line);
 };
 // 고른 글에 표시를 붙이고, 이미 있으면 뗌. 줄 앞의 말풍선, 소제목, 인용 표시는 밖에 둠
-const HEAD = /^\s*(?:\[[12-]\]\s*|#{1,2}\s+|>\s*)?/, LAY = /^(?:\*\*|\*|__|~~|==|\[[AB]\])/i, LAYE = /(?:\*\*|\*|__|~~|==|\[\/[AB]\])$/i;
+const HEAD = /^\s*(?:\[[12-]\]\s*|#{1,2}\s+|>\s*)?/, LAY = /^(?:\*\*|\*|__|~~|==|\|\||\[[AB]\])/i, LAYE = /(?:\*\*|\*|__|~~|==|\|\||\[\/[AB]\])$/i;
 function mark(o, c) {
   let {selectionStart:a,selectionEnd:z,value:v} = ta; const who = o[0]==='[';
   if (a===z) { const r = o+c; return edit(a,z,r,a+o.length,a+o.length); }
@@ -1104,6 +1117,7 @@ function clean(p) {
   if (v.ratio && !['auto','1:1','4:5','3:4','9:16','16:9'].includes(v.ratio)) delete v.ratio;
   if (v.mdShape && v.mdShape!=='none' && !Object.hasOwn(SKY,v.mdShape)) delete v.mdShape;
   if (v.clDolls && !['4','2','0'].includes(v.clDolls)) delete v.clDolls;
+  if (v.cen && !['mosaic','blur','bar'].includes(v.cen)) delete v.cen;
   if (v.nvPos && !['tr','br','bc','none'].includes(v.nvPos)) delete v.nvPos;
   if (v.npCols && !['1','2'].includes(v.npCols)) delete v.npCols;
   if (v.pshape && !['orig','1:1','4:3','3:4','16:9'].includes(v.pshape)) delete v.pshape;
