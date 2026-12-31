@@ -15,7 +15,7 @@
 <link rel="icon" href="letter.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Playfair+Display:wght@700&family=Noto+Serif+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <main class="stage" aria-label="미리보기">
@@ -134,7 +134,7 @@
 <details class="sec" open>
 <summary><b>디자인</b><span id="vSkin"></span></summary>
 <div class="in">
-<div class="seg" data-seg="skin" id="skins"><button data-v="none">기본</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button><button data-v="glass">반짝 레트로창</button><button data-v="retro">픽셀 레트로창</button><button data-v="letter">편지지</button><button data-v="hud">전술 화면</button><button data-v="home">미니홈피풍</button><button data-v="news">신문지</button><button data-v="pair">페어 등록증</button><button data-v="mind">정신 풍경</button><button data-v="night">야간 투시경</button><button data-v="player">뮤직 플레이어</button><button data-v="mp3">미니 MP3</button><button data-v="claw">인형뽑기</button><button data-v="quest">퀘스트 창</button></div>
+<div class="seg" data-seg="skin" id="skins"><button data-v="none">기본</button><button data-v="im">아이메시지풍</button><button data-v="dm">인스타 DM풍</button><button data-v="memo">메모장풍</button><button data-v="win">맥북 창풍</button><button data-v="glass">반짝 레트로창</button><button data-v="retro">픽셀 레트로창</button><button data-v="letter">편지지</button><button data-v="hud">전술 화면</button><button data-v="home">미니홈피풍</button><button data-v="news">신문지</button><button data-v="pair">페어 등록증</button><button data-v="mind">정신 풍경</button><button data-v="night">야간 투시경</button><button data-v="player">뮤직 플레이어</button><button data-v="mp3">미니 MP3</button><button data-v="claw">인형뽑기</button><button data-v="quest">퀘스트 창</button><button data-v="post">폴라로이드 편지</button></div>
 <div class="field" data-plain><span>테두리</span><div class="seg" data-seg="frame"><button data-v="none">없음</button><button data-v="line">한 줄</button><button data-v="double">두 줄</button><button data-v="corner">모서리</button></div></div>
 <div class="in" data-pair>
 <p class="hint">왼쪽은 센티넬, 오른쪽은 가이드예요. 이름과 사진은 아래 ‘이름과 프로필’에서 넣어요.</p>
@@ -144,6 +144,16 @@
 <label>가운데 작은 글<input type="text" data-k="prLabel" placeholder="비우면 사라져요"></label><label>가운데 숫자<input type="text" data-k="prMatch" placeholder="비우면 사라져요"></label></div>
 <label class="check"><input type="checkbox" data-k="prPhoto"> 프로필 사진 보이기</label>
 <label class="check"><input type="checkbox" data-k="prCode"> 바코드 보이기</label></div>
+<div class="in" data-post>
+<div class="grid2"><label class="wide">편지 첫머리<input type="text" data-k="ltTo" placeholder="비우면 사라져요"></label></div>
+<div class="field"><span>폴라로이드</span><div class="seg" data-seg="ltPics"><button data-v="0">없음</button><button data-v="1">한 장</button><button data-v="2">두 장</button></div></div>
+<div class="field" id="polRow1"><span>사진 1</span><div class="row"><label class="btn file">사진 넣기<input type="file" id="polFile1" accept="image/*"></label><button class="btn" data-crop="pol1" hidden>자르기</button><button class="btn" id="polDel1" hidden>빼기</button></div><input type="text" data-k="ltCap1" aria-label="사진 1 아래 글" placeholder="사진 아래 글 (비우면 사라져요)"></div>
+<div class="field" id="polRow2"><span>사진 2</span><div class="row"><label class="btn file">사진 넣기<input type="file" id="polFile2" accept="image/*"></label><button class="btn" data-crop="pol2" hidden>자르기</button><button class="btn" id="polDel2" hidden>빼기</button></div><input type="text" data-k="ltCap2" aria-label="사진 2 아래 글" placeholder="사진 아래 글 (비우면 사라져요)"></div>
+<label class="check"><input type="checkbox" data-k="ltTilt"> 편지지 살짝 기울이기</label>
+<label class="check"><input type="checkbox" data-k="ltDood"> 연필 낙서 보이기</label>
+<label class="check"><input type="checkbox" data-k="ltTape"> 테이프 보이기</label>
+<label class="check"><input type="checkbox" data-k="ltEnv"> 뒤에 봉투 놓기</label>
+<p class="hint">봉투는 1:1과 16:9에서, 폴라로이드는 16:9에서 글 자리를 위해 빠져요.</p></div>
 <div class="in" data-claw>
 <div class="grid2"><label class="wide">간판 글<input type="text" data-k="clText" placeholder="비우면 사라져요"></label></div>
 <div class="field"><span>인형</span><div class="seg" data-seg="clDolls"><button data-v="4">네 마리</button><button data-v="2">두 마리</button><button data-v="0">없음</button></div></div>
@@ -252,6 +262,6 @@
   <div class="row"><button class="btn" id="closeSheet">닫기</button><button class="btn main" id="out" data-out hidden>브라우저로 열어서 저장</button><button class="btn main" id="share">사진에 저장 또는 공유</button><button class="btn main" id="down">다운로드</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span></span><button class="link" hidden>되돌리기</button></div>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>
